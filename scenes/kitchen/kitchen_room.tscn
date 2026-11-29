@@ -1,0 +1,2331 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://scripts/kitchen/kitchen_room.gd" id="1_kitchen_room"]
+[ext_resource type="Script" path="res://scripts/kitchen/order_bell.gd" id="2_order_bell"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/professional_kitchen/professional_kitchen_withshadows.png" id="3_kitchen_sheet"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/professional_kitchen/professional_kitchen_room_door_tiles.png" id="4_door_sheet"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top_wall"]
+size = Vector2(640, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bot_wall"]
+size = Vector2(640, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left_wall"]
+size = Vector2(16, 324)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right_wall"]
+size = Vector2(16, 324)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spice_rack"]
+size = Vector2(46, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_board_body"]
+size = Vector2(144, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_board_area"]
+size = Vector2(144, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cashier_body"]
+size = Vector2(68, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cashier_area"]
+size = Vector2(68, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bell_body"]
+size = Vector2(30, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bell_area"]
+size = Vector2(36, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_serve_body"]
+size = Vector2(144, 36)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_serve_area"]
+size = Vector2(148, 56)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kompor_body"]
+size = Vector2(28, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kompor_area"]
+size = Vector2(52, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_potong_body"]
+size = Vector2(28, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_potong_area"]
+size = Vector2(52, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuci_body"]
+size = Vector2(28, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cuci_area"]
+size = Vector2(52, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bin_body"]
+size = Vector2(14, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_minuman_body"]
+size = Vector2(30, 152)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_minuman_area"]
+size = Vector2(56, 160)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bahan_body"]
+size = Vector2(94, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bahan_area"]
+size = Vector2(108, 68)
+
+[node name="KitchenRoom" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_kitchen_room")
+
+[node name="RoomShell" type="Node2D" parent="."]
+
+[node name="BackgroundFill" type="Polygon2D" parent="RoomShell"]
+position = Vector2(0, 0)
+color = Color(0.11, 0.1, 0.13, 1.0)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="BackWall" type="Node2D" parent="RoomShell"]
+
+[node name="WallTop_0" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(16, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_0" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(16, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_0" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(16, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_1" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(48, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_1" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(48, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_1" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(48, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_2" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(80, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_2" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(80, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_2" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(80, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_3" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(112, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_3" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(112, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_3" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(112, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_4" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(144, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_4" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(144, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_4" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(144, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_5" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(176, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_5" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(176, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_5" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(176, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_6" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(208, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_6" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(208, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_6" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(208, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_7" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(240, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_7" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(240, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_7" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(240, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_8" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(272, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_8" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(272, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_8" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(272, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_9" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(304, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_9" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(304, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_9" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(304, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_10" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(336, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_10" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(336, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_10" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(336, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_11" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(368, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_11" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(368, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_11" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(368, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_12" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(400, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_12" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(400, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_12" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(400, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_13" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(432, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_13" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(432, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_13" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(432, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_14" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(464, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_14" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(464, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_14" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(464, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_15" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(496, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_15" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(496, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_15" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(496, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_16" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(528, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_16" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(528, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_16" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(528, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_17" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(560, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_17" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(560, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_17" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(560, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="WallTop_18" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(592, 36)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="WallMid_18" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(592, 60)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 448, 32, 32)
+
+[node name="Baseboard_18" type="Sprite2D" parent="RoomShell/BackWall"]
+position = Vector2(592, 92)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 496, 32, 16)
+
+[node name="Floor" type="Node2D" parent="RoomShell"]
+
+[node name="Floor_0_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_0_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_1_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 140)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_2_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 172)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_3_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 204)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_4_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 236)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_5_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 268)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_6_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 300)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 32)
+
+[node name="Floor_7_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(16, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(48, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(80, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_3" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(112, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_4" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_5" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(176, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_6" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(208, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_7" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_8" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(272, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_9" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(304, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_10" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(336, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_11" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_12" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(400, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_13" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(432, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_14" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(464, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_15" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(496, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_16" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(528, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_17" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(560, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="Floor_7_18" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(592, 332)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 528, 32, 20)
+
+[node name="FloorAlt_0" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(144, 172)
+texture = ExtResource("4_door_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(160, 224, 32, 64)
+
+[node name="FloorAlt_1" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(368, 236)
+texture = ExtResource("4_door_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(160, 224, 32, 64)
+
+[node name="FloorAlt_2" type="Sprite2D" parent="RoomShell/Floor"]
+position = Vector2(240, 268)
+texture = ExtResource("4_door_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(160, 224, 32, 64)
+
+[node name="FloorShadow" type="Node2D" parent="RoomShell"]
+
+[node name="FloorShadow_0" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(16, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_1" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(48, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_2" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(80, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_3" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(112, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_4" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(144, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_5" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(176, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_6" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(208, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_7" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(240, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_8" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(272, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_9" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(304, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_10" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(336, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_11" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(368, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_12" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(400, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_13" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(432, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_14" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(464, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_15" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(496, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_16" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(528, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_17" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(560, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="FloorShadow_18" type="Sprite2D" parent="RoomShell/FloorShadow"]
+position = Vector2(592, 108)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 512, 32, 16)
+
+[node name="WallTrim" type="Node2D" parent="RoomShell"]
+
+[node name="TopCornice" type="Polygon2D" parent="RoomShell/WallTrim"]
+position = Vector2(0, 34)
+color = Color(0.18, 0.19, 0.24, 1.0)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 4, 0, 4)
+
+[node name="LeftOuterWall" type="Polygon2D" parent="RoomShell/WallTrim"]
+position = Vector2(0, 36)
+color = Color(0.15, 0.16, 0.2, 1.0)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 324, 0, 324)
+
+[node name="LeftWallBevel" type="Polygon2D" parent="RoomShell/WallTrim"]
+position = Vector2(14, 36)
+color = Color(0.3, 0.32, 0.38, 1.0)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 318, 0, 318)
+
+[node name="RightOuterWall" type="Polygon2D" parent="RoomShell/WallTrim"]
+position = Vector2(624, 36)
+color = Color(0.15, 0.16, 0.2, 1.0)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 324, 0, 324)
+
+[node name="RightWallBevel" type="Polygon2D" parent="RoomShell/WallTrim"]
+position = Vector2(624, 36)
+color = Color(0.3, 0.32, 0.38, 1.0)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 318, 0, 318)
+
+[node name="BottomOuterWall" type="Polygon2D" parent="RoomShell/WallTrim"]
+position = Vector2(0, 352)
+color = Color(0.15, 0.16, 0.2, 1.0)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 8, 0, 8)
+
+[node name="BottomWallBevel" type="Polygon2D" parent="RoomShell/WallTrim"]
+position = Vector2(14, 352)
+color = Color(0.3, 0.32, 0.38, 1.0)
+polygon = PackedVector2Array(0, 0, 612, 0, 612, 2, 0, 2)
+
+[node name="WallPerimeter" type="StaticBody2D" parent="RoomShell"]
+
+[node name="TopWallCollision" type="CollisionShape2D" parent="RoomShell/WallPerimeter"]
+position = Vector2(320, 72)
+shape = SubResource("RectangleShape2D_top_wall")
+
+[node name="BottomWallCollision" type="CollisionShape2D" parent="RoomShell/WallPerimeter"]
+position = Vector2(320, 356)
+shape = SubResource("RectangleShape2D_bot_wall")
+
+[node name="LeftWallCollision" type="CollisionShape2D" parent="RoomShell/WallPerimeter"]
+position = Vector2(8, 198)
+shape = SubResource("RectangleShape2D_left_wall")
+
+[node name="RightWallCollision" type="CollisionShape2D" parent="RoomShell/WallPerimeter"]
+position = Vector2(632, 198)
+shape = SubResource("RectangleShape2D_right_wall")
+
+[node name="WallFurniture" type="Node2D" parent="."]
+
+[node name="PanRack" type="Node2D" parent="WallFurniture"]
+position = Vector2(346, 42)
+
+[node name="Sprite" type="Sprite2D" parent="WallFurniture/PanRack"]
+position = Vector2(0, 0)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(256, 32, 80, 32)
+
+[node name="KnifeRack" type="Node2D" parent="WallFurniture"]
+position = Vector2(428, 42)
+
+[node name="Sprite" type="Sprite2D" parent="WallFurniture/KnifeRack"]
+position = Vector2(0, 0)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(416, 96, 64, 32)
+
+[node name="TallSpiceRack" type="Node2D" parent="WallFurniture"]
+position = Vector2(494, 36)
+
+[node name="Sprite" type="Sprite2D" parent="WallFurniture/TallSpiceRack"]
+position = Vector2(0, 0)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(208, 432, 48, 80)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WallFurniture/TallSpiceRack"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallFurniture/TallSpiceRack/StaticBody2D"]
+position = Vector2(24, 68)
+shape = SubResource("RectangleShape2D_spice_rack")
+
+[node name="DoubleDoor" type="Node2D" parent="WallFurniture"]
+position = Vector2(548, 44)
+
+[node name="Sprite" type="Sprite2D" parent="WallFurniture/DoubleDoor"]
+position = Vector2(0, 0)
+texture = ExtResource("4_door_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(208, 288, 64, 64)
+
+[node name="Stations" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="BoardPesanan" type="Node2D" parent="Stations" groups=["order_board"]]
+position = Vector2(112, 42)
+
+[node name="FrameOuter" type="Polygon2D" parent="Stations/BoardPesanan"]
+position = Vector2(0, 0)
+color = Color(0.26, 0.16, 0.1, 1.0)
+polygon = PackedVector2Array(0, 0, 144, 0, 144, 56, 0, 56)
+
+[node name="FrameInner" type="Polygon2D" parent="Stations/BoardPesanan"]
+position = Vector2(2, 2)
+color = Color(0.44, 0.28, 0.16, 1.0)
+polygon = PackedVector2Array(0, 0, 140, 0, 140, 52, 0, 52)
+
+[node name="CorkSurface" type="Polygon2D" parent="Stations/BoardPesanan"]
+position = Vector2(5, 5)
+color = Color(0.64, 0.46, 0.28, 1.0)
+polygon = PackedVector2Array(0, 0, 134, 0, 134, 46, 0, 46)
+
+[node name="HeaderBar" type="Polygon2D" parent="Stations/BoardPesanan"]
+position = Vector2(5, 5)
+color = Color(0.22, 0.14, 0.09, 1.0)
+polygon = PackedVector2Array(0, 0, 134, 0, 134, 6, 0, 6)
+
+[node name="HeaderAccent" type="Polygon2D" parent="Stations/BoardPesanan"]
+position = Vector2(52, 7)
+color = Color(0.94, 0.78, 0.34, 1.0)
+polygon = PackedVector2Array(0, 0, 40, 0, 40, 2, 0, 2)
+
+[node name="Ticket1" type="Node2D" parent="Stations/BoardPesanan"]
+position = Vector2(12, 13)
+
+[node name="Shadow" type="Polygon2D" parent="Stations/BoardPesanan/Ticket1"]
+position = Vector2(1, 1)
+color = Color(0.38, 0.25, 0.14, 0.55)
+polygon = PackedVector2Array(0, 0, 36, 0, 36, 35, 0, 35)
+
+[node name="Paper" type="Polygon2D" parent="Stations/BoardPesanan/Ticket1"]
+position = Vector2(0, 0)
+color = Color(0.96, 0.94, 0.86, 1.0)
+polygon = PackedVector2Array(0, 0, 36, 0, 36, 35, 0, 35)
+
+[node name="Pin" type="Polygon2D" parent="Stations/BoardPesanan/Ticket1"]
+position = Vector2(16, -1)
+color = Color(0.86, 0.24, 0.22, 1.0)
+polygon = PackedVector2Array(0, 0, 4, 0, 4, 4, 0, 4)
+
+[node name="FoodIcon" type="Sprite2D" parent="Stations/BoardPesanan/Ticket1"]
+position = Vector2(10, 5)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 0, 16, 16)
+
+[node name="Line1" type="Polygon2D" parent="Stations/BoardPesanan/Ticket1"]
+position = Vector2(5, 23)
+color = Color(0.35, 0.32, 0.3, 1.0)
+polygon = PackedVector2Array(0, 0, 26, 0, 26, 3, 0, 3)
+
+[node name="Line2" type="Polygon2D" parent="Stations/BoardPesanan/Ticket1"]
+position = Vector2(5, 28)
+color = Color(0.55, 0.5, 0.46, 1.0)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 3, 0, 3)
+
+[node name="Ticket2" type="Node2D" parent="Stations/BoardPesanan"]
+position = Vector2(54, 13)
+
+[node name="Shadow" type="Polygon2D" parent="Stations/BoardPesanan/Ticket2"]
+position = Vector2(1, 1)
+color = Color(0.38, 0.25, 0.14, 0.55)
+polygon = PackedVector2Array(0, 0, 36, 0, 36, 35, 0, 35)
+
+[node name="Paper" type="Polygon2D" parent="Stations/BoardPesanan/Ticket2"]
+position = Vector2(0, 0)
+color = Color(0.96, 0.94, 0.86, 1.0)
+polygon = PackedVector2Array(0, 0, 36, 0, 36, 35, 0, 35)
+
+[node name="Pin" type="Polygon2D" parent="Stations/BoardPesanan/Ticket2"]
+position = Vector2(16, -1)
+color = Color(0.24, 0.68, 0.38, 1.0)
+polygon = PackedVector2Array(0, 0, 4, 0, 4, 4, 0, 4)
+
+[node name="FoodIcon" type="Sprite2D" parent="Stations/BoardPesanan/Ticket2"]
+position = Vector2(10, 5)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(176, 0, 16, 16)
+
+[node name="Line1" type="Polygon2D" parent="Stations/BoardPesanan/Ticket2"]
+position = Vector2(5, 23)
+color = Color(0.35, 0.32, 0.3, 1.0)
+polygon = PackedVector2Array(0, 0, 26, 0, 26, 3, 0, 3)
+
+[node name="Line2" type="Polygon2D" parent="Stations/BoardPesanan/Ticket2"]
+position = Vector2(5, 28)
+color = Color(0.55, 0.5, 0.46, 1.0)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 3, 0, 3)
+
+[node name="Ticket3" type="Node2D" parent="Stations/BoardPesanan"]
+position = Vector2(96, 13)
+
+[node name="Shadow" type="Polygon2D" parent="Stations/BoardPesanan/Ticket3"]
+position = Vector2(1, 1)
+color = Color(0.38, 0.25, 0.14, 0.55)
+polygon = PackedVector2Array(0, 0, 36, 0, 36, 35, 0, 35)
+
+[node name="Paper" type="Polygon2D" parent="Stations/BoardPesanan/Ticket3"]
+position = Vector2(0, 0)
+color = Color(0.96, 0.94, 0.86, 1.0)
+polygon = PackedVector2Array(0, 0, 36, 0, 36, 35, 0, 35)
+
+[node name="Pin" type="Polygon2D" parent="Stations/BoardPesanan/Ticket3"]
+position = Vector2(16, -1)
+color = Color(0.28, 0.56, 0.88, 1.0)
+polygon = PackedVector2Array(0, 0, 4, 0, 4, 4, 0, 4)
+
+[node name="FoodIcon" type="Sprite2D" parent="Stations/BoardPesanan/Ticket3"]
+position = Vector2(10, 5)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 16, 16, 16)
+
+[node name="Line1" type="Polygon2D" parent="Stations/BoardPesanan/Ticket3"]
+position = Vector2(5, 23)
+color = Color(0.35, 0.32, 0.3, 1.0)
+polygon = PackedVector2Array(0, 0, 26, 0, 26, 3, 0, 3)
+
+[node name="Line2" type="Polygon2D" parent="Stations/BoardPesanan/Ticket3"]
+position = Vector2(5, 28)
+color = Color(0.55, 0.5, 0.46, 1.0)
+polygon = PackedVector2Array(0, 0, 18, 0, 18, 3, 0, 3)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/BoardPesanan"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/BoardPesanan/StaticBody2D"]
+position = Vector2(72, 28)
+shape = SubResource("RectangleShape2D_board_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/BoardPesanan"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/BoardPesanan/InteractionArea"]
+position = Vector2(72, 42)
+shape = SubResource("RectangleShape2D_board_area")
+
+[node name="CashierWindow" type="Node2D" parent="Stations"]
+position = Vector2(272, 42)
+
+[node name="FrameOuter" type="Polygon2D" parent="Stations/CashierWindow"]
+position = Vector2(0, 0)
+color = Color(0.22, 0.23, 0.28, 1.0)
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 56, 0, 56)
+
+[node name="FrameTrim" type="Polygon2D" parent="Stations/CashierWindow"]
+position = Vector2(2, 2)
+color = Color(0.5, 0.53, 0.59, 1.0)
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 50, 0, 50)
+
+[node name="InteriorDark" type="Polygon2D" parent="Stations/CashierWindow"]
+position = Vector2(5, 5)
+color = Color(0.08, 0.09, 0.14, 1.0)
+polygon = PackedVector2Array(0, 0, 58, 0, 58, 42, 0, 42)
+
+[node name="CustomerSilhouette" type="Node2D" parent="Stations/CashierWindow"]
+position = Vector2(14, 11)
+
+[node name="Shoulders" type="Polygon2D" parent="Stations/CashierWindow/CustomerSilhouette"]
+position = Vector2(4, 21)
+color = Color(0.24, 0.36, 0.56, 1.0)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 15, 0, 15)
+
+[node name="ApronAccent" type="Polygon2D" parent="Stations/CashierWindow/CustomerSilhouette"]
+position = Vector2(8, 23)
+color = Color(0.32, 0.46, 0.68, 1.0)
+polygon = PackedVector2Array(0, 0, 12, 0, 12, 13, 0, 13)
+
+[node name="Head" type="Polygon2D" parent="Stations/CashierWindow/CustomerSilhouette"]
+position = Vector2(7, 7)
+color = Color(0.86, 0.68, 0.54, 1.0)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 14, 0, 14)
+
+[node name="Hair" type="Polygon2D" parent="Stations/CashierWindow/CustomerSilhouette"]
+position = Vector2(6, 4)
+color = Color(0.22, 0.14, 0.1, 1.0)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 6, 0, 6)
+
+[node name="CapBrim" type="Polygon2D" parent="Stations/CashierWindow/CustomerSilhouette"]
+position = Vector2(6, 8)
+color = Color(0.85, 0.32, 0.24, 1.0)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 2, 0, 2)
+
+[node name="EyeL" type="Polygon2D" parent="Stations/CashierWindow/CustomerSilhouette"]
+position = Vector2(10, 13)
+color = Color(0.14, 0.12, 0.16, 1.0)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="EyeR" type="Polygon2D" parent="Stations/CashierWindow/CustomerSilhouette"]
+position = Vector2(16, 13)
+color = Color(0.14, 0.12, 0.16, 1.0)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="CounterSill" type="Polygon2D" parent="Stations/CashierWindow"]
+position = Vector2(0, 47)
+color = Color(0.72, 0.75, 0.8, 1.0)
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 9, 0, 9)
+
+[node name="CounterSillEdge" type="Polygon2D" parent="Stations/CashierWindow"]
+position = Vector2(0, 54)
+color = Color(0.38, 0.41, 0.46, 1.0)
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 2, 0, 2)
+
+[node name="RegisterScale" type="Sprite2D" parent="Stations/CashierWindow"]
+position = Vector2(46, 33)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 208, 16, 16)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/CashierWindow"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/CashierWindow/StaticBody2D"]
+position = Vector2(34, 28)
+shape = SubResource("RectangleShape2D_cashier_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/CashierWindow"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/CashierWindow/InteractionArea"]
+position = Vector2(34, 34)
+shape = SubResource("RectangleShape2D_cashier_area")
+
+[node name="OrderBell" type="Node2D" parent="Stations"]
+position = Vector2(280, 136)
+script = ExtResource("2_order_bell")
+
+[node name="CounterSprite" type="Sprite2D" parent="Stations/OrderBell"]
+position = Vector2(0, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 224, 32, 48)
+
+[node name="BellVisual" type="Node2D" parent="Stations/OrderBell"]
+position = Vector2(16, -24)
+
+[node name="BasePlate" type="Polygon2D" parent="Stations/OrderBell/BellVisual"]
+position = Vector2(-7, 0)
+color = Color(0.2, 0.21, 0.25, 1.0)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 3, 0, 3)
+
+[node name="BrassDome" type="Polygon2D" parent="Stations/OrderBell/BellVisual"]
+position = Vector2(0, 0)
+color = Color(0.94, 0.76, 0.22, 1.0)
+polygon = PackedVector2Array(-5, 0, -4, -5, -1, -7, 1, -7, 4, -5, 5, 0)
+
+[node name="Highlight" type="Polygon2D" parent="Stations/OrderBell/BellVisual"]
+position = Vector2(-3, -5)
+color = Color(1.0, 0.95, 0.7, 1.0)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Plunger" type="Polygon2D" parent="Stations/OrderBell/BellVisual"]
+position = Vector2(-1, -9)
+color = Color(0.85, 0.88, 0.92, 1.0)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/OrderBell"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/OrderBell/StaticBody2D"]
+position = Vector2(16, -12)
+shape = SubResource("RectangleShape2D_bell_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/OrderBell"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/OrderBell/InteractionArea"]
+position = Vector2(16, -4)
+shape = SubResource("RectangleShape2D_bell_area")
+
+[node name="ServingCounter" type="Node2D" parent="Stations"]
+position = Vector2(312, 136)
+
+[node name="TableLeft" type="Sprite2D" parent="Stations/ServingCounter"]
+position = Vector2(0, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 224, 48, 48)
+
+[node name="TableMid" type="Sprite2D" parent="Stations/ServingCounter"]
+position = Vector2(48, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(160, 224, 48, 48)
+
+[node name="TableRight" type="Sprite2D" parent="Stations/ServingCounter"]
+position = Vector2(96, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(336, 224, 48, 48)
+
+[node name="ServeSlot1" type="Marker2D" parent="Stations/ServingCounter"]
+position = Vector2(18, -24)
+
+[node name="ServeSlot2" type="Marker2D" parent="Stations/ServingCounter"]
+position = Vector2(54, -24)
+
+[node name="ServeSlot3" type="Marker2D" parent="Stations/ServingCounter"]
+position = Vector2(90, -24)
+
+[node name="ServeSlot4" type="Marker2D" parent="Stations/ServingCounter"]
+position = Vector2(126, -24)
+
+[node name="SampleDish1" type="Sprite2D" parent="Stations/ServingCounter"]
+position = Vector2(10, -32)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(176, 0, 16, 16)
+
+[node name="SampleDish2" type="Sprite2D" parent="Stations/ServingCounter"]
+position = Vector2(82, -32)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 16, 16, 16)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/ServingCounter"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/ServingCounter/StaticBody2D"]
+position = Vector2(72, -12)
+shape = SubResource("RectangleShape2D_serve_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/ServingCounter"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/ServingCounter/InteractionArea"]
+position = Vector2(72, -4)
+shape = SubResource("RectangleShape2D_serve_area")
+
+[node name="StationKompor" type="Node2D" parent="Stations"]
+position = Vector2(20, 160)
+
+[node name="ExhaustHood" type="Sprite2D" parent="Stations/StationKompor"]
+position = Vector2(0, -120)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(448, 32, 32, 48)
+
+[node name="Stove" type="Sprite2D" parent="Stations/StationKompor"]
+position = Vector2(0, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(224, 160, 32, 48)
+
+[node name="Pot" type="Sprite2D" parent="Stations/StationKompor"]
+position = Vector2(12, -34)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 160, 16, 16)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationKompor"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationKompor/StaticBody2D"]
+position = Vector2(16, -16)
+shape = SubResource("RectangleShape2D_kompor_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/StationKompor"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationKompor/InteractionArea"]
+position = Vector2(26, -16)
+shape = SubResource("RectangleShape2D_kompor_area")
+
+[node name="StationPotong" type="Node2D" parent="Stations"]
+position = Vector2(20, 248)
+
+[node name="PrepTable" type="Sprite2D" parent="Stations/StationPotong"]
+position = Vector2(0, -56)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 448, 32, 64)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationPotong"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationPotong/StaticBody2D"]
+position = Vector2(16, -24)
+shape = SubResource("RectangleShape2D_potong_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/StationPotong"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationPotong/InteractionArea"]
+position = Vector2(26, -24)
+shape = SubResource("RectangleShape2D_potong_area")
+
+[node name="StationCuci" type="Node2D" parent="Stations"]
+position = Vector2(20, 328)
+
+[node name="Sink" type="Sprite2D" parent="Stations/StationCuci"]
+position = Vector2(0, -56)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(160, 96, 32, 64)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationCuci"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationCuci/StaticBody2D"]
+position = Vector2(16, -24)
+shape = SubResource("RectangleShape2D_cuci_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/StationCuci"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationCuci/InteractionArea"]
+position = Vector2(26, -24)
+shape = SubResource("RectangleShape2D_cuci_area")
+
+[node name="TrashBin" type="Node2D" parent="Stations"]
+position = Vector2(60, 340)
+
+[node name="Sprite" type="Sprite2D" parent="Stations/TrashBin"]
+position = Vector2(0, -24)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 32, 16, 32)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/TrashBin"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/TrashBin/StaticBody2D"]
+position = Vector2(8, -4)
+shape = SubResource("RectangleShape2D_bin_body")
+
+[node name="StationMinuman" type="Node2D" parent="Stations"]
+position = Vector2(582, 264)
+
+[node name="DrinkDispenser" type="Sprite2D" parent="Stations/StationMinuman"]
+position = Vector2(0, -154)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(352, 80, 32, 80)
+
+[node name="RightCounter" type="Sprite2D" parent="Stations/StationMinuman"]
+position = Vector2(0, -88)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(416, 208, 32, 64)
+
+[node name="Blender" type="Sprite2D" parent="Stations/StationMinuman"]
+position = Vector2(8, -90)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(288, 0, 16, 32)
+
+[node name="Cups" type="Sprite2D" parent="Stations/StationMinuman"]
+position = Vector2(8, -64)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(208, 0, 16, 32)
+
+[node name="CleanDishCounter" type="Sprite2D" parent="Stations/StationMinuman"]
+position = Vector2(0, -38)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(144, 464, 32, 48)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationMinuman"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationMinuman/StaticBody2D"]
+position = Vector2(16, -68)
+shape = SubResource("RectangleShape2D_minuman_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/StationMinuman"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationMinuman/InteractionArea"]
+position = Vector2(4, -68)
+shape = SubResource("RectangleShape2D_minuman_area")
+
+[node name="StationBahan" type="Node2D" parent="Stations"]
+position = Vector2(520, 336)
+
+[node name="IngredientRack" type="Sprite2D" parent="Stations/StationBahan"]
+position = Vector2(0, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(352, 528, 48, 48)
+
+[node name="Fridge" type="Sprite2D" parent="Stations/StationBahan"]
+position = Vector2(48, -56)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 288, 48, 64)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationBahan"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationBahan/StaticBody2D"]
+position = Vector2(48, -20)
+shape = SubResource("RectangleShape2D_bahan_body")
+
+[node name="InteractionArea" type="Area2D" parent="Stations/StationBahan"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationBahan/InteractionArea"]
+position = Vector2(46, -26)
+shape = SubResource("RectangleShape2D_bahan_area")
