@@ -1,9 +1,10 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/kitchen/kitchen_room.gd" id="1_kitchen_room"]
 [ext_resource type="Script" path="res://scripts/kitchen/order_bell.gd" id="2_order_bell"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/professional_kitchen/professional_kitchen_withshadows.png" id="3_kitchen_sheet"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/professional_kitchen/professional_kitchen_room_door_tiles.png" id="4_door_sheet"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="5_player"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_top_wall"]
 size = Vector2(640, 72)
@@ -76,6 +77,9 @@ size = Vector2(94, 52)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bahan_area"]
 size = Vector2(108, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_island_body"]
+size = Vector2(142, 34)
 
 [node name="KitchenRoom" type="Node2D"]
 texture_filter = 1
@@ -2048,7 +2052,8 @@ position = Vector2(34, 34)
 shape = SubResource("RectangleShape2D_cashier_area")
 
 [node name="OrderBell" type="Node2D" parent="Stations"]
-position = Vector2(280, 136)
+position = Vector2(262, 146)
+scale = Vector2(1.25, 1.25)
 script = ExtResource("2_order_bell")
 
 [node name="CounterSprite" type="Sprite2D" parent="Stations/OrderBell"]
@@ -2094,7 +2099,8 @@ position = Vector2(16, -4)
 shape = SubResource("RectangleShape2D_bell_area")
 
 [node name="ServingCounter" type="Node2D" parent="Stations"]
-position = Vector2(312, 136)
+position = Vector2(302, 146)
+scale = Vector2(1.25, 1.25)
 
 [node name="TableLeft" type="Sprite2D" parent="Stations/ServingCounter"]
 position = Vector2(0, -40)
@@ -2156,10 +2162,11 @@ position = Vector2(72, -4)
 shape = SubResource("RectangleShape2D_serve_area")
 
 [node name="StationKompor" type="Node2D" parent="Stations"]
-position = Vector2(20, 160)
+position = Vector2(10, 168)
+scale = Vector2(1.25, 1.25)
 
 [node name="ExhaustHood" type="Sprite2D" parent="Stations/StationKompor"]
-position = Vector2(0, -120)
+position = Vector2(0, -102)
 texture = ExtResource("3_kitchen_sheet")
 centered = false
 region_enabled = true
@@ -2182,17 +2189,18 @@ region_rect = Rect2(48, 160, 16, 16)
 [node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationKompor"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationKompor/StaticBody2D"]
-position = Vector2(16, -16)
+position = Vector2(18, -16)
 shape = SubResource("RectangleShape2D_kompor_body")
 
 [node name="InteractionArea" type="Area2D" parent="Stations/StationKompor"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationKompor/InteractionArea"]
-position = Vector2(26, -16)
+position = Vector2(28, -16)
 shape = SubResource("RectangleShape2D_kompor_area")
 
 [node name="StationPotong" type="Node2D" parent="Stations"]
-position = Vector2(20, 248)
+position = Vector2(10, 238)
+scale = Vector2(1.25, 1.25)
 
 [node name="PrepTable" type="Sprite2D" parent="Stations/StationPotong"]
 position = Vector2(0, -56)
@@ -2204,17 +2212,18 @@ region_rect = Rect2(48, 448, 32, 64)
 [node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationPotong"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationPotong/StaticBody2D"]
-position = Vector2(16, -24)
+position = Vector2(18, -24)
 shape = SubResource("RectangleShape2D_potong_body")
 
 [node name="InteractionArea" type="Area2D" parent="Stations/StationPotong"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationPotong/InteractionArea"]
-position = Vector2(26, -24)
+position = Vector2(28, -24)
 shape = SubResource("RectangleShape2D_potong_area")
 
 [node name="StationCuci" type="Node2D" parent="Stations"]
-position = Vector2(20, 328)
+position = Vector2(10, 310)
+scale = Vector2(1.25, 1.25)
 
 [node name="Sink" type="Sprite2D" parent="Stations/StationCuci"]
 position = Vector2(0, -56)
@@ -2226,17 +2235,18 @@ region_rect = Rect2(160, 96, 32, 64)
 [node name="StaticBody2D" type="StaticBody2D" parent="Stations/StationCuci"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationCuci/StaticBody2D"]
-position = Vector2(16, -24)
+position = Vector2(18, -24)
 shape = SubResource("RectangleShape2D_cuci_body")
 
 [node name="InteractionArea" type="Area2D" parent="Stations/StationCuci"]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationCuci/InteractionArea"]
-position = Vector2(26, -24)
+position = Vector2(28, -24)
 shape = SubResource("RectangleShape2D_cuci_area")
 
 [node name="TrashBin" type="Node2D" parent="Stations"]
-position = Vector2(60, 340)
+position = Vector2(16, 344)
+scale = Vector2(1.25, 1.25)
 
 [node name="Sprite" type="Sprite2D" parent="Stations/TrashBin"]
 position = Vector2(0, -24)
@@ -2252,10 +2262,11 @@ position = Vector2(8, -4)
 shape = SubResource("RectangleShape2D_bin_body")
 
 [node name="StationMinuman" type="Node2D" parent="Stations"]
-position = Vector2(582, 264)
+position = Vector2(584, 248)
+scale = Vector2(1.25, 1.25)
 
 [node name="DrinkDispenser" type="Sprite2D" parent="Stations/StationMinuman"]
-position = Vector2(0, -154)
+position = Vector2(0, -138)
 texture = ExtResource("3_kitchen_sheet")
 centered = false
 region_enabled = true
@@ -2302,7 +2313,8 @@ position = Vector2(4, -68)
 shape = SubResource("RectangleShape2D_minuman_area")
 
 [node name="StationBahan" type="Node2D" parent="Stations"]
-position = Vector2(520, 336)
+position = Vector2(504, 336)
+scale = Vector2(1.25, 1.25)
 
 [node name="IngredientRack" type="Sprite2D" parent="Stations/StationBahan"]
 position = Vector2(0, -40)
@@ -2329,3 +2341,58 @@ shape = SubResource("RectangleShape2D_bahan_body")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/StationBahan/InteractionArea"]
 position = Vector2(46, -26)
 shape = SubResource("RectangleShape2D_bahan_area")
+
+[node name="CenterIsland" type="Node2D" parent="Stations"]
+position = Vector2(216, 266)
+scale = Vector2(1.25, 1.25)
+
+[node name="IslandLeft" type="Sprite2D" parent="Stations/CenterIsland"]
+position = Vector2(0, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 224, 48, 48)
+
+[node name="IslandMid" type="Sprite2D" parent="Stations/CenterIsland"]
+position = Vector2(48, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(160, 224, 48, 48)
+
+[node name="IslandRight" type="Sprite2D" parent="Stations/CenterIsland"]
+position = Vector2(96, -40)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(336, 224, 48, 48)
+
+[node name="PrepDish1" type="Sprite2D" parent="Stations/CenterIsland"]
+position = Vector2(18, -32)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(176, 0, 16, 16)
+
+[node name="PrepPot" type="Sprite2D" parent="Stations/CenterIsland"]
+position = Vector2(64, -32)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(48, 160, 16, 16)
+
+[node name="PrepDish2" type="Sprite2D" parent="Stations/CenterIsland"]
+position = Vector2(108, -32)
+texture = ExtResource("3_kitchen_sheet")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 16, 16, 16)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Stations/CenterIsland"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stations/CenterIsland/StaticBody2D"]
+position = Vector2(72, -14)
+shape = SubResource("RectangleShape2D_island_body")
+
+[node name="Player" parent="Stations" instance=ExtResource("5_player")]
+position = Vector2(306, 198)

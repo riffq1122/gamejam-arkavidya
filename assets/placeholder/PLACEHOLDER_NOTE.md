@@ -11,3 +11,7 @@
 - `professional_kitchen/professional_kitchen_room_door_tiles.png` — 16x16 room walls, floors, and doors
 - `professional_kitchen/Info.txt` — Original asset pack info
 - `professional_kitchen/PLACEHOLDER_README.txt` — Local folder placeholder notice
+- `character_template/16x16/` — 16x16 character sprite sheets (48x48 cells, ErisEsra's Character Template 4.2, placeholder)
+- `character_template/16x32/` — 16x32 character sprite sheets (48x48 cells, ErisEsra's Character Template 4.2, placeholder; currently used by Player)
+- `character_template/Read Me.txt` — Original character template license & info
+- `character_template/PLACEHOLDER_README.txt` — Local folder placeholder notice
