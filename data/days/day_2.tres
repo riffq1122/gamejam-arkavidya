@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DayData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/day_data.gd" id="1_day"]
+[ext_resource type="Resource" path="res://data/dishes/fried_chicken.tres" id="dish_fried_chicken"]
+[ext_resource type="Resource" path="res://data/dishes/fried_rice.tres" id="dish_fried_rice"]
+[ext_resource type="Resource" path="res://data/dishes/omelette.tres" id="dish_omelette"]
+[ext_resource type="Resource" path="res://data/dishes/mashed_potato.tres" id="dish_mashed_potato"]
+[ext_resource type="Resource" path="res://data/dishes/soup.tres" id="dish_soup"]
+[ext_resource type="Resource" path="res://data/dishes/es_teh.tres" id="dish_es_teh"]
+[ext_resource type="Resource" path="res://data/dishes/jus_jeruk.tres" id="dish_jus_jeruk"]
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="2_dish"]
+
+[resource]
+script = ExtResource("1_day")
+display_name = "Hari 2"
+shift_duration = 210.0
+safe_zone = 35.0
+menu = Array[ExtResource("2_dish")]([ExtResource("dish_fried_chicken"), ExtResource("dish_fried_rice"), ExtResource("dish_omelette"), ExtResource("dish_mashed_potato"), ExtResource("dish_soup"), ExtResource("dish_es_teh"), ExtResource("dish_jus_jeruk")])
+order_interval = 20.0
+drink_with_food_chance = 0.3
+boss_request_chance = 0.65
+normal_weight = 1.0
+weird_weight = 1.0
+chaos_weight = 0.4
+special_customer_chance = 0.25

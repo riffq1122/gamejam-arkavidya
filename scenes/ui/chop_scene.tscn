@@ -1,0 +1,180 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/chop_scene.gd" id="1_chop"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_dim"]
+bg_color = Color(0.04, 0.04, 0.07, 0.62)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_board"]
+bg_color = Color(0.78, 0.56, 0.33, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 14
+border_color = Color(0.55, 0.36, 0.18, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_key"]
+bg_color = Color(0.15, 0.15, 0.19, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 8
+border_color = Color(0.95, 0.95, 0.95, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar"]
+bg_color = Color(0.45, 0.85, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="ChopScene" type="PanelContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_dim")
+script = ExtResource("1_chop")
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Warning" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.45, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 30
+text = "! Ada masakan hampir gosong !"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "Potong!"
+horizontal_alignment = 1
+
+[node name="Board" type="Panel" parent="Center/Box"]
+custom_minimum_size = Vector2(760, 460)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_board")
+
+[node name="Food" type="TextureRect" parent="Center/Box/Board"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 240.0
+offset_top = 150.0
+offset_right = 520.0
+offset_bottom = 430.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Cuts" type="Control" parent="Center/Box/Board/Food"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Knife" type="Control" parent="Center/Box/Board"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 368.0
+offset_top = -20.0
+offset_right = 392.0
+offset_bottom = 150.0
+mouse_filter = 2
+
+[node name="Handle" type="ColorRect" parent="Center/Box/Board/Knife"]
+layout_mode = 0
+offset_right = 24.0
+offset_bottom = 60.0
+color = Color(0.32, 0.2, 0.12, 1)
+
+[node name="Blade" type="ColorRect" parent="Center/Box/Board/Knife"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 60.0
+offset_right = 22.0
+offset_bottom = 170.0
+color = Color(0.86, 0.88, 0.92, 1)
+
+[node name="Result" type="Label" parent="Center/Box/Board"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 84
+text = "Rapi!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="Center/Box"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="KeyA" type="Label" parent="Center/Box/Keys"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBox_key")
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="KeyD" type="Label" parent="Center/Box/Keys"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 52
+theme_override_styles/normal = SubResource("StyleBox_key")
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Center/Box"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 26
+text = "Tekan A dan D bergantian   ·   E / W / S: keluar"
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Center/Box"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(760, 22)
+layout_mode = 2
+theme_override_styles/fill = SubResource("StyleBox_bar")
+max_value = 1.0
+step = 0.0
+show_percentage = false

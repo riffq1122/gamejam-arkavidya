@@ -1,0 +1,122 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/boss_bubble.gd" id="1_bubble"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_bar"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 24.0
+content_margin_bottom = 14.0
+bg_color = Color(0.1, 0.1, 0.13, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.62, 0.47, 0.95, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_portrait"]
+bg_color = Color(0.08, 0.09, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.53, 0.59, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="BossBubble" type="PanelContainer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -540.0
+offset_top = -150.0
+offset_right = 540.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_bar")
+script = ExtResource("1_bubble")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Portrait" type="Panel" parent="Row"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_portrait")
+
+[node name="Boss" type="Node2D" parent="Row/Portrait"]
+position = Vector2(10, -4)
+scale = Vector2(3, 3)
+
+[node name="Shoulders" type="Polygon2D" parent="Row/Portrait/Boss"]
+position = Vector2(4, 21)
+color = Color(0.24, 0.36, 0.56, 1)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 15, 0, 15)
+
+[node name="ApronAccent" type="Polygon2D" parent="Row/Portrait/Boss"]
+position = Vector2(8, 23)
+color = Color(0.32, 0.46, 0.68, 1)
+polygon = PackedVector2Array(0, 0, 12, 0, 12, 13, 0, 13)
+
+[node name="Head" type="Polygon2D" parent="Row/Portrait/Boss"]
+position = Vector2(7, 7)
+color = Color(0.86, 0.68, 0.54, 1)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 14, 0, 14)
+
+[node name="Hair" type="Polygon2D" parent="Row/Portrait/Boss"]
+position = Vector2(6, 4)
+color = Color(0.22, 0.14, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 6, 0, 6)
+
+[node name="CapBrim" type="Polygon2D" parent="Row/Portrait/Boss"]
+position = Vector2(6, 8)
+color = Color(0.85, 0.32, 0.24, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 2, 0, 2)
+
+[node name="EyeL" type="Polygon2D" parent="Row/Portrait/Boss"]
+position = Vector2(10, 13)
+color = Color(0.14, 0.12, 0.16, 1)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="EyeR" type="Polygon2D" parent="Row/Portrait/Boss"]
+position = Vector2(16, 13)
+color = Color(0.14, 0.12, 0.16, 1)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="Text" type="VBoxContainer" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+
+[node name="Name" type="Label" parent="Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.62, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "Bos"
+
+[node name="Line" type="Label" parent="Row/Text"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Sopnya pakai timun aja, wortel lagi mahal!"
+autowrap_mode = 3
+
+[node name="Hint" type="Label" parent="Row/Text"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.8, 0.85, 1)
+theme_override_font_sizes/font_size = 18
+text = "Ikuti permintaannya: jarum ke kanan (Bos). Sajikan resep dasar: jarum ke kiri (Pelanggan)."

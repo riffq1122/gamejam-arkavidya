@@ -1,0 +1,505 @@
+[gd_scene format=3 uid="uid://coeijue05eprx"]
+
+[ext_resource type="PackedScene" path="res://scenes/stations/station_base.tscn" id="1_station"]
+[ext_resource type="Texture2D" uid="uid://jx3di4mvi08f" path="res://assets/placeholder/Kitchen/professional_kitchen/professional_kitchen.png" id="2_kitchen"]
+[ext_resource type="Texture2D" uid="uid://dwiofblkhg37d" path="res://assets/placeholder/Kitchen/professional_kitchen/professional_kitchen_room_door_tiles.png" id="3_room"]
+[ext_resource type="Texture2D" uid="uid://bijl7ib1p6nv5" path="res://assets/placeholder/Kitchen/extracted/wall_tile.png" id="4_wall"]
+[ext_resource type="Texture2D" uid="uid://1o2rgsa1eib4" path="res://assets/placeholder/Kitchen/extracted/floor_tile.png" id="5_floor"]
+[ext_resource type="PackedScene" path="res://scenes/ui/order_board.tscn" id="6_board"]
+[ext_resource type="Texture2D" uid="uid://cnqnd5q51m7rh" path="res://assets/placeholder/food/processed/serve_bell.png" id="7_bell"]
+[ext_resource type="Script" uid="uid://bjq38rabave5t" path="res://scripts/art_sprite.gd" id="8_artsprite"]
+[ext_resource type="PackedScene" uid="uid://x74t8lfawkdv" path="res://scenes/player/player.tscn" id="9_player"]
+[ext_resource type="PackedScene" path="res://scenes/stations/counter.tscn" id="10_counter"]
+[ext_resource type="PackedScene" path="res://scenes/stations/trash.tscn" id="11_trash"]
+[ext_resource type="PackedScene" path="res://scenes/stations/ingredient_source.tscn" id="12_source"]
+[ext_resource type="Script" uid="uid://pcxviuhlx1rx" path="res://scripts/data/ingredient_data.gd" id="13_ingredient_data"]
+[ext_resource type="PackedScene" path="res://scenes/stations/cooking_station.tscn" id="23_cooking"]
+[ext_resource type="PackedScene" path="res://scenes/stations/prep_station.tscn" id="24_prep"]
+[ext_resource type="PackedScene" path="res://scenes/stations/plate_stack.tscn" id="25_plates"]
+[ext_resource type="PackedScene" path="res://scenes/stations/serve_counter.tscn" id="26_serve"]
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_bubble.tscn" id="27_bubble"]
+[ext_resource type="Script" uid="uid://dv6gh4ywj1n7a" path="res://scripts/game.gd" id="28_game"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shift_hud.tscn" id="29_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shift_summary.tscn" id="30_summary"]
+[ext_resource type="PackedScene" path="res://scenes/stations/pour_station.tscn" id="31_pour"]
+[ext_resource type="PackedScene" path="res://scenes/ui/recipe_book.tscn" id="32_book"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="33_pause"]
+[ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="ing_ayam"]
+[ext_resource type="Resource" path="res://data/ingredients/es_teh.tres" id="ing_es_teh"]
+[ext_resource type="Resource" path="res://data/ingredients/jus_jeruk.tres" id="ing_jus_jeruk"]
+[ext_resource type="Resource" path="res://data/ingredients/kentang.tres" id="ing_kentang"]
+[ext_resource type="Resource" uid="uid://d4kavty0g0pg1" path="res://data/ingredients/kol.tres" id="ing_kol"]
+[ext_resource type="Resource" path="res://data/ingredients/mentega.tres" id="ing_mentega"]
+[ext_resource type="Resource" path="res://data/ingredients/mie.tres" id="ing_mie"]
+[ext_resource type="Resource" path="res://data/ingredients/nasi.tres" id="ing_nasi"]
+[ext_resource type="Resource" path="res://data/ingredients/telur.tres" id="ing_telur"]
+[ext_resource type="Resource" path="res://data/ingredients/timun.tres" id="ing_timun"]
+[ext_resource type="Resource" path="res://data/ingredients/wortel.tres" id="ing_wortel"]
+
+[sub_resource type="AtlasTexture" id="Atlas_hood"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(456, 33, 23, 47)
+
+[sub_resource type="AtlasTexture" id="Atlas_rack1"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(257, 34, 31, 21)
+
+[sub_resource type="AtlasTexture" id="Atlas_rack2"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(289, 34, 47, 23)
+
+[sub_resource type="AtlasTexture" id="Atlas_rack3"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(417, 98, 31, 21)
+
+[sub_resource type="AtlasTexture" id="Atlas_rack4"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(449, 96, 31, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_door"]
+atlas = ExtResource("3_room")
+region = Rect2(208, 292, 64, 60)
+
+[sub_resource type="RectangleShape2D" id="Shape_top"]
+size = Vector2(1920, 298)
+
+[sub_resource type="RectangleShape2D" id="Shape_side"]
+size = Vector2(45, 1080)
+
+[sub_resource type="RectangleShape2D" id="Shape_bottom"]
+size = Vector2(1920, 29)
+
+[sub_resource type="AtlasTexture" id="Atlas_fry"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(230, 164, 25, 43)
+
+[sub_resource type="AtlasTexture" id="Atlas_boil"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(198, 164, 25, 43)
+
+[sub_resource type="AtlasTexture" id="Atlas_chop"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(54, 453, 25, 58)
+
+[sub_resource type="AtlasTexture" id="Atlas_mash"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(118, 462, 25, 49)
+
+[sub_resource type="AtlasTexture" id="Atlas_serve"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(49, 232, 31, 40)
+
+[sub_resource type="AtlasTexture" id="Atlas_counter1"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(1, 232, 47, 40)
+
+[sub_resource type="AtlasTexture" id="Atlas_counter2"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(241, 232, 47, 40)
+
+[sub_resource type="AtlasTexture" id="Atlas_counter3"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(337, 232, 47, 40)
+
+[sub_resource type="AtlasTexture" id="Atlas_shelf"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(208, 443, 47, 66)
+
+[sub_resource type="AtlasTexture" id="Atlas_tools"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(356, 86, 27, 73)
+
+[sub_resource type="AtlasTexture" id="Atlas_plates"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(145, 465, 31, 47)
+
+[sub_resource type="AtlasTexture" id="Atlas_crate"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(353, 531, 47, 45)
+
+[sub_resource type="AtlasTexture" id="Atlas_fridge"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(196, 288, 43, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_pot"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(48, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_dish1"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_dish2"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(192, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_bin"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(96, 32, 16, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_drink_counter"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(416, 208, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas_blender"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(288, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_cups"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(208, 0, 16, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas_register"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(0, 208, 16, 16)
+
+[sub_resource type="AtlasTexture" id="Atlas_island_mid"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(161, 232, 47, 40)
+
+[node name="Game" type="Node2D" unique_id=1825710246]
+script = ExtResource("28_game")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1444984255]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.17, 0.16, 0.19, 1)
+
+[node name="RoomFrame" type="ColorRect" parent="." unique_id=2072792443]
+offset_left = 39.0
+offset_top = 100.0
+offset_right = 1881.0
+offset_bottom = 1057.0
+color = Color(0.3, 0.31, 0.35, 1)
+
+[node name="BackWall" type="Sprite2D" parent="." unique_id=1750361775]
+texture_repeat = 2
+position = Vector2(45, 106)
+scale = Vector2(3, 3)
+texture = ExtResource("4_wall")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 610, 64)
+script = ExtResource("8_artsprite")
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=1747966190]
+texture_repeat = 2
+position = Vector2(45, 298)
+scale = Vector2(3, 3)
+texture = ExtResource("5_floor")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 610, 251)
+script = ExtResource("8_artsprite")
+
+[node name="WallDecor" type="Node2D" parent="." unique_id=577220122]
+
+[node name="Hood" type="Sprite2D" parent="WallDecor" unique_id=227116530]
+position = Vector2(117, 184)
+scale = Vector2(3, 3)
+texture = SubResource("Atlas_hood")
+script = ExtResource("8_artsprite")
+
+[node name="OrderBoard" parent="WallDecor" unique_id=1119693141 instance=ExtResource("6_board")]
+offset_left = 335.0
+offset_top = 118.0
+offset_right = 767.0
+offset_bottom = 286.0
+
+[node name="BossWindow" type="Node2D" parent="WallDecor"]
+position = Vector2(816, 126)
+scale = Vector2(3, 3)
+
+[node name="FrameOuter" type="Polygon2D" parent="WallDecor/BossWindow"]
+position = Vector2(0, 0)
+color = Color(0.22, 0.23, 0.28, 1)
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 56, 0, 56)
+
+[node name="FrameTrim" type="Polygon2D" parent="WallDecor/BossWindow"]
+position = Vector2(2, 2)
+color = Color(0.5, 0.53, 0.59, 1)
+polygon = PackedVector2Array(0, 0, 64, 0, 64, 50, 0, 50)
+
+[node name="InteriorDark" type="Polygon2D" parent="WallDecor/BossWindow"]
+position = Vector2(5, 5)
+color = Color(0.08, 0.09, 0.14, 1)
+polygon = PackedVector2Array(0, 0, 58, 0, 58, 42, 0, 42)
+
+[node name="Boss" type="Node2D" parent="WallDecor/BossWindow"]
+position = Vector2(14, 11)
+
+[node name="Shoulders" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
+position = Vector2(4, 21)
+color = Color(0.24, 0.36, 0.56, 1)
+polygon = PackedVector2Array(0, 0, 20, 0, 20, 15, 0, 15)
+
+[node name="ApronAccent" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
+position = Vector2(8, 23)
+color = Color(0.32, 0.46, 0.68, 1)
+polygon = PackedVector2Array(0, 0, 12, 0, 12, 13, 0, 13)
+
+[node name="Head" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
+position = Vector2(7, 7)
+color = Color(0.86, 0.68, 0.54, 1)
+polygon = PackedVector2Array(0, 0, 14, 0, 14, 14, 0, 14)
+
+[node name="Hair" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
+position = Vector2(6, 4)
+color = Color(0.22, 0.14, 0.1, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 6, 0, 6)
+
+[node name="CapBrim" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
+position = Vector2(6, 8)
+color = Color(0.85, 0.32, 0.24, 1)
+polygon = PackedVector2Array(0, 0, 16, 0, 16, 2, 0, 2)
+
+[node name="EyeL" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
+position = Vector2(10, 13)
+color = Color(0.14, 0.12, 0.16, 1)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="EyeR" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
+position = Vector2(16, 13)
+color = Color(0.14, 0.12, 0.16, 1)
+polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+
+[node name="CounterSill" type="Polygon2D" parent="WallDecor/BossWindow"]
+position = Vector2(0, 47)
+color = Color(0.72, 0.75, 0.8, 1)
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 9, 0, 9)
+
+[node name="CounterSillEdge" type="Polygon2D" parent="WallDecor/BossWindow"]
+position = Vector2(0, 54)
+color = Color(0.38, 0.41, 0.46, 1)
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 2, 0, 2)
+
+[node name="Register" type="Sprite2D" parent="WallDecor/BossWindow"]
+position = Vector2(46, 33)
+texture = SubResource("Atlas_register")
+centered = false
+
+[node name="Rack1" type="Sprite2D" parent="WallDecor" unique_id=1644003645]
+position = Vector2(1086, 152.5)
+scale = Vector2(3, 3)
+texture = SubResource("Atlas_rack1")
+script = ExtResource("8_artsprite")
+
+[node name="Rack2" type="Sprite2D" parent="WallDecor" unique_id=942221302]
+position = Vector2(1206, 155.5)
+scale = Vector2(3, 3)
+texture = SubResource("Atlas_rack2")
+script = ExtResource("8_artsprite")
+
+[node name="Rack3" type="Sprite2D" parent="WallDecor" unique_id=1079076541]
+position = Vector2(1332, 155.5)
+scale = Vector2(3, 3)
+texture = SubResource("Atlas_rack3")
+script = ExtResource("8_artsprite")
+
+[node name="Rack4" type="Sprite2D" parent="WallDecor" unique_id=107131017]
+position = Vector2(1428, 145)
+scale = Vector2(3, 3)
+texture = SubResource("Atlas_rack4")
+script = ExtResource("8_artsprite")
+
+[node name="Door" type="Sprite2D" parent="WallDecor" unique_id=1604297822]
+position = Vector2(1738.5, 226)
+scale = Vector2(3, 3)
+texture = SubResource("Atlas_door")
+script = ExtResource("8_artsprite")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1470866008]
+
+[node name="Top" type="CollisionShape2D" parent="Bounds" unique_id=454694352]
+position = Vector2(960, 149)
+shape = SubResource("Shape_top")
+
+[node name="Left" type="CollisionShape2D" parent="Bounds" unique_id=266367937]
+position = Vector2(22.5, 540)
+shape = SubResource("Shape_side")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=873185026]
+position = Vector2(1897.5, 540)
+shape = SubResource("Shape_side")
+
+[node name="Bottom" type="CollisionShape2D" parent="Bounds" unique_id=2079808530]
+position = Vector2(960, 1065.5)
+shape = SubResource("Shape_bottom")
+
+[node name="Stations" type="Node2D" parent="." unique_id=1425214368]
+
+[node name="Goreng" parent="Stations" unique_id=1662220001 instance=ExtResource("23_cooking")]
+position = Vector2(115.5, 428.5)
+cook_state = 2
+has_teflon = true
+texture = SubResource("Atlas_fry")
+label_text = "Goreng"
+
+[node name="Rebus" parent="Stations" unique_id=167861374 instance=ExtResource("23_cooking")]
+position = Vector2(115.5, 560.5)
+cook_state = 3
+has_pot = true
+texture = SubResource("Atlas_boil")
+label_text = "Rebus"
+
+[node name="Potong" parent="Stations" unique_id=1295173530 instance=ExtResource("24_prep")]
+position = Vector2(115.5, 718)
+mode = 0
+input_state = 0
+output_state = 1
+texture = SubResource("Atlas_chop")
+label_text = "Potong"
+
+[node name="Mashing" parent="Stations" unique_id=496270539 instance=ExtResource("24_prep")]
+position = Vector2(115.5, 884.5)
+mode = 1
+input_state = 3
+output_state = 4
+texture = SubResource("Atlas_mash")
+label_text = "Mashing"
+
+[node name="TempatSampah" parent="Stations" unique_id=306238137 instance=ExtResource("11_trash")]
+position = Vector2(78, 1004)
+texture = SubResource("Atlas_bin")
+label_text = "Sampah"
+
+[node name="MejaSaji" parent="Stations" unique_id=468654380 instance=ExtResource("26_serve")]
+position = Vector2(846, 364)
+texture = SubResource("Atlas_serve")
+label_text = "Meja Saji"
+
+[node name="Counter1" parent="Stations" unique_id=409389383 instance=ExtResource("10_counter")]
+position = Vector2(963, 364)
+texture = SubResource("Atlas_counter1")
+label_text = "Counter"
+
+[node name="Counter2" parent="Stations" unique_id=337021822 instance=ExtResource("10_counter")]
+position = Vector2(1107, 364)
+texture = SubResource("Atlas_counter2")
+label_text = "Counter"
+
+[node name="Counter3" parent="Stations" unique_id=279815094 instance=ExtResource("10_counter")]
+position = Vector2(1251, 364)
+texture = SubResource("Atlas_counter3")
+label_text = "Counter"
+
+[node name="RakBahan" parent="Stations" unique_id=1514152163 instance=ExtResource("12_source")]
+position = Vector2(1557, 235)
+ingredients = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_nasi"), ExtResource("ing_mie")])
+texture = SubResource("Atlas_shelf")
+label_text = "Rak Bahan"
+
+[node name="RakAlat" parent="Stations" unique_id=825718910 instance=ExtResource("1_station")]
+position = Vector2(1812, 335.5)
+texture = SubResource("Atlas_tools")
+
+[node name="Minuman" parent="Stations" unique_id=752086483 instance=ExtResource("31_pour")]
+position = Vector2(1812, 541)
+drinks = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_es_teh"), ExtResource("ing_jus_jeruk")])
+texture = SubResource("Atlas_drink_counter")
+label_text = "Minuman"
+
+[node name="Piring" parent="Stations" unique_id=1155324807 instance=ExtResource("25_plates")]
+position = Vector2(1812, 707.5)
+texture = SubResource("Atlas_plates")
+label_text = "Piring"
+
+[node name="PetiBahan" parent="Stations" unique_id=807746352 instance=ExtResource("12_source")]
+position = Vector2(1602, 948)
+ingredients = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_kentang"), ExtResource("ing_wortel"), ExtResource("ing_kol"), ExtResource("ing_timun")])
+texture = SubResource("Atlas_crate")
+label_text = "Peti Bahan"
+
+[node name="Kulkas" parent="Stations" unique_id=1108918553 instance=ExtResource("12_source")]
+position = Vector2(1782, 918)
+ingredients = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_ayam"), ExtResource("ing_telur"), ExtResource("ing_mentega")])
+texture = SubResource("Atlas_fridge")
+label_text = "Kulkas"
+
+[node name="Pulau1" parent="Stations" instance=ExtResource("10_counter")]
+position = Vector2(774, 738)
+texture = SubResource("Atlas_counter1")
+label_text = "Counter"
+
+[node name="Pulau2" parent="Stations" instance=ExtResource("10_counter")]
+position = Vector2(918, 738)
+texture = SubResource("Atlas_island_mid")
+label_text = "Counter"
+
+[node name="Pulau3" parent="Stations" instance=ExtResource("10_counter")]
+position = Vector2(1062, 738)
+texture = SubResource("Atlas_counter3")
+label_text = "Counter"
+
+[node name="Pot" type="Sprite2D" parent="Stations/Rebus"]
+visible = false
+position = Vector2(0, -30)
+texture = SubResource("Atlas_pot")
+script = ExtResource("8_artsprite")
+
+[node name="Blender" type="Sprite2D" parent="Stations/Minuman"]
+position = Vector2(0, -54)
+texture = SubResource("Atlas_blender")
+script = ExtResource("8_artsprite")
+
+[node name="Cups" type="Sprite2D" parent="Stations/Minuman"]
+position = Vector2(0, 24)
+texture = SubResource("Atlas_cups")
+script = ExtResource("8_artsprite")
+
+[node name="Dish" type="Sprite2D" parent="Stations/Counter1"]
+position = Vector2(-46, -34)
+texture = SubResource("Atlas_dish1")
+script = ExtResource("8_artsprite")
+
+[node name="Dish" type="Sprite2D" parent="Stations/Counter3"]
+position = Vector2(46, -34)
+texture = SubResource("Atlas_dish2")
+script = ExtResource("8_artsprite")
+
+[node name="Dish" type="Sprite2D" parent="Stations/Pulau1"]
+position = Vector2(-46, -34)
+texture = SubResource("Atlas_dish1")
+script = ExtResource("8_artsprite")
+
+[node name="Pot" type="Sprite2D" parent="Stations/Pulau2"]
+position = Vector2(46, -34)
+texture = SubResource("Atlas_pot")
+script = ExtResource("8_artsprite")
+
+[node name="Dish" type="Sprite2D" parent="Stations/Pulau3"]
+position = Vector2(46, -34)
+texture = SubResource("Atlas_dish2")
+script = ExtResource("8_artsprite")
+
+[node name="CounterDecor" type="Node2D" parent="." unique_id=1360888521]
+
+[node name="ServeBell" type="Sprite2D" parent="CounterDecor" unique_id=1568684547]
+position = Vector2(846, 322)
+texture = ExtResource("7_bell")
+
+[node name="Player" parent="." unique_id=15198625 instance=ExtResource("9_player")]
+position = Vector2(918, 600)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1444029821]
+layer = 2
+
+[node name="TopBar" type="ColorRect" parent="HUD" unique_id=1079181936]
+offset_right = 1920.0
+offset_bottom = 94.0
+color = Color(0.21, 0.2, 0.24, 1)
+
+[node name="ShiftHUD" parent="HUD/TopBar" unique_id=1400689234 instance=ExtResource("29_hud")]
+layout_mode = 0
+offset_left = 410.0
+offset_top = 5.0
+offset_right = 1510.0
+offset_bottom = 89.0
+
+[node name="BossBubble" parent="HUD" unique_id=811332599 instance=ExtResource("27_bubble")]
+
+[node name="RecipeBook" parent="HUD" unique_id=1763919207 instance=ExtResource("32_book")]
+
+[node name="PauseMenu" parent="HUD" unique_id=722409220 instance=ExtResource("33_pause")]
+
+[node name="ShiftSummary" parent="HUD" unique_id=127023137 instance=ExtResource("30_summary")]

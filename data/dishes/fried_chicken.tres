@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_dish"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/food/processed/fried_chicken.png" id="3_icon"]
+[ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="ing_ayam"]
+[ext_resource type="Resource" path="res://data/ingredients/nasi.tres" id="ing_nasi"]
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_ayam")
+state = 2
+
+[sub_resource type="Resource" id="entry_3"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_nasi")
+state = 0
+
+[resource]
+script = ExtResource("1_dish")
+id = &"fried_chicken"
+display_name = "Fried Chicken"
+icon = ExtResource("3_icon")
+base_recipe = Array[ExtResource("2_entry")]([SubResource("entry_1"), SubResource("entry_3")])

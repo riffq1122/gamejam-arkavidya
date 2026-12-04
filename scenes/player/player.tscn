@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://x74t8lfawkdv"]
+
+[ext_resource type="Script" uid="uid://btc6p4rd1xrjp" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" uid="uid://c3thqb3i2eike" path="res://assets/placeholder/character/kaf_frames.tres" id="2_frames"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(52, 25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_probe"]
+size = Vector2(24, 24)
+
+[node name="Player" type="CharacterBody2D" unique_id=640854446]
+motion_mode = 1
+script = ExtResource("1_player")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=103193219]
+position = Vector2(0, -50)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("2_frames")
+animation = &"run_up"
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=57520326]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=418816734]
+position = Vector2(0, 12)
+collision_layer = 0
+monitoring = false
+monitorable = false
+
+[node name="Probe" type="CollisionShape2D" parent="InteractArea" unique_id=1922601862]
+shape = SubResource("RectangleShape2D_probe")
