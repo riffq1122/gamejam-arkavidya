@@ -33,7 +33,7 @@ func can_interact(player: Player) -> bool:
 		var held: Item = player.held_item as Item
 		return held != null and held.state == input_state and held.can_become(output_state)
 	# Resume an unfinished item, or pick up / plate a finished one.
-	return player.held_item == null or _can_scoop(player)
+	return not _food_is_ready() or _can_scoop(player) or player.can_hold_more()
 
 
 func interact(player: Player) -> void:

@@ -102,17 +102,25 @@ func is_warning() -> bool:
 	return _warning_on
 
 
+func is_cooking() -> bool:
+	return _is_cooking()
+
+
+func is_melting() -> bool:
+	return _pan == Pan.MELTING
+
+
 func can_interact(player: Player) -> bool:
 	var held: Holdable = player.held_item
-	if held == null:
-		# A finished soup leaves only on a plate; before that, the last ingredient can be taken back out.
-		return item != null and _complete_soup() == null
-	if held is Plate:
-		return _can_scoop(player)
-	if _is_butter(held):
-		return has_teflon and _pan == Pan.DRY and item == null
+	if held is Plate and _can_scoop(player):
+		return true
+	if _is_butter(held) and has_teflon and _pan == Pan.DRY and item == null:
+		return true
 	# Wait for the mentega to finish melting before the food goes in.
-	return _pan != Pan.MELTING and _menu_picker == null and held is Item and _can_add(held as Item)
+	if _pan != Pan.MELTING and _menu_picker == null and held is Item and _can_add(held as Item):
+		return true
+	# A finished soup leaves only on a plate; otherwise take the item if the chef has room.
+	return item != null and _complete_soup() == null and player.can_hold_more()
 
 
 func interact(player: Player) -> void:
@@ -123,14 +131,15 @@ func interact(player: Player) -> void:
 		_melt_left = Balance.BUTTER_MELT_TIME
 		AudioManager.play_sfx(&"cook_start")
 		_pan_changed()
-	elif held == null:
-		player.hold(take_item())
-	elif held is Plate:
+	elif held is Plate and _can_scoop(player):
 		_scoop(player)
-	elif has_pot and item == null:
-		_start_pot(player)
+	elif _pan != Pan.MELTING and _menu_picker == null and held is Item and _can_add(held as Item):
+		if has_pot and item == null:
+			_start_pot(player)
+		else:
+			_add_food(player.release_item() as Item)
 	else:
-		_add_food(player.release_item() as Item)
+		player.hold(take_item())
 
 
 ## Takes the last food out (a soup is taken one item at a time by _scoop).

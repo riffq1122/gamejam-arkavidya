@@ -89,6 +89,8 @@ func is_empty() -> bool:
 
 func _draw() -> void:
 	var radius: float = RADIUS * Art.SCALE
+	# Soft grounded drop shadow under the plate.
+	draw_circle(Vector2(4.0, 7.0), radius * 1.04, Color(0.0, 0.0, 0.0, 0.22))
 	draw_circle(Vector2.ZERO, radius, PLATE_COLOR)
 	draw_arc(Vector2.ZERO, radius, 0.0, TAU, 48, RIM_COLOR, 3.0)
 	draw_arc(Vector2.ZERO, radius * 0.7, 0.0, TAU, 48, RIM_COLOR.lightened(0.4), 2.0)

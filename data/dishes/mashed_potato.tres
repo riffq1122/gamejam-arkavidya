@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_dish"]
 [ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="2_entry"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/food/processed/mashed_potato.png" id="3_icon"]
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Makanan jadi/Mash potato 1.png" id="3_icon"]
 [ext_resource type="Resource" path="res://data/ingredients/kentang.tres" id="ing_kentang"]
 [ext_resource type="Resource" path="res://data/ingredients/mentega.tres" id="ing_mentega"]
 

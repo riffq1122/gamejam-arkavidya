@@ -1,0 +1,143 @@
+[gd_resource type="SpriteFrames" load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(front)/stop.png" id="1_f_stop"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(front)/jalan-kiri-1.png" id="2_f_l1"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(front)/jalan-kiri-2.png" id="3_f_l2"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(front)/jalan-kanan-1.png" id="4_f_r1"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(front)/jalan-kanan-2.png" id="5_f_r2"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(back)/stop-b.png" id="6_b_stop"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(back)/jalan-b-kiri-1.png" id="7_b_l1"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(back)/jalan-b-kiri-2.png" id="8_b_l2"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(back)/jalan-b-kanan-1.png" id="9_b_r1"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(back)/jalan-b-kanan-2.png" id="10_b_r2"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(left)/jalan-samping-kiri-1.png" id="11_l1"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(left)/jalan-samping-kiri-2.png" id="12_l2"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(left)/jalan-samping-kiri-3.png" id="13_l3"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(left)/jalan-samping-kiri-4.png" id="14_l4"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(left)/jalan-samping-kiri-5.png" id="15_l5"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(right)/jalan-samping-kanan-1.png" id="16_r1"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(right)/jalan-samping-kanan-2.png" id="17_r2"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(right)/jalan-samping-kanan-3.png" id="18_r3"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(right)/jalan-samping-kanan-4.png" id="19_r4"]
+[ext_resource type="Texture2D" path="res://assets/character/char/walk(right)/jalan-samping-kanan-5.png" id="20_r5"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_f_stop")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_r1")
+}],
+"loop": true,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_l1")
+}],
+"loop": true,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_b_stop")
+}],
+"loop": true,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_f_l1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_f_l2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_f_stop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f_r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_f_r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_f_stop")
+}],
+"loop": true,
+"name": &"run_down",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_r3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_r4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_r5")
+}],
+"loop": true,
+"name": &"run_left",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_l1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_l2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_l3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_l4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_l5")
+}],
+"loop": true,
+"name": &"run_right",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_b_l1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_b_l2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b_stop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_b_r1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_b_r2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b_stop")
+}],
+"loop": true,
+"name": &"run_up",
+"speed": 10.0
+}]

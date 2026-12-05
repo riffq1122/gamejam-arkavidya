@@ -9,20 +9,20 @@ extends Station
 
 func can_interact(player: Player) -> bool:
 	var held: Holdable = player.held_item
-	if held == null:
-		return item != null
 	if item == null:
+		return held != null
+	if _can_scoop(player) or (item is Plate and Plate.accepts(held)):
 		return true
-	return _can_scoop(player) or (item is Plate and Plate.accepts(held))
+	return player.can_hold_more()
 
 
 func interact(player: Player) -> void:
 	var held: Holdable = player.held_item
-	if held == null:
-		player.hold(take_item())
-	elif item == null:
+	if item == null:
 		place_item(player.release_item())
 	elif _can_scoop(player):
 		_scoop(player)
 	elif item is Plate and Plate.accepts(held):
 		(item as Plate).add_item(player.release_item() as Item)
+	else:
+		player.hold(take_item())

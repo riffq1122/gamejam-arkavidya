@@ -162,7 +162,10 @@ func _moved() -> bool:
 
 
 func _holding(id: StringName) -> bool:
-	return _player.held_item is Item and (_player.held_item as Item).data.id == id
+	for carried: Holdable in _player.held_items:
+		if carried is Item and (carried as Item).data.id == id:
+			return true
+	return false
 
 
 func _goreng() -> CookingStation:
@@ -186,7 +189,7 @@ func _holding_plate() -> bool:
 
 
 func _plate_down() -> bool:
-	return _plates().any(func(plate: Plate) -> bool: return plate != _player.held_item)
+	return _plates().any(func(plate: Plate) -> bool: return not (plate in _player.held_items))
 
 
 func _plate_has(id: StringName, state: Item.State) -> bool:
@@ -208,8 +211,9 @@ func _pressed_interact() -> bool:
 ## Every plate in the kitchen: in hand, on a station, or on the floor.
 func _plates() -> Array[Plate]:
 	var found: Array[Plate] = []
-	if _player.held_item is Plate:
-		found.append(_player.held_item as Plate)
+	for carried: Holdable in _player.held_items:
+		if carried is Plate:
+			found.append(carried as Plate)
 	for station: Node in _stations.get_children():
 		if station is Station and (station as Station).item is Plate:
 			found.append((station as Station).item as Plate)

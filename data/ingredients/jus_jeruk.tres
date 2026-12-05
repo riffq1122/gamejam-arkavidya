@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="IngredientData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/ingredient_data.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/food/PixelFoodThemedAssets/Drinks/Lemonade.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Makanan jadi/Jus jeruk 1.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_script")

@@ -24,13 +24,16 @@ func _label_detail() -> String:
 
 func can_interact(player: Player) -> bool:
 	if item != null:
-		return player.held_item == null or _can_scoop(player)
-	return player.held_item == null and not drinks.is_empty() and _picker == null
+		return player.can_hold_more() or _can_scoop(player)
+	return player.can_hold_more() and not drinks.is_empty() and _picker == null
 
 
 func interact(player: Player) -> void:
 	if item != null:
-		super.interact(player)
+		if _can_scoop(player):
+			_scoop(player)
+		else:
+			player.hold(take_item())
 		return
 	_player = player
 	player.input_locked = true

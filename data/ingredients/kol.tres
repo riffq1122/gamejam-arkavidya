@@ -1,15 +1,13 @@
 [gd_resource type="Resource" script_class="IngredientData" format=3 uid="uid://d4kavty0g0pg1"]
 
 [ext_resource type="Script" uid="uid://pcxviuhlx1rx" path="res://scripts/data/ingredient_data.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://jx3di4mvi08f" path="res://assets/placeholder/Kitchen/professional_kitchen/professional_kitchen.png" id="2_atlas"]
-
-[sub_resource type="AtlasTexture" id="Atlas_icon"]
-atlas = ExtResource("2_atlas")
-region = Rect2(2, 4, 11, 10)
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah/Kol Mentah 1.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan potong/Kol potong 1.png" id="3_chopped"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"kol"
 display_name = "Kol"
-icon = SubResource("Atlas_icon")
+icon = ExtResource("2_icon")
+chopped_icon = ExtResource("3_chopped")
 allowed_states = Array[int]([1])

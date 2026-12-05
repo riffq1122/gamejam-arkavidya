@@ -8,6 +8,8 @@ extends Resource
 @export var display_name: String
 ## Placeholder icon; replace the file to swap in final art.
 @export var icon: Texture2D
+## Optional icon shown once the ingredient is CHOPPED.
+@export var chopped_icon: Texture2D
 ## States this ingredient can be turned into (RAW is always allowed).
 ## A station refuses an ingredient whose target state is not in this list.
 @export var allowed_states: Array[Item.State] = []

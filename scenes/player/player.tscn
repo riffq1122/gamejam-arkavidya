@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://x74t8lfawkdv"]
 
 [ext_resource type="Script" uid="uid://btc6p4rd1xrjp" path="res://scripts/player/player.gd" id="1_player"]
-[ext_resource type="SpriteFrames" uid="uid://c3thqb3i2eike" path="res://assets/placeholder/character/kaf_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://assets/character/chef_frames.tres" id="2_frames"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(52, 25)
@@ -14,10 +14,11 @@ motion_mode = 1
 script = ExtResource("1_player")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=103193219]
-position = Vector2(0, -50)
-scale = Vector2(3, 3)
+texture_filter = 2
+position = Vector2(0, -98)
+scale = Vector2(0.18, 0.18)
 sprite_frames = ExtResource("2_frames")
-animation = &"run_up"
+animation = &"idle_down"
 
 [node name="Collision" type="CollisionShape2D" parent="." unique_id=57520326]
 position = Vector2(0, -12)

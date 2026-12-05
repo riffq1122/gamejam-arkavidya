@@ -6,11 +6,12 @@ extends Station
 
 func can_interact(player: Player) -> bool:
 	var held: Holdable = player.held_item
-	return held == null or (held is Plate and (held as Plate).is_empty())
+	return (held is Plate and (held as Plate).is_empty()) or player.can_hold_more()
 
 
 func interact(player: Player) -> void:
-	if player.held_item == null:
-		player.hold(Plate.new())
-	else:
+	var held: Holdable = player.held_item
+	if held is Plate and (held as Plate).is_empty():
 		player.release_item().queue_free()
+	else:
+		player.hold(Plate.new())

@@ -24,7 +24,7 @@ func _label_detail() -> String:
 
 
 func can_interact(player: Player) -> bool:
-	return player.held_item == null and not ingredients.is_empty() and _picker == null
+	return player.can_hold_more() and not ingredients.is_empty() and _picker == null
 
 
 func interact(player: Player) -> void:

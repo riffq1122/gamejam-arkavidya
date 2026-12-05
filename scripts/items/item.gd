@@ -92,17 +92,33 @@ func _refresh() -> void:
 	if data == null or data.icon == null:
 		push_error("Item has no IngredientData/icon set")
 		return
-	sprite.texture = data.icon
-	var icon_size: Vector2 = data.icon.get_size()
+	var tex: Texture2D = data.chopped_icon if state == State.CHOPPED and data.chopped_icon != null else data.icon
+	sprite.texture = tex
+	var icon_size: Vector2 = tex.get_size()
 	var fit: float = DISPLAY_SIZE * Art.SCALE / maxf(icon_size.x, icon_size.y)
 	sprite.scale = Vector2(fit, fit)
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	queue_redraw()
 	if data.is_drink:
 		sprite.modulate = Color.WHITE
 		state_label.text = DRINK_SUFFIX.get(doneness, "")
 		state_label.visible = doneness != Doneness.NONE
 		return
-	sprite.modulate = BURNT_TINT if doneness == Doneness.BURNT else STATE_TINTS.get(state, Color.WHITE)
+	var use_chop_art: bool = state == State.CHOPPED and data.chopped_icon != null
+	sprite.modulate = BURNT_TINT if doneness == Doneness.BURNT else (Color.WHITE if use_chop_art else STATE_TINTS.get(state, Color.WHITE))
 	state_label.text = STATE_NAMES.get(state, "") + DONENESS_SUFFIX.get(doneness, "")
 	if prep_quality == PrepQuality.MESSY:
 		state_label.text += " (berantakan)"
 	state_label.visible = state != State.RAW
+
+
+func _draw() -> void:
+	# Soft contact shadow beneath the item on counters and the floor.
+	var rx: float = DISPLAY_SIZE * Art.SCALE * 0.42
+	var ry: float = rx * 0.45
+	var center: Vector2 = Vector2(2.0, rx * 0.65)
+	var pts: PackedVector2Array = PackedVector2Array()
+	for i: int in 16:
+		var a: float = TAU * i / 16.0
+		pts.append(center + Vector2(cos(a) * rx, sin(a) * ry))
+	draw_colored_polygon(pts, Color(0.0, 0.0, 0.0, 0.22))

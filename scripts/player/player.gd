@@ -13,8 +13,12 @@ extends CharacterBody2D
 
 ## Direction the player is looking at; the station in that direction is the interaction target.
 var facing: Vector2 = Vector2.DOWN
-## Item or plate in the player's hands, or null.
-var held_item: Holdable = null
+## Items or plates currently carried (up to MAX_HELD_ITEMS), bottom to top; the top one is used first.
+var held_items: Array[Holdable] = []
+## The active (top) item or plate in the player's hands, or null when empty.
+var held_item: Holdable:
+	get:
+		return null if held_items.is_empty() else held_items.back()
 ## While true the player stands still and ignores input (e.g. a picker or minigame is open).
 var input_locked: bool = false
 
@@ -24,6 +28,8 @@ var _target: Station = null
 ## Floor item that E would pick up now, or null.
 var _floor_target: Holdable = null
 var _floor_hint: Label
+var _carry_label: Label
+var _shadow: Node2D
 var _was_locked: bool = false
 var _feet_size: Vector2
 var _probe_size: Vector2
@@ -32,6 +38,12 @@ var _step_left: float = 0.0
 ## Seconds of sliding left (wet floor, Panduan.md 7.7).
 var _slide_left: float = 0.0
 
+## Maximum items the chef can carry at once.
+const MAX_HELD_ITEMS: int = 3
+## Target on-screen height for the chef sprite (works cleanly for high-res illustrated sprites).
+const TARGET_CHAR_HEIGHT: float = 195.0
+## Vertical spacing between stacked held items above the head.
+const HELD_STACK_STEP: float = 42.0
 ## How far in front of the feet a dropped item lands, and how close one must be to pick it up.
 const DROP_DISTANCE: float = 40.0
 const PICKUP_RANGE: float = 110.0
@@ -56,21 +68,33 @@ const DIRECTIONS: Dictionary = {
 
 func _ready() -> void:
 	# Size everything from the art so a new character sprite needs no code change.
-	var frame_size: Vector2 = sprite.sprite_frames.get_frame_texture(&"idle_down", 0).get_size() * Art.SCALE
-	sprite.scale = Vector2.ONE * Art.SCALE
+	var tex_size: Vector2 = sprite.sprite_frames.get_frame_texture(&"idle_down", 0).get_size()
+	var char_scale: float = TARGET_CHAR_HEIGHT / tex_size.y
+	var frame_size: Vector2 = tex_size * char_scale
+	sprite.scale = Vector2.ONE * char_scale
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	sprite.position = Vector2(0.0, -frame_size.y / 2.0)  # node origin = the player's feet
 	# Collide only with a small box at the feet, so the head can overlap things behind.
-	_feet_size = Vector2(frame_size.x * 0.6, frame_size.y * 0.25)
+	_feet_size = Vector2(frame_size.x * 0.48, frame_size.y * 0.17)
 	(collision.shape as RectangleShape2D).size = _feet_size
 	collision.position = Vector2(0.0, -_feet_size.y / 2.0)
 	# Small probe box just past the feet in the facing direction finds the target station.
 	_probe_size = Vector2.ONE * 8.0 * Art.SCALE
 	(probe.shape as RectangleShape2D).size = _probe_size
-	# Held items float above the head.
-	_hold_position = Vector2(0.0, -frame_size.y - 10.0 * Art.SCALE)
+	# Held items float above the head (stacked up to MAX_HELD_ITEMS).
+	_hold_position = Vector2(0.0, -frame_size.y - 16.0)
+	_carry_label = Label.new()
+	_carry_label.visible = false
+	_carry_label.z_index = 20
+	_carry_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_carry_label.add_theme_font_size_override(&"font_size", 16)
+	_carry_label.add_theme_constant_override(&"outline_size", 5)
+	_carry_label.add_theme_color_override(&"font_outline_color", Color.BLACK)
+	add_child(_carry_label)
 	_floor_hint = KEY_HINT_SCENE.instantiate()
 	_floor_hint.top_level = true  # placed in world coordinates over the item, not relative to the player
 	add_child(_floor_hint)
+	_add_shadow()
 	_update_animation(false)
 
 
@@ -117,18 +141,46 @@ func _physics_process(delta: float) -> void:
 		_drop()
 
 
-## Puts an item or plate in the player's hands.
+## True when the chef still has room to carry another item.
+func can_hold_more() -> bool:
+	return held_items.size() < MAX_HELD_ITEMS
+
+
+## Puts an item or plate in the player's hands (on top of the carried stack).
 func hold(item: Holdable) -> void:
-	held_item = item
+	if not can_hold_more():
+		return
+	held_items.append(item)
 	item.move_to(self, _hold_position)
+	_layout_held_items()
 	AudioManager.play_sfx(&"pickup")
 
 
-## Takes the item out of the player's hands and returns it (still in the tree until moved or freed).
+## Takes the top item out of the player's hands and returns it (still in the tree until moved or freed).
 func release_item() -> Holdable:
-	var released: Holdable = held_item
-	held_item = null
+	if held_items.is_empty():
+		return null
+	var released: Holdable = held_items.pop_back()
+	released.scale = Vector2.ONE
+	released.z_index = 0
+	_layout_held_items()
 	return released
+
+
+## Arranges all carried items in a neat vertical stack above the chef's head; the top item is active.
+func _layout_held_items() -> void:
+	var count: int = held_items.size()
+	for i: int in count:
+		var carried: Holdable = held_items[i]
+		carried.position = _hold_position + Vector2(0.0, -i * HELD_STACK_STEP)
+		var is_top: bool = i == count - 1
+		carried.scale = Vector2.ONE if is_top else Vector2(0.84, 0.84)
+		carried.z_index = 5 + i
+	_carry_label.visible = count > 1
+	if _carry_label.visible:
+		_carry_label.text = "%d / %d" % [count, MAX_HELD_ITEMS]
+		_carry_label.reset_size()
+		_carry_label.position = _hold_position + Vector2(-_carry_label.size.x / 2.0, -count * HELD_STACK_STEP - 14.0)
 
 
 ## Sets the held item down on the floor just in front of the feet.
@@ -230,7 +282,7 @@ func _update_target() -> void:
 		_target.set_highlighted(station_usable)
 
 	# E uses the station first, so the floor is only offered when the station would do nothing.
-	_floor_target = _nearest_floor_item() if held_item == null and not station_usable else null
+	_floor_target = _nearest_floor_item() if can_hold_more() and not station_usable else null
 	_floor_hint.visible = _floor_target != null
 	if _floor_target != null:
 		_floor_hint.global_position = _floor_target.global_position \
@@ -238,16 +290,42 @@ func _update_target() -> void:
 
 
 func _update_animation(moving: bool) -> void:
+	var prefix: String = "run_" if moving else "idle_"
 	var dir_name: String = "right"
+	var use_flip: bool = false
 	if facing == Vector2.UP:
 		dir_name = "up"
 	elif facing == Vector2.DOWN:
 		dir_name = "down"
-	# There is no "left" art: mirror the "right" animation instead. Facing up/down keeps the last
-	# left/right flip, since a side-view-only character uses its side frames for every direction.
-	if facing.x != 0.0:
-		sprite.flip_h = facing == Vector2.LEFT
+	elif facing == Vector2.LEFT:
+		if sprite.sprite_frames.has_animation(StringName(prefix + "left")):
+			dir_name = "left"
+		else:
+			dir_name = "right"
+			use_flip = true
+	sprite.flip_h = use_flip
 
-	var anim: StringName = StringName(("run_" if moving else "idle_") + dir_name)
+	var anim: StringName = StringName(prefix + dir_name)
 	if sprite.animation != anim or not sprite.is_playing():
 		sprite.play(anim)
+
+
+## Soft oval contact shadow under the feet so the chef feels grounded on the tiled floor.
+func _add_shadow() -> void:
+	_shadow = Node2D.new()
+	_shadow.name = &"Shadow"
+	_shadow.position = Vector2(0.0, -4.0)
+	_shadow.draw.connect(_draw_shadow)
+	add_child(_shadow)
+	move_child(_shadow, 0)
+
+
+func _draw_shadow() -> void:
+	var rx: float = _feet_size.x * 0.68
+	var ry: float = _feet_size.y * 0.56
+	var points: PackedVector2Array = PackedVector2Array()
+	var segments: int = 20
+	for i: int in segments:
+		var angle: float = TAU * i / segments
+		points.append(Vector2(cos(angle) * rx, sin(angle) * ry))
+	_shadow.draw_colored_polygon(points, Color(0.0, 0.0, 0.0, 0.28))
