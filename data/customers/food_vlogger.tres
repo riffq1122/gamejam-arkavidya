@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CustomerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/customer_data.gd" id="1_customer"]
+
+[resource]
+script = ExtResource("1_customer")
+id = &"food_vlogger"
+display_name = "Vlogger"
+description = "Suka menu aneh. Versi bos WEIRD/CHAOS justru menaikkan rating."
+badge_color = Color(0.75, 0.25, 0.65, 1)
+hide_badge = false
+patience = 100.0
+spawn_weight = 2.0
+base_rating_scale = 1.0
+boss_normal_rating_scale = 1.0
+boss_weird_rating_scale = -1.0
+boss_chaos_rating_scale = -1.0

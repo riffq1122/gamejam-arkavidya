@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_dish"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/food/processed/omelette.png" id="3_icon"]
+[ext_resource type="Resource" path="res://data/ingredients/kol.tres" id="ing_kol"]
+[ext_resource type="Resource" path="res://data/ingredients/telur.tres" id="ing_telur"]
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_telur")
+state = 2
+
+[sub_resource type="Resource" id="entry_2"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_kol")
+state = 1
+
+[resource]
+script = ExtResource("1_dish")
+id = &"omelette"
+display_name = "Omelette"
+icon = ExtResource("3_icon")
+base_recipe = Array[ExtResource("2_entry")]([SubResource("entry_1"), SubResource("entry_2")])

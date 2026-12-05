@@ -1,0 +1,128 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/order_ticket.gd" id="1_ticket"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_ticket"]
+bg_color = Color(0.97, 0.94, 0.84, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.74, 0.67, 0.53, 1)
+
+[node name="OrderTicket" type="Panel"]
+custom_minimum_size = Vector2(116, 110)
+offset_right = 116.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBox_ticket")
+script = ExtResource("1_ticket")
+
+[node name="Dot" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 6.0
+offset_right = 65.0
+offset_bottom = 16.0
+color = Color(0.85, 0.22, 0.2, 1)
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 18.0
+offset_right = 78.0
+offset_bottom = 52.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 50.0
+offset_right = 112.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.25, 0.2, 0.15, 1)
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BossLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 73.0
+offset_right = 112.0
+offset_bottom = 101.0
+theme_override_constants/line_spacing = -4
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PatienceBg" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 101.0
+offset_right = 108.0
+offset_bottom = 106.0
+color = Color(0.35, 0.3, 0.25, 1)
+
+[node name="PatienceFill" type="ColorRect" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 101.0
+offset_right = 108.0
+offset_bottom = 106.0
+color = Color(0.3, 0.75, 0.3, 1)
+
+[node name="Badge" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 50.0
+offset_bottom = 20.0
+color = Color(0.4, 0.4, 0.4, 1)
+
+[node name="BadgeText" type="Label" parent="Badge"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CustomerIcon" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 30.0
+offset_bottom = 30.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DrinkIcon" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 80.0
+offset_top = 22.0
+offset_right = 106.0
+offset_bottom = 48.0
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DrinkLabel" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 63.0
+offset_right = 112.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.2, 0.45, 0.6, 1)
+theme_override_font_sizes/font_size = 11
+text = "+ Es Teh"
+horizontal_alignment = 1
+vertical_alignment = 1

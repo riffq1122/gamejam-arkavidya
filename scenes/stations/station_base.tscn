@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/stations/station_base.gd" id="1_station"]
+[ext_resource type="PackedScene" path="res://scenes/ui/key_hint.tscn" id="2_keyhint"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_station"]
+resource_local_to_scene = true
+size = Vector2(128, 128)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_nametag"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.13, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="StationBase" type="StaticBody2D"]
+script = ExtResource("1_station")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_station")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_left = -64.0
+offset_top = 36.0
+offset_right = 64.0
+offset_bottom = 64.0
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBox_nametag")
+horizontal_alignment = 1
+
+[node name="KeyHint" parent="." instance=ExtResource("2_keyhint")]

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="IngredientData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ingredient_data.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/food/Cozy_Farm_Deluxe_Items_Source/harvests/carrot.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+id = &"wortel"
+display_name = "Wortel"
+icon = ExtResource("2_icon")
+allowed_states = Array[int]([1, 3])

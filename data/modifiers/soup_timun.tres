@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ModifierData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/modifier_data.gd" id="1_mod"]
+[ext_resource type="Resource" path="res://data/dishes/soup.tres" id="2_dish"]
+[ext_resource type="Resource" path="res://data/ingredients/wortel.tres" id="3_from"]
+[ext_resource type="Resource" path="res://data/ingredients/timun.tres" id="4_to"]
+
+[resource]
+script = ExtResource("1_mod")
+id = &"soup_timun"
+dish = ExtResource("2_dish")
+type = 0
+from_ingredient = ExtResource("3_from")
+to_ingredient = ExtResource("4_to")
+weirdness = 1
+boss_line = "Sopnya pakai timun aja, wortel lagi mahal!"

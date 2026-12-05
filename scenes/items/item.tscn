@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/items/item.gd" id="1_item"]
+
+[node name="Item" type="Node2D"]
+script = ExtResource("1_item")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+
+[node name="StateLabel" type="Label" parent="."]
+visible = false
+offset_left = -40.0
+offset_top = 22.0
+offset_right = 40.0
+offset_bottom = 44.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1

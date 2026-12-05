@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DishData" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_dish"]
+[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="2_entry"]
+[ext_resource type="Texture2D" path="res://assets/placeholder/food/PixelFoodThemedAssets/32.32/RamenBowl.png" id="3_icon"]
+[ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="ing_ayam"]
+[ext_resource type="Resource" path="res://data/ingredients/mie.tres" id="ing_mie"]
+[ext_resource type="Resource" path="res://data/ingredients/telur.tres" id="ing_telur"]
+[ext_resource type="Resource" path="res://data/ingredients/wortel.tres" id="ing_wortel"]
+
+[sub_resource type="Resource" id="entry_1"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_mie")
+state = 3
+
+[sub_resource type="Resource" id="entry_2"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_telur")
+state = 3
+
+[sub_resource type="Resource" id="entry_3"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_ayam")
+state = 3
+
+[sub_resource type="Resource" id="entry_4"]
+script = ExtResource("2_entry")
+ingredient = ExtResource("ing_wortel")
+state = 1
+
+[resource]
+script = ExtResource("1_dish")
+id = &"ramen"
+display_name = "Ramen"
+icon = ExtResource("3_icon")
+cooked_in_pot = true
+soup_color = Color(0.72, 0.45, 0.2, 1)
+base_recipe = Array[ExtResource("2_entry")]([SubResource("entry_1"), SubResource("entry_2"), SubResource("entry_3"), SubResource("entry_4")])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CustomerData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/customer_data.gd" id="1_customer"]
+
+[resource]
+script = ExtResource("1_customer")
+id = &"biasa"
+display_name = "Biasa"
+badge_color = Color(0.4, 0.4, 0.4, 1)
+hide_badge = true
+patience = 90.0
+spawn_weight = 6.0
+base_rating_scale = 1.0
+boss_normal_rating_scale = 1.0
+boss_weird_rating_scale = 1.0
+boss_chaos_rating_scale = 1.0

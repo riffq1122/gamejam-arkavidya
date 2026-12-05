@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/stations/cooking_station.tscn" id="1_cooking"]
+[ext_resource type="Script" path="res://scripts/stations/pour_station.gd" id="2_script"]
+
+[node name="PourStation" instance=ExtResource("1_cooking")]
+script = ExtResource("2_script")
+cook_state = 0
