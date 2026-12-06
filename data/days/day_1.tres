@@ -20,4 +20,4 @@ boss_request_chance = 0.5
 normal_weight = 1.0
 weird_weight = 0.5
 chaos_weight = 0.0
-special_customer_chance = 0.1
+special_customer_chance = 0.0

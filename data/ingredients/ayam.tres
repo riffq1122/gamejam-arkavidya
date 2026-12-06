@@ -1,11 +1,18 @@
-[gd_resource type="Resource" script_class="IngredientData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="IngredientData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/ingredient_data.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/food/processed/raw_chicken.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah/Ayam mentah 1.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan potong/Ayam potong 1.png" id="3_tex"]
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan matang/Ayam matang 1.png" id="4_tex"]
+[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan matang/Ayam gosong 1.png" id="5_tex"]
 
 [resource]
 script = ExtResource("1_script")
 id = &"ayam"
 display_name = "Ayam"
-icon = ExtResource("2_icon")
+icon = ExtResource("2_tex")
+chopped_icon = ExtResource("3_tex")
+fried_icon = ExtResource("4_tex")
+boiled_icon = ExtResource("4_tex")
+burnt_icon = ExtResource("5_tex")
 allowed_states = Array[int]([1, 2, 3])

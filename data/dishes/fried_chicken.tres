@@ -1,10 +1,10 @@
-[gd_resource type="Resource" script_class="DishData" load_steps=8 format=3]
+[gd_resource type="Resource" script_class="DishData" format=3 uid="uid://c88ototdc0x0a"]
 
-[ext_resource type="Script" path="res://scripts/data/dish_data.gd" id="1_dish"]
-[ext_resource type="Script" path="res://scripts/data/recipe_ingredient.gd" id="2_entry"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Makanan jadi/Fried chicken 1.png" id="3_icon"]
+[ext_resource type="Script" uid="uid://bqofw044pr4sp" path="res://scripts/data/dish_data.gd" id="1_dish"]
+[ext_resource type="Script" uid="uid://j6xlhl177t4m" path="res://scripts/data/recipe_ingredient.gd" id="2_entry"]
+[ext_resource type="Texture2D" uid="uid://cm7iqkrcg3ekg" path="res://assets/kitchen_art/Background/Makanan jadi/Fried chicken 1.png" id="3_icon"]
 [ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="ing_ayam"]
-[ext_resource type="Resource" path="res://data/ingredients/nasi.tres" id="ing_nasi"]
+[ext_resource type="Resource" uid="uid://bg8ksovxeccen" path="res://data/ingredients/nasi.tres" id="ing_nasi"]
 
 [sub_resource type="Resource" id="entry_1"]
 script = ExtResource("2_entry")
@@ -14,7 +14,6 @@ state = 2
 [sub_resource type="Resource" id="entry_3"]
 script = ExtResource("2_entry")
 ingredient = ExtResource("ing_nasi")
-state = 0
 
 [resource]
 script = ExtResource("1_dish")

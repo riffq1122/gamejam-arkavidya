@@ -380,13 +380,13 @@ texture = ExtResource("52_mangkok")
 texture_filter = 2
 position = Vector2(-36, 20)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("55_piring_stack")
+texture = ExtResource("56_gelas_stack")
 
 [node name="PiringStack2" type="Sprite2D" parent="Stations/Piring"]
 texture_filter = 2
 position = Vector2(10, 20)
 scale = Vector2(1.2, 1.2)
-texture = ExtResource("55_piring_stack")
+texture = ExtResource("56_gelas_stack")
 
 [node name="GelasStack" type="Sprite2D" parent="Stations/Piring"]
 texture_filter = 2

@@ -1,24 +1,11 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/recipe_book.gd" id="1_book"]
 [ext_resource type="Texture2D" path="res://assets/placeholder/Kitchen/extracted/recipe_book_icon.png" id="2_icon"]
 [ext_resource type="PackedScene" path="res://scenes/ui/key_hint.tscn" id="3_keyhint"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_book"]
-content_margin_left = 40.0
-content_margin_top = 28.0
-content_margin_right = 40.0
-content_margin_bottom = 28.0
-bg_color = Color(0.97, 0.94, 0.84, 1)
-border_width_left = 8
-border_width_top = 8
-border_width_right = 8
-border_width_bottom = 8
-border_color = Color(0.55, 0.35, 0.17, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+[ext_resource type="Texture2D" path="res://assets/ui/recipe_book/buku.png" id="4_book"]
+[ext_resource type="Texture2D" path="res://assets/ui/recipe_book/tanda_silang.png" id="5_close"]
+[ext_resource type="Script" path="res://scripts/ui/book_page.gd" id="6_page"]
 
 [node name="RecipeBook" type="Control"]
 process_mode = 3
@@ -72,7 +59,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Panel" type="PanelContainer" parent="Overlay"]
+[node name="Book" type="TextureRect" parent="Overlay"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -80,57 +67,72 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -660.0
-offset_top = -440.0
+offset_top = -425.0
 offset_right = 660.0
-offset_bottom = 440.0
+offset_bottom = 425.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBox_book")
+texture = ExtResource("4_book")
+expand_mode = 1
 
-[node name="VBox" type="VBoxContainer" parent="Overlay/Panel"]
-layout_mode = 2
-theme_override_constants/separation = 18
+[node name="LeftScroll" type="ScrollContainer" parent="Overlay/Book"]
+layout_mode = 1
+anchor_left = 0.0494
+anchor_top = 0.0902
+anchor_right = 0.4667
+anchor_bottom = 0.906
+horizontal_scroll_mode = 0
+script = ExtResource("6_page")
+top_edge = Vector2(0, 0.04)
+bottom_edge = Vector2(1, 0.955)
 
-[node name="Header" type="HBoxContainer" parent="Overlay/Panel/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="Title" type="Label" parent="Overlay/Panel/VBox/Header"]
+[node name="LeftPage" type="VBoxContainer" parent="Overlay/Book/LeftScroll"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.4, 0.22, 0.08, 1)
-theme_override_font_sizes/font_size = 40
-text = "Buku Resep (resep dasar)"
+theme_override_constants/separation = 14
 
-[node name="Hint" type="Label" parent="Overlay/Panel/VBox/Header"]
+[node name="Title" type="Label" parent="Overlay/Book/LeftScroll/LeftPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.22, 0.08, 1)
+theme_override_font_sizes/font_size = 34
+text = "Buku Resep"
+
+[node name="RightScroll" type="ScrollContainer" parent="Overlay/Book"]
+layout_mode = 1
+anchor_left = 0.5321
+anchor_top = 0.0902
+anchor_right = 0.9494
+anchor_bottom = 0.906
+horizontal_scroll_mode = 0
+script = ExtResource("6_page")
+top_edge = Vector2(0.04, 0)
+bottom_edge = Vector2(0.955, 1)
+
+[node name="RightPage" type="VBoxContainer" parent="Overlay/Book/RightScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="Hint" type="Label" parent="Overlay/Book/RightScroll/RightPage"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.45, 0.38, 0.3, 1)
 theme_override_font_sizes/font_size = 18
 text = "R / Esc untuk menutup"
-vertical_alignment = 1
+horizontal_alignment = 2
 
-[node name="CloseButton" type="Button" parent="Overlay/Panel/VBox/Header"]
+[node name="CloseButton" type="TextureButton" parent="Overlay/Book"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(140, 50)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -87.0
+offset_top = -38.0
+offset_right = 28.0
+offset_bottom = 81.0
 focus_mode = 0
-theme_override_font_sizes/font_size = 22
-text = "Tutup"
-
-[node name="Grid" type="GridContainer" parent="Overlay/Panel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/h_separation = 48
-theme_override_constants/v_separation = 22
-columns = 2
-
-[node name="Separator" type="HSeparator" parent="Overlay/Panel/VBox"]
-layout_mode = 2
-
-[node name="Customers" type="Label" parent="Overlay/Panel/VBox"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.25, 0.18, 0.1, 1)
-theme_override_font_sizes/font_size = 18
-autowrap_mode = 3
+texture_normal = ExtResource("5_close")
+ignore_texture_size = true
+stretch_mode = 5

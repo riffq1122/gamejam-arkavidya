@@ -21,6 +21,13 @@ const WATER_COLOR: Color = Color(0.45, 0.68, 0.9)
 ## Food in the pot is drawn smaller and spread around so a whole soup fits.
 const POT_ITEM_SCALE: float = 0.6
 const POT_SPREAD: float = 18.0
+## Where the pan / pot sits, as a fraction of the drawn stove size: the centre of the 4 burners in Kompor 1.png.
+const COOK_SPOT: Vector2 = Vector2(0.06, -0.11)
+## Pan / pot radius as a fraction of the stove width, so they stay inside the burner area.
+const TEFLON_RADIUS: float = 0.29
+const POT_RADIUS: float = 0.31
+## Space between the stove's right edge and the "Soup: kurang ..." text.
+const SOUP_LABEL_GAP: float = 10.0
 const MENU_PICKER_PATH: String = "res://scenes/ui/ingredient_picker.tscn"
 ## Pot menu choice for boiling one ingredient on its own.
 const REBUS_ALONE_TEXT: String = "Rebus saja"
@@ -51,7 +58,7 @@ var _warning_on: bool = false
 ## Food on the stove, oldest first; item is always the last one (null when empty).
 ## Goreng holds one item, the Rebus pot a whole soup.
 var _contents: Array[Item] = []
-## Rebus only: the soups on today's menu, and the "Soup: kurang ..." text over the pot.
+## Rebus only: every soup in the game (SoupRecipe.all_soups), and the "Soup: kurang ..." text beside the pot.
 var _soups: Array[SoupRecipe] = []
 var _soup_label: Label = null
 var _water_color: Color = WATER_COLOR
@@ -74,12 +81,12 @@ func _ready() -> void:
 	meter.visible = false
 	if has_teflon or has_pot:
 		_cookware = Node2D.new()
-		_cookware.position = Vector2(0.0, -_drawn_size.y * 0.25)
+		_cookware.position = _cook_spot()
 		_cookware.draw.connect(_draw_teflon if has_teflon else _draw_pot)
 		add_child(_cookware)
 		move_child(_cookware, sprite.get_index() + 1)
 	if cook_state == Item.State.BOILED:
-		var surface: Vector2 = Vector2(0.0, -_drawn_size.y * 0.25 - 6.0)
+		var surface: Vector2 = _cook_spot() + Vector2(0.0, -6.0)
 		_boil_effects = [
 			_make_particles(surface, 24, 0.5, Vector2(24.0, 12.0), 10.0, 30.0, 5.0, 9.0, BUBBLE_COLOR),
 			_make_particles(surface, 8, 1.6, Vector2(20.0, 4.0), 25.0, 40.0, 10.0, 18.0, STEAM_COLOR),
@@ -88,7 +95,7 @@ func _ready() -> void:
 		_cook_loop = AudioManager.make_loop(&"boil_loop" if cook_state == Item.State.BOILED else &"fry_loop")
 		add_child(_cook_loop)
 		if has_pot:
-			_soups = SoupRecipe.on_menu()
+			_soups = SoupRecipe.all_soups()
 			_soup_label = Label.new()
 			_soup_label.visible = false
 			_soup_label.z_index = 20
@@ -208,8 +215,9 @@ func _close_menu_picker() -> void:
 	_menu_player = null
 
 
-## What an empty pot could make with this first ingredient: each soup on today's menu that uses it
-## (base recipe or boss version), and null ("Rebus saja") when boiling it alone is any use.
+## What an empty pot could make with this first ingredient: each soup that uses it (base recipe or boss
+## version; every soup can be cooked from Hari 1, before it is ordered), and null ("Rebus saja") when another
+## dish today needs it boiled. What is ordered today comes first.
 func _menu_options(food: Item) -> Array[DishData]:
 	var options: Array[DishData] = []
 	var stays_chopped: bool = _state_after_cooking(food) == Item.State.CHOPPED
@@ -220,10 +228,18 @@ func _menu_options(food: Item) -> Array[DishData]:
 	for soup: SoupRecipe in _soups:
 		if soup.fits(first) and not options.has(soup.dish):
 			options.append(soup.dish)
-	# Boiling alone: needed by another dish today (kentang -> Mashed Potato), or the only thing it can do.
-	if not stays_chopped and (options.is_empty() or _needed_boiled(food.data)):
+	# Boiling alone only when another dish today needs it boiled (kentang -> Mashed Potato). Anything else
+	# would boil for nothing (e.g. a raw wortel the soups want chopped), so the pot refuses it.
+	if not stays_chopped and _needed_boiled(food.data):
 		options.append(null)
-	return options
+	# The pop-up starts on the first choice, so E, E makes what is ordered today (kentang on Hari 1 -> Rebus saja).
+	var today: Array[DishData] = OrderManager.menu_dishes(GameState.current_day())
+	var sorted: Array[DishData] = []
+	for ordered: bool in [true, false]:
+		for dish: DishData in options:
+			if (dish == null or today.has(dish)) == ordered:
+				sorted.append(dish)
+	return sorted
 
 
 ## True if a dish on today's menu that is not a soup uses this ingredient boiled (or mashed, which starts boiled).
@@ -261,6 +277,7 @@ func _add_food(food: Item) -> void:
 	_place_food(food)
 	food.set_state(_state_after_cooking(food))
 	if has_pot:
+		AudioManager.play_sfx(&"pot_add")
 		food.scale = Vector2.ONE * POT_ITEM_SCALE
 		_layout_pot()
 	_update_cooking()
@@ -325,9 +342,19 @@ func _soup_is_done() -> bool:
 	return item != null and not ((item as Item).doneness in [Item.Doneness.NONE, Item.Doneness.UNDERCOOKED])
 
 
+## Food in the pan / pot rests on the cookware, not on the station's top quarter like a counter.
+func place_item(new_item: Holdable) -> void:
+	super(new_item)
+	new_item.position = _cook_spot()
+
+
+func _cook_spot() -> Vector2:
+	return _drawn_size * COOK_SPOT
+
+
 ## Spreads the food around the pot centre.
 func _layout_pot() -> void:
-	var center: Vector2 = Vector2(0.0, -_drawn_size.y * 0.25)
+	var center: Vector2 = _cook_spot()
 	for i: int in _contents.size():
 		var offset: Vector2 = Vector2.ZERO
 		if _contents.size() > 1:
@@ -357,7 +384,8 @@ func _show_soup(cooked: float, doneness: Item.Doneness) -> void:
 	_soup_label.text = _soup_text(soup, doneness)
 	_soup_label.visible = _soup_label.text != ""
 	_soup_label.reset_size()
-	_soup_label.position = Vector2(-_drawn_size.x / 2.0, -_drawn_size.y / 2.0 - 40.0 - _soup_label.size.y)
+	# Right of the stove, level with the pot: above it is the Goreng stove (its pan must stay visible).
+	_soup_label.position = Vector2(_drawn_size.x / 2.0 + SOUP_LABEL_GAP, _cook_spot().y - _soup_label.size.y / 2.0)
 
 
 func _soup_text(soup: SoupRecipe, doneness: Item.Doneness) -> String:
@@ -459,8 +487,8 @@ func _pan_changed() -> void:
 
 
 func _draw_teflon() -> void:
-	var radius: float = _drawn_size.x * 0.4
-	_cookware.draw_rect(Rect2(radius - 4.0, -4.0, radius * 0.9, 8.0), PAN_RIM_COLOR)
+	var radius: float = _drawn_size.x * TEFLON_RADIUS
+	_cookware.draw_rect(Rect2(radius - 4.0, -4.0, radius * 0.7, 8.0), PAN_RIM_COLOR)
 	_cookware.draw_circle(Vector2.ZERO, radius, PAN_RIM_COLOR)
 	_cookware.draw_circle(Vector2.ZERO, radius - 4.0, PAN_COLOR)
 	if _pan == Pan.BUTTERED:
@@ -475,7 +503,7 @@ func _draw_teflon() -> void:
 
 ## Steel pot with a handle on each side, full of water.
 func _draw_pot() -> void:
-	var radius: float = _drawn_size.x * 0.42
+	var radius: float = _drawn_size.x * POT_RADIUS
 	_cookware.draw_rect(Rect2(-radius - 8.0, -5.0, radius * 2.0 + 16.0, 10.0), POT_COLOR)
 	_cookware.draw_circle(Vector2.ZERO, radius, POT_RIM_COLOR)
 	_cookware.draw_circle(Vector2.ZERO, radius - 4.0, POT_COLOR)

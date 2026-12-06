@@ -11,6 +11,9 @@ const PATIENCE_EMPTY_COLOR: Color = Color(0.85, 0.2, 0.15)
 const HURRY_COLOR: Color = Color(1.0, 0.45, 0.4)
 const HURRY_SPEED: float = 8.0
 const HURRY_WOBBLE_DEGREES: float = 3.0
+## Special customer (Pejabat, Food Vlogger): a frame in their badge_color pulses round the ticket while it is up.
+const SPECIAL_PULSE_SPEED: float = 4.0
+const SPECIAL_MIN_ALPHA: float = 0.35
 
 ## Colour of the marker at the top of the ticket.
 @export var dot_color: Color = Color(0.85, 0.22, 0.2):
@@ -34,6 +37,7 @@ var _hurry: bool = false
 @onready var customer_icon: TextureRect = $CustomerIcon
 @onready var drink_icon: TextureRect = $DrinkIcon
 @onready var drink_label: Label = $DrinkLabel
+@onready var special_frame: ReferenceRect = $SpecialFrame
 
 
 func _ready() -> void:
@@ -43,6 +47,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if order == null:
 		return
+	if special_frame.visible:
+		var pulse: float = (sin(Time.get_ticks_msec() / 1000.0 * SPECIAL_PULSE_SPEED) + 1.0) / 2.0
+		special_frame.modulate.a = lerpf(SPECIAL_MIN_ALPHA, 1.0, pulse)
 	var ratio: float = clampf(order.time_left / order.patience, 0.0, 1.0)
 	patience_fill.size.x = patience_bg.size.x * ratio
 	patience_fill.color = PATIENCE_EMPTY_COLOR.lerp(PATIENCE_FULL_COLOR, ratio)
@@ -90,6 +97,7 @@ func clear() -> void:
 	patience_fill.visible = false
 	badge.visible = false
 	customer_icon.visible = false
+	special_frame.visible = false
 	drink_icon.visible = false
 	drink_label.visible = false
 
@@ -101,6 +109,8 @@ func _show_customer(customer: CustomerData) -> void:
 	badge.visible = not customer.hide_badge and customer.icon == null
 	badge.color = customer.badge_color
 	badge_text.text = customer.display_name
+	special_frame.visible = not customer.hide_badge
+	special_frame.border_color = customer.badge_color
 
 
 func _stop_hurry() -> void:

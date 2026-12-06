@@ -1,14 +1,15 @@
 extends SceneTree
-## Headless verification test for basic 8-directional top-down Player movement and animations.
+## Headless check of the Player inside the real kitchen (game.tscn): 4-direction movement where the
+## last pressed key wins, its animations, and carrying at most Player.MAX_HELD_ITEMS things.
 
-const MAIN_SCENE_PATH := "res://scenes/main.tscn"
-const PLAYER_SCENE_PATH := "res://scenes/player/player.tscn"
-const REQUIRED_ACTIONS := ["move_left", "move_right", "move_up", "move_down", "sprint"]
-const REQUIRED_ANIMS := [
-	"idle_down", "idle_down_right", "idle_right", "idle_up_right", "idle_up",
-	"walk_down", "walk_down_right", "walk_right", "walk_up_right", "walk_up",
-	"run_down", "run_down_right", "run_right", "run_up_right", "run_up",
-]
+const GAME_SCENE_PATH := "res://scenes/game.tscn"
+const REQUIRED_ACTIONS := ["move_left", "move_right", "move_up", "move_down", "interact", "drop"]
+## "left" art is optional: without it, facing left mirrors the "right" animations.
+## Standing still always uses idle_down (the front), whatever the facing.
+const REQUIRED_ANIMS := ["idle_down", "run_down", "run_right", "run_up"]
+
+## Player / Plate are reached dynamically: a SceneTree script compiles before the autoloads exist.
+const PLATE_SCRIPT_PATH := "res://scripts/items/plate.gd"
 
 var _failures: Array[String] = []
 
@@ -36,95 +37,77 @@ func _run_all_tests() -> void:
 	for action in REQUIRED_ACTIONS:
 		_assert(InputMap.has_action(action), "Missing InputMap action: %s" % action)
 
-	# 1. Verify Player is integrated in Main/KitchenRoom/Stations
-	var main_packed := load(MAIN_SCENE_PATH) as PackedScene
-	_assert(main_packed != null, "Failed to load %s" % MAIN_SCENE_PATH)
-	if main_packed != null:
-		var main_inst := main_packed.instantiate()
-		root.add_child(main_inst)
-		await process_frame
-		var main_player := main_inst.get_node_or_null("KitchenRoom/Stations/Player") as CharacterBody2D
-		_assert(main_player != null, "Player missing at KitchenRoom/Stations/Player in main.tscn")
-		main_inst.queue_free()
-		await process_frame
+	root.get_node("GameState").tutorial_pending = false
+	var game := (load(GAME_SCENE_PATH) as PackedScene).instantiate()
+	root.add_child(game)
+	await process_frame
+	await process_frame
+	paused = false  # the "new recipes" card or other overlays may pause the shift
 
-	# 2. Standalone movement & animation tests
-	var player_packed := load(PLAYER_SCENE_PATH) as PackedScene
-	_assert(player_packed != null, "Failed to load %s" % PLAYER_SCENE_PATH)
-	if player_packed == null:
-		_finish()
-		return
-
-	var player := player_packed.instantiate() as CharacterBody2D
-	_assert(player != null, "Player root must be CharacterBody2D")
+	var player := game.get_node_or_null("Player") as CharacterBody2D
+	_assert(player != null, "Player missing from game.tscn")
 	if player == null:
 		_finish()
 		return
-
-	player.position = Vector2(320, 240)
-	root.add_child(player)
-	await _step_physics(2)
-
 	_assert(
 		player.motion_mode == CharacterBody2D.MOTION_MODE_FLOATING,
 		"Player motion_mode should be MOTION_MODE_FLOATING for top-down movement"
 	)
-
-	var sprite := player.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
-	_assert(sprite != null, "AnimatedSprite2D child missing from Player")
+	var sprite := player.get_node_or_null("Sprite") as AnimatedSprite2D
+	_assert(sprite != null and sprite.sprite_frames != null, "Player Sprite (AnimatedSprite2D) missing")
 	if sprite != null and sprite.sprite_frames != null:
 		for anim_name in REQUIRED_ANIMS:
-			_assert(
-				sprite.sprite_frames.has_animation(anim_name),
-				"Missing animation '%s' on Player AnimatedSprite2D" % anim_name
-			)
+			_assert(sprite.sprite_frames.has_animation(anim_name), "Missing animation '%s'" % anim_name)
 
-	# Test walk right
+	# Walk right.
 	var start_pos := player.global_position
 	Input.action_press("move_right")
 	await _step_physics(12)
-	var walk_right_dx := player.global_position.x - start_pos.x
-	_assert(walk_right_dx > 5.0, "Player did not move right (dx=%.2f)" % walk_right_dx)
-	if sprite != null:
-		_assert(sprite.animation == &"walk_right", "Expected walk_right, got %s" % sprite.animation)
-		_assert(not sprite.flip_h, "Expected flip_h=false when moving right")
+	_assert(player.global_position.x - start_pos.x > 5.0, "Player did not move right")
+	_assert(sprite.animation == &"run_right", "Expected run_right, got %s" % sprite.animation)
+	_assert(not sprite.flip_h, "Expected flip_h=false when moving right")
 	Input.action_release("move_right")
-	await _step_physics(10)
+	await _step_physics(4)
 
-	# Test sprint right moves farther than walk right in same tick count
-	var sprint_start := player.global_position
-	Input.action_press("move_right")
-	Input.action_press("sprint")
-	await _step_physics(12)
-	var sprint_right_dx := player.global_position.x - sprint_start.x
-	_assert(
-		sprint_right_dx > walk_right_dx,
-		"Sprint dx (%.2f) should exceed walk dx (%.2f)" % [sprint_right_dx, walk_right_dx]
-	)
-	if sprite != null:
-		_assert(sprite.animation == &"run_right", "Expected run_right, got %s" % sprite.animation)
-	Input.action_release("sprint")
-	Input.action_release("move_right")
-	await _step_physics(12)
-
-	# Test diagonal up-left (flip_h = true, anim = walk_up_right)
-	var diag_start := player.global_position
+	# Walk left: run_left when the art has it, otherwise run_right mirrored.
+	start_pos = player.global_position
 	Input.action_press("move_left")
-	Input.action_press("move_up")
-	await _step_physics(10)
-	_assert(player.global_position.x < diag_start.x - 2.0, "Player did not move left diagonally")
-	_assert(player.global_position.y < diag_start.y - 2.0, "Player did not move up diagonally")
-	if sprite != null:
-		_assert(sprite.animation == &"walk_up_right", "Expected walk_up_right for up-left, got %s" % sprite.animation)
-		_assert(sprite.flip_h, "Expected flip_h=true when moving up-left")
-	Input.action_release("move_left")
-	Input.action_release("move_up")
+	await _step_physics(6)
+	_assert(player.global_position.x < start_pos.x - 2.0, "Player did not move left")
+	if sprite.sprite_frames.has_animation(&"run_left"):
+		_assert(sprite.animation == &"run_left" and not sprite.flip_h, "Expected run_left, got %s" % sprite.animation)
+	else:
+		_assert(sprite.animation == &"run_right" and sprite.flip_h, "Expected mirrored run_right when moving left")
 
-	# Test stop & idle
-	await _step_physics(15)
-	_assert(player.velocity.length() < 0.1, "Player did not stop after releasing input (vel=%s)" % str(player.velocity))
-	if sprite != null:
-		_assert(sprite.animation == &"idle_up_right", "Expected idle_up_right after stopping, got %s" % sprite.animation)
+	# No diagonals: pressing up while left is held moves straight up (last key wins).
+	Input.action_press("move_up")
+	await _step_physics(2)
+	var up_start := player.global_position
+	await _step_physics(6)
+	_assert(player.global_position.y < up_start.y - 2.0, "Player did not move up")
+	_assert(absf(player.global_position.x - up_start.x) < 0.5, "Player moved diagonally (x changed)")
+	_assert(sprite.animation == &"run_up", "Expected run_up, got %s" % sprite.animation)
+	Input.action_release("move_up")
+	Input.action_release("move_left")
+
+	# Stop: the sprite turns to the front, but facing (which station E uses) stays up.
+	await _step_physics(4)
+	_assert(player.velocity.length() < 0.1, "Player did not stop (vel=%s)" % str(player.velocity))
+	_assert(sprite.animation == &"idle_down" and not sprite.flip_h, "Expected idle_down after stopping, got %s" % sprite.animation)
+	_assert(player.facing == Vector2.UP, "facing should stay UP after stopping, got %s" % str(player.facing))
+
+	# Carry limit: one more than the maximum is refused.
+	var max_held: int = player.get_script().get_script_constant_map()["MAX_HELD_ITEMS"]
+	for _i in range(max_held + 1):
+		var plate: Node = load(PLATE_SCRIPT_PATH).new()
+		game.add_child(plate)
+		if player.can_hold_more():
+			player.hold(plate)
+		else:
+			plate.queue_free()
+	_assert(player.held_items.size() == max_held,
+			"Expected %d held items, got %d" % [max_held, player.held_items.size()])
+	_assert(not player.can_hold_more(), "can_hold_more() should be false with full hands")
 
 	_finish()
 

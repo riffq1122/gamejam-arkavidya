@@ -21,8 +21,10 @@ const SFX: Dictionary = {
 	&"chop": "Satu potongan (minigame potong)",
 	&"chop_miss": "Potongan salah urutan",
 	&"mash": "Satu tekanan mash",
-	&"prep_done": "Minigame potong / mash selesai",
+	&"prep_done": "Minigame potong selesai",
+	&"mash_done": "Minigame mash selesai",
 	&"cook_start": "Bahan mulai digoreng / direbus",
+	&"pot_add": "Bahan dimasukkan ke panci Rebus",
 	&"cook_warning": "Hampir gosong / tumpah",
 	&"burnt": "Gosong / tumpah",
 	&"pour": "Mulai menuang minuman",
@@ -30,7 +32,7 @@ const SFX: Dictionary = {
 	&"boss_talk": "Bos memberi permintaan",
 	&"order_hurry": "Kesabaran pelanggan hampir habis",
 	&"order_expired": "Pelanggan pergi",
-	&"serve_base": "Sajian resep dasar",
+	&"serve_base": "Sajian sesuai resep",
 	&"serve_boss": "Sajian versi bos",
 	&"serve_drink": "Minuman diantar",
 	&"serve_wrong": "Sajian salah",
@@ -73,7 +75,8 @@ func _ready() -> void:
 	OrderManager.order_added.connect(_on_order_added)
 	OrderManager.order_served.connect(_on_order_served)
 	OrderManager.order_expired.connect(play_sfx.bind(&"order_expired").unbind(1))
-	GameState.shift_ended.connect(_on_shift_ended)
+	GameState.game_over.connect(_on_game_over)
+	GameState.day_started.connect(_on_day_started)
 	get_tree().node_added.connect(_on_node_added)
 	# The first scene entered the tree before this _ready ran, so its buttons need hooking now.
 	for button: Node in get_tree().root.find_children("*", "BaseButton", true, false):
@@ -175,9 +178,14 @@ func _on_order_served(_order: Order, result: Order.Result, _items: Array[Item]) 
 			play_sfx(&"serve_wrong")
 
 
-func _on_shift_ended(passed: bool, _reason: String) -> void:
+func _on_game_over(_reason: String) -> void:
 	stop_music()
-	play_sfx(&"shift_pass" if passed else &"shift_fail")
+	play_sfx(&"shift_fail")
+
+
+## Endless run: a day survived, the next one starts.
+func _on_day_started() -> void:
+	play_sfx(&"shift_pass")
 
 
 ## Every button in every scene clicks, without each menu wiring it up.

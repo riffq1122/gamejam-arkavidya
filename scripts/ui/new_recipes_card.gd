@@ -31,10 +31,11 @@ func close() -> void:
 	queue_free()
 
 
-## Dishes on day_index's menu that the day before did not have; empty for the first day.
+## Dishes on day_index's menu that the day before did not have; empty for the first day and for the endless
+## days after the last file (they keep its menu).
 static func new_dishes(day_index: int) -> Array[DishData]:
 	var added: Array[DishData] = []
-	if day_index == 0:
+	if day_index == 0 or day_index >= GameState.days.size():
 		return added
 	var before: Array[StringName] = []
 	for dish: DishData in OrderManager.menu_dishes(GameState.days[day_index - 1]):

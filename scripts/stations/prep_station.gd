@@ -84,7 +84,7 @@ func _on_finished(quality: Item.PrepQuality) -> void:
 	var food: Item = item as Item
 	food.set_state(output_state)
 	food.set_prep_quality(quality)
-	AudioManager.play_sfx(&"prep_done")
+	AudioManager.play_sfx(&"mash_done" if output_state == Item.State.MASHED else &"prep_done")
 	var top: Vector2 = global_position + Vector2(0.0, -_drawn_size.y / 2.0)
 	if quality == Item.PrepQuality.MESSY:
 		Juice.burst(self, top, MESSY_COLOR, 20, 340.0)

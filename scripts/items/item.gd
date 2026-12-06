@@ -21,7 +21,7 @@ const STATE_NAMES: Dictionary = {
 	State.MASHED: "Tumbuk",
 }
 
-# shortcut: a colour tint stands in for per-state art; swap for real icons when the artist delivers them.
+# Fallback tint for states with no art in IngredientData (fried_icon, boiled_icon, ...).
 const STATE_TINTS: Dictionary = {
 	State.CHOPPED: Color(0.85, 1.0, 0.85),
 	State.FRIED: Color(1.0, 0.8, 0.55),
@@ -92,7 +92,9 @@ func _refresh() -> void:
 	if data == null or data.icon == null:
 		push_error("Item has no IngredientData/icon set")
 		return
-	var tex: Texture2D = data.chopped_icon if state == State.CHOPPED and data.chopped_icon != null else data.icon
+	var state_art: Texture2D = _state_icon()
+	var burnt: bool = doneness == Doneness.BURNT
+	var tex: Texture2D = data.burnt_icon if burnt and data.burnt_icon != null else (state_art if state_art != null else data.icon)
 	sprite.texture = tex
 	var icon_size: Vector2 = tex.get_size()
 	var fit: float = DISPLAY_SIZE * Art.SCALE / maxf(icon_size.x, icon_size.y)
@@ -104,12 +106,28 @@ func _refresh() -> void:
 		state_label.text = DRINK_SUFFIX.get(doneness, "")
 		state_label.visible = doneness != Doneness.NONE
 		return
-	var use_chop_art: bool = state == State.CHOPPED and data.chopped_icon != null
-	sprite.modulate = BURNT_TINT if doneness == Doneness.BURNT else (Color.WHITE if use_chop_art else STATE_TINTS.get(state, Color.WHITE))
+	if burnt:
+		sprite.modulate = Color.WHITE if data.burnt_icon != null else BURNT_TINT
+	else:
+		sprite.modulate = Color.WHITE if state_art != null else STATE_TINTS.get(state, Color.WHITE)
 	state_label.text = STATE_NAMES.get(state, "") + DONENESS_SUFFIX.get(doneness, "")
 	if prep_quality == PrepQuality.MESSY:
 		state_label.text += " (berantakan)"
 	state_label.visible = state != State.RAW
+
+
+## The ingredient's own art for the current state, or null (then the raw icon is tinted).
+func _state_icon() -> Texture2D:
+	match state:
+		State.CHOPPED:
+			return data.chopped_icon
+		State.FRIED:
+			return data.fried_icon
+		State.BOILED:
+			return data.boiled_icon
+		State.MASHED:
+			return data.mashed_icon
+	return null
 
 
 func _draw() -> void:

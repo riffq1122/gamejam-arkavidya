@@ -1,18 +1,15 @@
 extends SceneTree
-## Headless verification test for the Cooking Burn placeholder kitchen scene and HUD.
+## Headless check of the real kitchen (game.tscn): every station is there and on screen, the
+## Papan Pesanan opens its pop-up, and the HUD fits the screen at 16:9 and on a wider window (aspect = expand).
 
-const MAIN_SCENE_PATH := "res://scenes/main.tscn"
+const GAME_SCENE_PATH := "res://scenes/game.tscn"
 const PLACEHOLDER_NOTE_PATH := "res://assets/placeholder/PLACEHOLDER_NOTE.md"
+const DESIGN_SIZE := Vector2(1920.0, 1080.0)
+## Real window size (project window override) and a wider 21:9 one.
+const WINDOW_SIZES := [Vector2i(1280, 720), Vector2i(1680, 720)]
 const REQUIRED_STATIONS := [
-	"BoardPesanan",
-	"CashierWindow",
-	"OrderBell",
-	"ServingCounter",
-	"StationKompor",
-	"StationPotong",
-	"StationCuci",
-	"StationMinuman",
-	"StationBahan",
+	"Goreng", "Rebus", "Potong", "Mashing", "TempatSampah", "MejaSaji", "PapanPesanan",
+	"Counter1", "Counter2", "Kulkas", "Minuman", "Piring", "RakBahan", "PetiBahan",
 ]
 
 var _failures: Array[String] = []
@@ -33,124 +30,73 @@ func _assert(cond: bool, msg: String) -> void:
 
 
 func _run_all_tests() -> void:
-	_assert(
-		FileAccess.file_exists(PLACEHOLDER_NOTE_PATH),
-		"Missing placeholder note at %s" % PLACEHOLDER_NOTE_PATH
-	)
+	_assert(FileAccess.file_exists(PLACEHOLDER_NOTE_PATH), "Missing placeholder note at %s" % PLACEHOLDER_NOTE_PATH)
 
-	var packed := load(MAIN_SCENE_PATH) as PackedScene
-	_assert(packed != null, "Failed to load %s" % MAIN_SCENE_PATH)
-	if packed == null:
-		_finish()
-		return
-
-	var main_instance := packed.instantiate()
-	_assert(main_instance != null, "Failed to instantiate %s" % MAIN_SCENE_PATH)
-	if main_instance == null:
-		_finish()
-		return
-
-	root.add_child(main_instance)
+	root.get_node("GameState").tutorial_pending = false
+	var game := (load(GAME_SCENE_PATH) as PackedScene).instantiate()
+	root.add_child(game)
 	await process_frame
 	await process_frame
+	paused = false  # the "new recipes" card or other overlays may pause the shift
 
-	_verify_kitchen_room(main_instance)
-	await _verify_hud(main_instance)
-
+	_verify_stations(game)
+	_verify_order_board(game)
+	await _verify_hud(game)
 	_finish()
 
 
-func _verify_kitchen_room(main_instance: Node) -> void:
-	var kitchen := main_instance.get_node_or_null("KitchenRoom")
-	_assert(kitchen != null, "KitchenRoom node missing from Main")
-	if kitchen == null:
+func _verify_stations(game: Node) -> void:
+	var stations := game.get_node_or_null("Stations")
+	_assert(stations != null, "Stations node missing from game.tscn")
+	if stations == null:
 		return
-
-	var stations_root := kitchen.get_node_or_null("Stations")
-	_assert(stations_root != null, "KitchenRoom/Stations node missing")
-	if stations_root == null:
-		return
-
-	var canvas_rect := Rect2(Vector2.ZERO, Vector2(640.0, 360.0))
+	var screen := Rect2(Vector2.ZERO, DESIGN_SIZE)
 	for station_name in REQUIRED_STATIONS:
-		var station := stations_root.get_node_or_null(station_name) as Node2D
-		_assert(station != null, "Missing required kitchen station: %s" % station_name)
+		var station := stations.get_node_or_null(station_name) as Node2D
+		_assert(station != null, "Missing station: %s" % station_name)
 		if station == null:
 			continue
-
-		var pos := station.global_position
-		_assert(
-			pos.x >= 0.0 and pos.x <= 640.0 and pos.y >= 0.0 and pos.y <= 360.0,
-			"%s global_position %s outside 0..640 x 0..360" % [station_name, str(pos)]
-		)
-
-		for child in station.get_children():
-			if child is Sprite2D:
-				var spr := child as Sprite2D
-				if not spr.visible:
-					continue
-				var sz := spr.get_rect().size * spr.global_scale
-				var top_left := spr.global_position + (spr.get_rect().position * spr.global_scale)
-				var spr_rect := Rect2(top_left, sz)
-				_assert(
-					canvas_rect.encloses(spr_rect),
-					"%s/%s sprite rect %s outside 640x360" % [station_name, spr.name, str(spr_rect)]
-				)
-
-	var order_bell := stations_root.get_node_or_null("OrderBell")
-	if order_bell != null:
-		_assert(order_bell.has_method("ring_bell"), "OrderBell missing ring_bell() method")
-		_assert(order_bell.has_signal("bell_rung"), "OrderBell missing bell_rung signal")
-		if order_bell.has_method("ring_bell") and order_bell.has_signal("bell_rung"):
-			var bell_state := {"rung": false}
-			order_bell.bell_rung.connect(func() -> void: bell_state["rung"] = true)
-			order_bell.ring_bell()
-			_assert(bell_state["rung"], "OrderBell.ring_bell() did not emit bell_rung")
+		_assert(screen.has_point(station.global_position),
+				"%s at %s is off screen" % [station_name, str(station.global_position)])
+		var sprite := station.get_node_or_null("Sprite") as Sprite2D
+		if sprite != null and sprite.visible and sprite.texture != null:
+			var size := sprite.get_rect().size * sprite.global_scale
+			var rect := Rect2(sprite.global_position + sprite.get_rect().position * sprite.global_scale, size)
+			_assert(screen.encloses(rect), "%s sprite rect %s leaves the screen" % [station_name, str(rect)])
 
 
-func _verify_hud(main_instance: Node) -> void:
-	var hud := main_instance.get_node_or_null("KitchenHUD")
-	_assert(hud != null, "KitchenHUD node missing from Main")
+func _verify_order_board(game: Node) -> void:
+	var board := game.get_node_or_null("Stations/PapanPesanan")
+	var player := game.get_node_or_null("Player")
+	var popup := game.get_node_or_null("HUD/OrderBoardPopup")
+	_assert(popup != null, "HUD/OrderBoardPopup missing")
+	if board == null or player == null or popup == null:
+		return
+	_assert(board.can_interact(player), "Papan Pesanan should be usable")
+	board.interact(player)
+	_assert(popup.get_node("%Overlay").visible and paused, "Papan Pesanan should open its pop-up and pause")
+	popup.close()
+	_assert(not popup.get_node("%Overlay").visible and not paused, "Closing the pop-up should unpause")
+
+
+func _verify_hud(game: Node) -> void:
+	var hud := game.get_node_or_null("HUD")
+	_assert(hud != null, "HUD missing from game.tscn")
 	if hud == null:
 		return
-
-	_assert(hud.has_method("set_rating"), "KitchenHUD missing set_rating() method")
-	var pause_btn := hud.find_child("PauseButton", true, false) as Button
-	var recipe_btn := hud.find_child("RecipeButton", true, false) as Button
-	var audio_btn := hud.find_child("AudioButton", true, false) as Button
-	_assert(pause_btn != null, "KitchenHUD missing PauseButton")
-	_assert(recipe_btn != null, "KitchenHUD missing RecipeButton")
-	_assert(audio_btn != null, "KitchenHUD missing AudioButton")
-
-	if hud.has_method("set_rating"):
-		hud.set_rating(3.5, 5.0)
-		var rating_lbl := hud.find_child("RatingLabel", true, false) as Label
-		if rating_lbl != null:
-			_assert(rating_lbl.text == "3.5", "RatingLabel expected '3.5', got '%s'" % rating_lbl.text)
-		hud.set_rating(4.5, 5.0)
-
-	for vp_size in [Vector2i(640, 360), Vector2i(854, 360)]:
-		root.size = vp_size
+	_assert(hud.find_child("PauseButton", true, false) is Button, "HUD missing PauseButton")
+	var controls: Array[Control] = []
+	_collect_controls(hud, controls)
+	for window_size in WINDOW_SIZES:
+		root.size = window_size
 		await process_frame
 		await process_frame
-
-		var focus_owner := root.gui_get_focus_owner()
-		_assert(
-			focus_owner != null,
-			"Viewport %s has no gui_get_focus_owner()" % str(vp_size)
-		)
-
-		var screen_rect := Rect2(Vector2.ZERO, Vector2(vp_size))
-		var controls: Array[Control] = []
-		_collect_controls(hud, controls)
+		var screen := root.get_visible_rect()
 		for ctrl in controls:
-			if not ctrl.is_visible_in_tree():
-				continue
-			var rect := ctrl.get_global_rect()
-			_assert(
-				screen_rect.encloses(rect),
-				"Control '%s' rect %s escapes viewport %s" % [ctrl.name, str(rect), str(vp_size)]
-			)
+			if ctrl.is_visible_in_tree():
+				var rect := ctrl.get_global_rect()
+				_assert(screen.encloses(rect.grow(-0.5)),
+						"Window %s: control '%s' rect %s leaves the screen %s" % [window_size, ctrl.name, rect, screen])
 
 
 func _collect_controls(node: Node, out: Array[Control]) -> void:
@@ -162,8 +108,8 @@ func _collect_controls(node: Node, out: Array[Control]) -> void:
 
 func _finish() -> void:
 	if _failures.is_empty():
-		print("PASS: All kitchen scene & HUD verification checks passed.")
+		print("PASS: test_kitchen_scene.gd")
 		quit(0)
 	else:
-		printerr("FAILED with %d error(s)." % _failures.size())
+		printerr("FAILED (%d): test_kitchen_scene.gd" % _failures.size())
 		quit(1)

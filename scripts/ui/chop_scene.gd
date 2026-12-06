@@ -12,10 +12,10 @@ const LINE_COLOR: Color = Color(0.3, 0.17, 0.08, 0.9)
 const LINE_WIDTH: float = 6.0
 ## How far the knife drops into the food on a cut.
 const KNIFE_DROP: float = 110.0
+## Food this many times taller than wide (wortel, timun) is laid down on the board.
+const LIE_DOWN_RATIO: float = 1.5
 
 var _knife_rest_y: float = 0.0
-## Non-transparent part of the food icon, in the icon's own pixels.
-var _used_rect: Rect2 = Rect2()
 
 @onready var food: TextureRect = %Food
 @onready var cuts: Control = %Cuts
@@ -37,13 +37,22 @@ func setup(new_mode: Mode) -> void:
 	visible = false
 
 
+## Icons have empty transparent space around the food: it is cropped off so the food itself fills the space
+## on the board (and the cut lines land on it). Long food lies down, so the cuts go across it.
 func show_item(item: Item) -> void:
 	food.texture = item.data.icon
-	# Icons often have empty transparent space around the food; cut lines should land on the food itself.
-	var image: Image = food.texture.get_image()
-	_used_rect = Rect2(image.get_used_rect()) if image != null else Rect2(Vector2.ZERO, food.texture.get_size())
-	if _used_rect.size == Vector2.ZERO:
-		_used_rect = Rect2(Vector2.ZERO, food.texture.get_size())
+	var image: Image = item.data.icon.get_image()
+	if image == null:
+		return
+	if image.is_compressed():
+		image.decompress()
+	var used: Rect2i = image.get_used_rect()
+	if used.size == Vector2i.ZERO:
+		return
+	image = image.get_region(used)
+	if image.get_height() > image.get_width() * LIE_DOWN_RATIO:
+		image.rotate_90(CLOCKWISE)
+	food.texture = ImageTexture.create_from_image(image)
 
 
 func start() -> void:
@@ -96,14 +105,13 @@ func _swing_knife(target_x: float) -> void:
 	tween.tween_property(knife, "position:y", _knife_rest_y, 0.1)
 
 
-## Where the visible (non-transparent) part of the picture is drawn inside the Food box.
+## Where the (cropped) picture is drawn inside the Food box.
 func _picture_rect() -> Rect2:
 	if food.texture == null:
 		return Rect2(Vector2.ZERO, food.size)
 	var tex_size: Vector2 = food.texture.get_size()
 	var fit: float = minf(food.size.x / tex_size.x, food.size.y / tex_size.y)
-	var offset: Vector2 = (food.size - tex_size * fit) / 2.0
-	return Rect2(offset + _used_rect.position * fit, _used_rect.size * fit)
+	return Rect2((food.size - tex_size * fit) / 2.0, tex_size * fit)
 
 
 func _wobble(node: Control) -> void:

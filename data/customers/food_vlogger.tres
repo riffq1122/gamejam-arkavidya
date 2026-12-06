@@ -1,13 +1,23 @@
-[gd_resource type="Resource" script_class="CustomerData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CustomerData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/customer_data.gd" id="1_customer"]
+[ext_resource type="Texture2D" path="res://assets/character/pelanggan/food_vlogger.png" id="2_face"]
+
+[sub_resource type="AtlasTexture" id="Atlas_face"]
+atlas = ExtResource("2_face")
+region = Rect2(220, 140, 540, 540)
 
 [resource]
 script = ExtResource("1_customer")
 id = &"food_vlogger"
-display_name = "Vlogger"
-description = "Suka menu aneh. Versi bos WEIRD/CHAOS justru menaikkan rating."
-badge_color = Color(0.75, 0.25, 0.65, 1)
+display_name = "Kode Biru"
+role = "Food Vlogger"
+description = "Pencari konten, lebih sabar dari pelanggan biasa."
+notes = PackedStringArray("Permintaan bos yang aneh (tulisan oranye/merah) justru bikin dia senang")
+bubble_hint = "Food vlogger: makin aneh menunya, makin senang."
+badge_color = Color(1, 0.3, 0.8, 1)
+icon = SubResource("Atlas_face")
+lines = PackedStringArray("Halo guys! Kita coba menu paling aneh di sini!", "Bikin yang unik dong, biar kontennya rame!", "Kalau biasa-biasa aja, nggak bakal FYP nih.", "Makin nyeleneh makin bagus, gas!")
 hide_badge = false
 patience = 100.0
 spawn_weight = 2.0

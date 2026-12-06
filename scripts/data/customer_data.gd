@@ -5,10 +5,18 @@ extends Resource
 
 @export var id: StringName
 @export var display_name: String
-## One line for the recipe book explaining how this customer judges food.
+## What kind of customer this is, shown next to the name in the recipe book, e.g. "Pejabat".
+@export var role: String
+## One line for the recipe book: who this customer is.
 @export_multiline var description: String
-## Ticket icon. While it is empty the ticket shows a coloured badge with display_name instead.
+## Recipe book bullets: how this customer judges food, in on-screen words (no WEIRD/CHAOS).
+@export var notes: PackedStringArray = []
+## Short line under their dialogue in the bottom box. Empty = description.
+@export var bubble_hint: String
+## Ticket icon, also the portrait in the dialogue box. While it is empty the ticket shows a coloured badge with display_name instead.
 @export var icon: Texture2D
+## Lines said in the dialogue box when this customer's ticket arrives (one picked at random). Empty = no dialogue.
+@export var lines: PackedStringArray = []
 @export var badge_color: Color = Color(0.4, 0.4, 0.4)
 ## The ordinary customer: no badge on the ticket, and not counted as "special" by DayData.
 @export var hide_badge: bool = false

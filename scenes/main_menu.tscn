@@ -1,6 +1,19 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/main_menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/menu_utama.png" id="2_cover"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/tombol_mainkan.png" id="3_play"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/tombol_tutorial.png" id="4_tutorial"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/tombol_pengaturan.png" id="5_settings"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/tombol_keluar.png" id="6_exit"]
+[ext_resource type="Texture2D" path="res://assets/ui/settings/panel.png" id="7_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui/settings/x.png" id="8_close"]
+[ext_resource type="Texture2D" path="res://assets/ui/settings/bar_volume.png" id="9_bar"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_bar"]
+texture = ExtResource("9_bar")
+content_margin_top = 3.0
+content_margin_bottom = 3.0
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -18,106 +31,136 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.13, 0.15, 0.2, 1)
+color = Color(0.909804, 0.909804, 0.909804, 1)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Page" type="AspectRatioContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+ratio = 1.5
 
-[node name="MainButtons" type="VBoxContainer" parent="Center"]
+[node name="Art" type="Control" parent="Page"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Cover" type="TextureRect" parent="Page/Art"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_cover")
+expand_mode = 1
+
+[node name="MainButtons" type="Control" parent="Page/Art"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 24
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
-[node name="Title" type="Label" parent="Center/MainButtons"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 96
-text = "Cooking Burn"
-horizontal_alignment = 1
-
-[node name="StartButton" type="Button" parent="Center/MainButtons"]
+[node name="StartButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(480, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Start"
+layout_mode = 1
+anchor_left = 0.0602
+anchor_top = 0.4319
+anchor_right = 0.338
+anchor_bottom = 0.5431
+texture_normal = ExtResource("3_play")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="TutorialButton" type="Button" parent="Center/MainButtons"]
+[node name="TutorialButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(480, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Tutorial"
+layout_mode = 1
+anchor_left = 0.0602
+anchor_top = 0.5611
+anchor_right = 0.338
+anchor_bottom = 0.6722
+texture_normal = ExtResource("4_tutorial")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="OptionsButton" type="Button" parent="Center/MainButtons"]
+[node name="OptionsButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(480, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Options"
+layout_mode = 1
+anchor_left = 0.0602
+anchor_top = 0.6889
+anchor_right = 0.338
+anchor_bottom = 0.8
+texture_normal = ExtResource("5_settings")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="ExitButton" type="Button" parent="Center/MainButtons"]
+[node name="ExitButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(480, 96)
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Exit"
+layout_mode = 1
+anchor_left = 0.0602
+anchor_top = 0.8167
+anchor_right = 0.338
+anchor_bottom = 0.9278
+texture_normal = ExtResource("6_exit")
+ignore_texture_size = true
+stretch_mode = 0
 
-[node name="OptionsPanel" type="PanelContainer" parent="Center"]
+[node name="OptionsPanel" type="Control" parent="Page/Art"]
 unique_name_in_owner = true
 visible = false
-layout_mode = 2
+layout_mode = 1
+anchor_left = 0.0565
+anchor_top = 0.0694
+anchor_right = 0.9444
+anchor_bottom = 0.9306
 
-[node name="Margin" type="MarginContainer" parent="Center/OptionsPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 48
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 48
+[node name="PanelArt" type="TextureRect" parent="Page/Art/OptionsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_panel")
+expand_mode = 1
 
-[node name="OptionsBox" type="VBoxContainer" parent="Center/OptionsPanel/Margin"]
-layout_mode = 2
-theme_override_constants/separation = 24
-
-[node name="OptionsTitle" type="Label" parent="Center/OptionsPanel/Margin/OptionsBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 64
-text = "Options"
-horizontal_alignment = 1
-
-[node name="MusicLabel" type="Label" parent="Center/OptionsPanel/Margin/OptionsBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Music"
-
-[node name="MusicSlider" type="HSlider" parent="Center/OptionsPanel/Margin/OptionsBox"]
+[node name="MusicSlider" type="HSlider" parent="Page/Art/OptionsPanel"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(600, 48)
-layout_mode = 2
+layout_mode = 1
+anchor_left = 0.0959
+anchor_top = 0.3597
+anchor_right = 0.9051
+anchor_bottom = 0.4242
+theme_override_styles/slider = SubResource("StyleBox_bar")
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="SfxLabel" type="Label" parent="Center/OptionsPanel/Margin/OptionsBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "Sound Effect"
-
-[node name="SfxSlider" type="HSlider" parent="Center/OptionsPanel/Margin/OptionsBox"]
+[node name="SfxSlider" type="HSlider" parent="Page/Art/OptionsPanel"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(600, 48)
-layout_mode = 2
+layout_mode = 1
+anchor_left = 0.0959
+anchor_top = 0.729
+anchor_right = 0.9051
+anchor_bottom = 0.7935
+theme_override_styles/slider = SubResource("StyleBox_bar")
 max_value = 1.0
 step = 0.05
 value = 1.0
 
-[node name="BackButton" type="Button" parent="Center/OptionsPanel/Margin/OptionsBox"]
+[node name="BackButton" type="TextureButton" parent="Page/Art/OptionsPanel"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-theme_override_font_sizes/font_size = 40
-text = "Back"
+layout_mode = 1
+anchor_left = 0.9426
+anchor_top = 0.0403
+anchor_right = 0.975
+anchor_bottom = 0.0903
+texture_normal = ExtResource("8_close")
+ignore_texture_size = true
+stretch_mode = 0

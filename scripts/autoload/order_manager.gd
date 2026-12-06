@@ -50,9 +50,14 @@ func start_shift(day: DayData) -> void:
 	_spawn_timer = 0.0
 
 
-## Puts one ticket for this dish on the board (tutorial). It only expires while a shift is running.
+## Next day of an endless run: new spawn settings, the tickets on the board stay.
+func set_day(day: DayData) -> void:
+	_day = day
+
+
+## Puts one ticket for this dish on the board (tutorial, ordinary customer). It only expires while a shift is running.
 func add_order(dish: DishData) -> void:
-	var order: Order = Order.new(dish, null, _pick_customer())
+	var order: Order = Order.new(dish, null, _pick_customer(0.0))
 	orders.append(order)
 	order_added.emit(order)
 
@@ -123,7 +128,7 @@ func _spawn_order() -> void:
 	# Leaning toward Pelanggan: the annoyed boss asks for his version more often.
 	var boss_chance: float = _day.boss_request_chance + (Balance.LEAN_BOSS_CHANCE_BONUS if GameState.lean() < 0 else 0.0)
 	var modifier: ModifierData = _pick_modifier(dish) if randf() < boss_chance else null
-	var order: Order = Order.new(dish, modifier, _pick_customer())
+	var order: Order = Order.new(dish, modifier, _pick_customer(_day.special_customer_chance))
 	if not dish.is_drink() and randf() < _day.drink_with_food_chance:
 		var drinks: Array = menu.filter(func(d: DishData) -> bool: return d.is_drink())
 		if not drinks.is_empty():
@@ -146,9 +151,9 @@ func _pick_modifier(dish: DishData) -> ModifierData:
 	return options[_rng.rand_weighted(weights)]
 
 
-## Special (badge) or ordinary customer by today's chance, then weighted by spawn_weight within that group.
-func _pick_customer() -> CustomerData:
-	var special: bool = randf() < _day.special_customer_chance
+## Special (badge) or ordinary customer by special_chance, then weighted by spawn_weight within that group.
+func _pick_customer(special_chance: float) -> CustomerData:
+	var special: bool = randf() < special_chance
 	var options: Array[CustomerData] = []
 	var weights: PackedFloat32Array = []
 	for customer: CustomerData in customers:

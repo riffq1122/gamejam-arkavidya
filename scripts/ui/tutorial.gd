@@ -17,7 +17,7 @@ const BAR_LEFT: Vector2 = Vector2(720, 104)
 const BAR_RIGHT: Vector2 = Vector2(1180, 104)
 const BAR_CENTER: Vector2 = Vector2(950, 104)
 ## How far the panel moves up while the boss box is showing under it.
-const BOSS_BOX_ROOM: float = 150.0
+const BOSS_BOX_ROOM: float = 210.0
 
 ## The game root (game.tscn), set by game.gd before this is added.
 var game: Node2D
@@ -68,19 +68,19 @@ func _ready() -> void:
 				+ "Kalau gosong, buang ke Sampah dan goreng lagi.", "Goreng",
 				_plate_has.bind(&"ayam", Item.State.FRIED)),
 		_step("Fried Chicken siap! Ambil piringnya dan bawa ke Meja Saji (E).", "MejaSaji", _was_served),
-		_step("Hebat! Sekarang lihat bar di atas. Jarumnya mulai di tengah. Menyajikan RESEP DASAR "
+		_step("Hebat! Sekarang lihat bar di atas. Jarumnya mulai di tengah. Menyajikan sesuai RESEP "
 				+ "(seperti barusan) menarik jarum ke KIRI: pelanggan senang, tapi bos kesal.  [E lanjut]",
 				BAR_LEFT, _pressed_interact, GameState.set_balance.bind(-30.0)),
 		_step("Kadang bos punya permintaan aneh. Wajah dan perintahnya muncul di kotak bawah, juga di tiket. "
 				+ "Mengikuti versi bos menarik jarum ke KANAN: bos senang, pelanggan kurang suka.  [E lanjut]",
 				BAR_RIGHT, _pressed_interact, _boss_example, true),
 		_step("Usahakan jarum di SEIMBANG (hijau tengah). Condong ke Pelanggan: bos kesal, permintaan aneh makin "
-				+ "sering. Condong ke Bos: restoran sepi, pelanggan jarang datang. Di MERAH saat waktu habis = gagal, "
-				+ "mentok ujung = langsung gagal! "
-				+ "Pelanggan pergi = rating anjlok, jarum loncat ke kanan. Selesai di SEIMBANG = Sempurna!  [E lanjut]",
+				+ "sering. Condong ke Bos: restoran sepi, pelanggan jarang datang. Jarum menyentuh MERAH = kalah! "
+				+ "Pelanggan pergi = rating anjlok, jarum loncat ke kanan. Waktu habis = langsung lanjut ke hari "
+				+ "berikutnya, makin lama makin sulit. Bertahanlah selama mungkin!  [E lanjut]",
 				BAR_CENTER, _pressed_interact, GameState.set_balance.bind(0.0)),
 		_step("Tips: R = Buku Resep. G = jatuhkan barang (minuman / sup bisa tumpah, lantai jadi licin). "
-				+ "Potong: A / D bergantian. Tumbuk: E berulang. Soup & Ramen: semua bahan masuk panci Rebus.\n"
+				+ "Potong: A / D bergantian. Tumbuk: E berulang. Soup & Ramen: semua bahan masuk panci Rebus, sayur dipotong dulu.\n"
 				+ "Tekan E untuk mulai Hari 1.", "", _pressed_interact),
 	]
 	_show_step(0)

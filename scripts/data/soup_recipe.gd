@@ -22,10 +22,11 @@ func _init(for_dish: DishData, modifier: ModifierData = null) -> void:
 		_names[String(modifier.to_ingredient.id)] = modifier.to_ingredient.display_name
 
 
-## Every soup on today's menu, each base recipe followed by its boss versions.
-static func on_menu() -> Array[SoupRecipe]:
+## Every soup in the game (cookable from Hari 1, even before it is ordered), each base recipe followed by its
+## boss versions.
+static func all_soups() -> Array[SoupRecipe]:
 	var recipes: Array[SoupRecipe] = []
-	for dish: DishData in OrderManager.menu_dishes(GameState.current_day()):
+	for dish: DishData in OrderManager.dishes:
 		if not dish.cooked_in_pot:
 			continue
 		recipes.append(SoupRecipe.new(dish))

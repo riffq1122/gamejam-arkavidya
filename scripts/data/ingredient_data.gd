@@ -10,6 +10,12 @@ extends Resource
 @export var icon: Texture2D
 ## Optional icon shown once the ingredient is CHOPPED.
 @export var chopped_icon: Texture2D
+## Optional icons for the other states. Empty = the raw icon with a colour tint.
+@export var fried_icon: Texture2D
+@export var boiled_icon: Texture2D
+@export var mashed_icon: Texture2D
+## Optional icon when burnt. Empty = the state's icon darkened.
+@export var burnt_icon: Texture2D
 ## States this ingredient can be turned into (RAW is always allowed).
 ## A station refuses an ingredient whose target state is not in this list.
 @export var allowed_states: Array[Item.State] = []

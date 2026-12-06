@@ -34,6 +34,8 @@ const MASH_PERFECT_TIME: float = 3.0
 const MAX_ORDERS: int = 3
 ## Seconds the boss dialogue box stays up.
 const BOSS_LINE_TIME: float = 5.0
+## Seconds a special customer's (Pejabat, Food Vlogger) line stays up; a bit longer, they are easy to miss.
+const CUSTOMER_LINE_TIME: float = 6.5
 ## Below this fraction of patience left, the ticket blinks red, wobbles and plays a warning sound.
 const ORDER_HURRY_RATIO: float = 0.25
 
@@ -49,7 +51,8 @@ const SLIDE_AFTER: float = 0.3
 
 # --- Jarum tarik-tambang (Panduan.md 7.2 - 7.3) ---
 # Shift length, safe zone, order target, order pace and boss / customer / drink chances are per day: res://data/days/.
-## The needle runs from -NEEDLE_LIMIT (customers' side) to +NEEDLE_LIMIT (boss's side); reaching an end fails the shift.
+## The needle runs from -NEEDLE_LIMIT (customers' side) to +NEEDLE_LIMIT (boss's side). Touching the red (outside
+## the day's safe_zone) ends the run (GameState.game_over).
 const NEEDLE_LIMIT: float = 100.0
 
 # Effects are Vector2(boss change, rating change). The needle moves by boss change - rating change:
@@ -73,7 +76,7 @@ const IGNORED_REQUEST_BOSS_LOSS: Dictionary = {
 ## A plate that matches no ticket.
 const WRONG_EFFECT: Vector2 = Vector2(-5, -5)
 ## Half-width of the middle "SEIMBANG" segment of the needle bar (same units as the needle).
-## Ending the shift inside it = "Sempurna!"; outside it (but inside the safe zone) the needle "leans".
+## Outside it (but inside the safe zone) the needle "leans".
 const BALANCED_ZONE: float = 15.0
 ## Leaning toward Pelanggan: the annoyed boss adds requests (added to the day's boss_request_chance).
 const LEAN_BOSS_CHANCE_BONUS: float = 0.25
@@ -87,3 +90,15 @@ const EXPIRED_EFFECT: Vector2 = Vector2(-5, -25)
 const QUALITY_PERFECT_BONUS: float = 2.0 ## doneness PERFECT (the star)
 const QUALITY_BAD_COOK_PENALTY: float = 3.0 ## UNDERCOOKED or BURNT (unless the boss asked for it)
 const QUALITY_MESSY_PENALTY: float = 2.0 ## messy chopping or mashing
+
+# --- Endless (Panduan.md 7.5) ---
+# Every day after the last file in res://data/days/ is a copy of that day, harder by these steps per extra day.
+const ENDLESS_INTERVAL_SCALE: float = 0.92 ## order_interval multiplier: new tickets come sooner
+const ENDLESS_MIN_INTERVAL: float = 10.0
+const ENDLESS_SAFE_ZONE_STEP: float = 2.0 ## the safe zone shrinks: more red on the bar
+const ENDLESS_MIN_SAFE_ZONE: float = 20.0
+const ENDLESS_BOSS_CHANCE_STEP: float = 0.03 ## more boss requests
+const ENDLESS_MAX_BOSS_CHANCE: float = 0.95
+const ENDLESS_CHAOS_STEP: float = 0.25 ## weirder requests (added to chaos_weight)
+const ENDLESS_SPECIAL_STEP: float = 0.05 ## more Pejabat / Food Vlogger
+const ENDLESS_MAX_SPECIAL_CHANCE: float = 0.7

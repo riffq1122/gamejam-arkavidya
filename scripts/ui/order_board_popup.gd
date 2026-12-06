@@ -12,8 +12,9 @@ const DONE_COLOR: Color = Color(0.2, 0.52, 0.22)
 var _player: Player = null
 
 @onready var overlay: Control = %Overlay
-@onready var orders_list: VBoxContainer = %OrdersList
-@onready var close_button: Button = %CloseButton
+@onready var left_list: VBoxContainer = %LeftList
+@onready var right_list: VBoxContainer = %RightList
+@onready var close_button: BaseButton = %CloseButton
 
 
 func _ready() -> void:
@@ -51,17 +52,18 @@ func close() -> void:
 
 
 func _rebuild() -> void:
-	for child: Node in orders_list.get_children():
-		child.queue_free()
+	for list: VBoxContainer in [left_list, right_list]:
+		for child: Node in list.get_children():
+			child.queue_free()
 
 	if OrderManager.orders.is_empty():
-		var empty_label: Label = _label("Belum ada pesanan aktif saat ini.", 24, MUTED_COLOR)
-		empty_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		orders_list.add_child(empty_label)
+		left_list.add_child(_wrapped_label("Belum ada pesanan aktif saat ini.", 24, MUTED_COLOR))
 		return
 
+	# First half on the left page, the rest on the right.
+	var left_count: int = ceili(OrderManager.orders.size() / 2.0)
 	for i: int in OrderManager.orders.size():
-		orders_list.add_child(_build_order_card(i + 1, OrderManager.orders[i]))
+		(left_list if i < left_count else right_list).add_child(_build_order_card(i + 1, OrderManager.orders[i]))
 
 
 func _build_order_card(number: int, order: Order) -> PanelContainer:
@@ -103,18 +105,15 @@ func _build_order_card(number: int, order: Order) -> PanelContainer:
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		header.add_child(badge)
 
-	var spacer: Control = Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header.add_child(spacer)
-
+	# A book page is narrower than the old panel, so the time left gets its own line.
 	var secs: int = ceili(maxf(order.time_left, 0.0))
-	header.add_child(_label("Sisa waktu: %d dtk" % secs, 18, MUTED_COLOR))
+	body.add_child(_label("Sisa waktu: %d dtk" % secs, 18, MUTED_COLOR))
 
 	# Food ingredients section.
 	if order.food_served:
 		body.add_child(_label("Makanan: Sudah disajikan", 19, DONE_COLOR))
 	else:
-		var base_line: String = "Bahan (Resep Dasar): " + RecipeBook._recipe_text(order.dish)
+		var base_line: String = "Bahan (Resep): " + RecipeBook._recipe_text(order.dish)
 		body.add_child(_wrapped_label(base_line, 19, TEXT_COLOR))
 
 		if order.modifier != null:

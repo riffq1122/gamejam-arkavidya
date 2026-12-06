@@ -8,34 +8,47 @@ Slot tanpa file = diam. Tidak perlu mengubah kode.
 
 | File | Kapan diputar |
 |---|---|
-| pickup | Ambil item / piring |
-| place | Taruh item di stasiun atau piring |
+| pickup | Ambil item / piring (**ada**: pickup.mp3) |
+| place | Taruh item di stasiun atau piring (**ada**: place.mp3) |
 | trash | Buang ke tempat sampah |
-| chop | Satu potongan (minigame potong) |
-| chop_miss | Potongan salah urutan |
+| chop | Satu potongan (minigame potong) (**ada**: chop.ogg) |
+| chop_miss | Potongan salah urutan (**ada**: chop_miss.ogg) |
 | mash | Satu tekanan mash |
-| prep_done | Minigame potong / mash selesai |
+| prep_done | Minigame potong selesai |
+| mash_done | Minigame mash selesai (**ada**: mash_done.ogg) |
 | cook_start | Bahan mulai digoreng / direbus |
-| cook_warning | Hampir gosong / tumpah |
-| burnt | Gosong / tumpah |
+| pot_add | Bahan dimasukkan ke panci Rebus (**ada**: pot_add.mp3) |
+| cook_warning | Hampir gosong / tumpah (**ada**: cook_warning.ogg) |
+| burnt | Gosong / tumpah (**ada**: burnt.ogg) |
 | pour | Mulai menuang minuman |
-| order_new | Tiket pesanan baru |
+| order_new | Tiket pesanan baru (**ada**: order_new.ogg) |
 | boss_talk | Bos memberi permintaan |
-| order_expired | Pelanggan pergi |
-| serve_base | Sajian resep dasar |
-| serve_boss | Sajian versi bos |
+| order_hurry | Kesabaran pelanggan hampir habis |
+| order_expired | Pelanggan pergi (**ada**: order_expired.ogg) |
+| serve_base | Sajian sesuai resep (**ada**: serve_base.ogg) |
+| serve_boss | Sajian versi bos (**ada**: serve_boss.ogg) |
 | serve_drink | Minuman diantar |
-| serve_wrong | Sajian salah |
-| shift_pass | Shift lulus |
-| shift_fail | Shift gagal |
+| serve_wrong | Sajian salah (**ada**: serve_wrong.ogg) |
+| shift_pass | Transisi ke hari berikutnya (**ada**: shift_pass.ogg) |
+| shift_fail | Game over (**ada**: shift_fail.ogg) |
 | ui_click | Klik tombol |
+| shift_last_seconds | Waktu hari tinggal 30 detik (**ada**: shift_last_seconds.mp3) |
+| new_recipes | Kartu "Resep baru hari ini!" muncul |
+| step | Langkah kaki pemain |
+
+Suara berulang (diputar terus selama memasak, folder sfx/ juga):
+
+| File | Kapan diputar |
+|---|---|
+| fry_loop | Desis selama ada makanan di teflon (**ada**: fry_loop.mp3) |
+| boil_loop | Air mendidih selama ada bahan di panci |
 
 ## music/  (bus "Music", diulang otomatis)
 
 | File | Kapan diputar |
 |---|---|
-| menu | Main menu |
-| kitchen | Selama shift di dapur |
+| menu | Main menu (**ada**: menu.mp3) |
+| kitchen | Selama shift di dapur (sengaja kosong: di dapur tanpa musik) |
 
 Pakai `.ogg` atau `.mp3` untuk musik. File `.wav` hanya berulang kalau "Loop Mode" diatur di Import dock.
 Menambah slot baru: tambahkan namanya di `SFX` / `MUSIC` di audio_manager.gd, lalu panggil `AudioManager.play_sfx(&"nama")`.

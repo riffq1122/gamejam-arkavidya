@@ -39,7 +39,7 @@ var _step_left: float = 0.0
 var _slide_left: float = 0.0
 
 ## Maximum items the chef can carry at once.
-const MAX_HELD_ITEMS: int = 3
+const MAX_HELD_ITEMS: int = 2
 ## Target on-screen height for the chef sprite (works cleanly for high-res illustrated sprites).
 const TARGET_CHAR_HEIGHT: float = 195.0
 ## Vertical spacing between stacked held items above the head.
@@ -290,7 +290,13 @@ func _update_target() -> void:
 
 
 func _update_animation(moving: bool) -> void:
-	var prefix: String = "run_" if moving else "idle_"
+	# Standing still always shows the front (idle_down); facing still decides which station E uses.
+	if not moving:
+		sprite.flip_h = false
+		if sprite.animation != &"idle_down" or not sprite.is_playing():
+			sprite.play(&"idle_down")
+		return
+	var prefix: String = "run_"
 	var dir_name: String = "right"
 	var use_flip: bool = false
 	if facing == Vector2.UP:

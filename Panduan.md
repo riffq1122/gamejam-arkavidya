@@ -1,17 +1,18 @@
-# Panduan Proyek: Cooking Burn (GameVidia Arkavidia)
+# Panduan Proyek: Tidak Tertata Boga (GameVidia Arkavidia)
 
 > Dokumen konteks proyek untuk tim (dan asisten AI). Bagian bertanda **[TBD]** masih dibahas tim, jadi jangan dianggap final.
-> Terakhir diperbarui: 4 Desember 2026.
+> Terakhir diperbarui: 5 Desember 2026.
 
 ---
 
 ## 1. Ringkasan
 
 - **Kompetisi:** GameVidia (Arkavidia), tema **"Back to Basics"**, durasi pengembangan 10 hari.
-- **Judul:** *Cooking Burn*.
+- **Judul:** *Tidak Tertata Boga* (dulu *Cooking Burn*; nama exe di `export_presets.cfg` masih `CookingBurn.exe`).
 - **Engine:** Godot 4.7, **GDScript**, 2D, renderer **Compatibility** (supaya export web lancar).
 - **Target export:** Web (HTML5, itch.io) + Windows.
 - **Genre:** cooking/kitchen action seperti *Overcooked*, tetapi **single player** dan **hanya di dalam dapur**.
+- **Istilah di layar game:** "resep dasar" ditulis **"resep"** saja (mis. "Sajikan sesuai resep", "Bahan (Resep)", "Sesuai resep: 3"). Di dokumen ini "resep dasar" tetap dipakai sebagai istilah desain.
 - **Pitch:** *"Bosmu tidak bisa masak dan menyuruhmu membuat menu aneh-aneh. Pelangganmu hanya ingin makanan yang enak. Turuti bos, atau kembali ke resep dasar?"*
 
 ### Kaitan dengan tema (WAJIB terasa di gameplay)
@@ -19,7 +20,7 @@ Setiap pesanan punya **dilema**:
 - **Ikuti permintaan bos** (variasi aneh, misalnya sop dengan wortel diganti timun) → **jarum bergeser ke kanan (Bos)**: bos senang, pelanggan kurang suka.
 - **Masak resep dasar / aslinya** ("back to basics") → **jarum bergeser ke kiri (Pelanggan)**: pelanggan senang, bos kesal.
 
-Pemain menjaga **satu jarum tarik-tambang** sedekat mungkin dengan segmen **SEIMBANG** di tengah (lihat 7.3). Tidak ada target jumlah pesanan, tapi pesanan yang tidak selesai membuat rating anjlok (jarum loncat ke kanan). Jarum mentok ke salah satu ujung = gagal. Jadi pemain harus selang-seling: kadang ikut bos, kadang kembali ke resep dasar.
+Pemain menjaga **satu jarum tarik-tambang** sedekat mungkin dengan segmen **SEIMBANG** di tengah (lihat 7.3). Tidak ada target jumlah pesanan, tapi pesanan yang tidak selesai membuat rating anjlok (jarum loncat ke kanan). Jarum menyentuh **merah** (di luar zona aman) = kalah. Game-nya **endless**: waktu satu hari habis = transisi singkat berisi ringkasan hari itu, lalu langsung lanjut ke hari berikutnya, makin lama makin sulit, sampai pemain kalah (lihat 7.5). Jadi pemain harus selang-seling: kadang ikut bos, kadang kembali ke resep dasar.
 
 ---
 
@@ -47,7 +48,7 @@ Pemain menjaga **satu jarum tarik-tambang** sedekat mungkin dengan segmen **SEIM
 | 4. Piring & sajian: rak piring, merakit di piring, meja saji + bel | Selesai |
 | 5. Data resep & pencocokan | Selesai |
 | 6. Pesanan & bos: papan 3 tiket, kesabaran, modifier bos + kotak dialog bos di bawah layar | Selesai (tanpa "bos berubah pikiran") |
-| 7. Jarum tarik-tambang (5 segmen + efek condong), lulus/gagal/Sempurna, ringkasan shift | Selesai (angka efek perlu playtest) |
+| 7. Jarum tarik-tambang (7 segmen + efek condong), endless (hari berganti otomatis), layar Game Over | Selesai (angka efek perlu playtest) |
 | 8. Pelanggan spesial (Vlogger, Pejabat) | Selesai |
 | 9. Minuman + Buku Resep | Selesai |
 | 10. Hari/level, pause, audio, juice | 3 hari, pause, juice selesai. **Audio: sistem ada, file suara belum ada** |
@@ -55,7 +56,7 @@ Pemain menjaga **satu jarum tarik-tambang** sedekat mungkin dengan segmen **SEIM
 | 12. Tutorial interaktif sebelum Hari 1 (termasuk penjelasan jarum & bos) | Selesai |
 | 13. Panci sup (Soup & Ramen), tumpahan + lantai licin | Selesai (gambar sup & genangan masih placeholder) |
 
-Belum ada / ide lanjutan: event "bos berubah pikiran", gambar per tahap olahan bahan, sprite piring, gambar hasil potongan.
+Belum ada / ide lanjutan: event "bos berubah pikiran", gambar tahap olahan untuk bahan lain, sprite piring.
 
 ---
 
@@ -65,7 +66,7 @@ Tampilan **top-down (depan-atas)**, satu layar penuh, kamera tetap. Layout diamb
 
 ```
 +----------------------------------------------------------------------------------+
-| [Buku Resep]  [Pelanggan ▓░█▲█░▓ Bos]  Hari / timer / efek condong  [Pause (Esc)] |  ← HUD
+| [Buku Resep]  [bintang ▓▒░█░▒▓ wajah bos]  Hari / timer / efek condong  [Pause (Esc)] |  ← HUD
 +----------------------------------------------------------------------------------+
 | [cerobong] [PAPAN PESANAN] [JENDELA KASIR+BOS] [rak gantung] [RAK BAHAN] [PINTU] |
 |                            [MEJA SAJI+bel][COUNTER][COUNTER][COUNTER]  [dispenser]|
@@ -80,7 +81,7 @@ Tampilan **top-down (depan-atas)**, satu layar penuh, kamera tetap. Layout diamb
 | Area | Isi |
 |---|---|
 | Dinding kiri | Goreng, Rebus, Potong, Tumbuk (Mashing), Tempat sampah |
-| Dinding atas | Papan pesanan (maks. 3 tiket), jendela kasir dengan bos (perintahnya muncul di kotak dialog bawah layar), meja saji + bel tepat di bawahnya, 3 counter |
+| Dinding atas | Papan pesanan (maks. 3 tiket; E di depannya membuka pop-up bahan tiap pesanan aktif, resep dasar & versi bos), jendela kasir dengan bos (perintahnya muncul di kotak dialog bawah layar), meja saji + bel tepat di bawahnya, 3 counter |
 | Tengah | Meja pulau: 3 counter yang bisa dipakai menaruh barang |
 | Dinding kanan | Rak Bahan (nasi, mie), stasiun Minuman, rak piring, Peti Bahan (kentang, wortel, kol, timun), Kulkas (ayam, telur, mentega) |
 
@@ -95,9 +96,9 @@ Tampilan **top-down (depan-atas)**, satu layar penuh, kamera tetap. Layout diamb
 | Aksi | Tombol | Nama aksi (Input Map) |
 |---|---|---|
 | Gerak (4 arah, tanpa diagonal; tombol terakhir yang menang) | WASD | `move_left`, `move_right`, `move_up`, `move_down` |
-| Ambil / taruh / interaksi | E atau Space | `interact` |
+| Ambil / taruh / interaksi. Koki bisa membawa **maks. 2 barang** (ditumpuk di atas kepala; yang teratas dipakai duluan) | E atau Space | `interact` |
 | Jatuhkan barang ke lantai (di depan; kalau menghadap stasiun/atas: di kaki). Minuman/sup bisa tumpah sedikit (7.7) | G | `drop` |
-| Pungut barang dari lantai (badge "E" muncul di atas barang terdekat) | E dengan tangan kosong, saat tidak ada stasiun yang bisa dipakai | `interact` |
+| Pungut barang dari lantai (badge "E" muncul di atas barang terdekat) | E saat tangan masih muat, dan tidak ada stasiun yang bisa dipakai | `interact` |
 | Pilih bahan/minuman di pop-up pilihan | A / D pilih, E ambil, W / S tutup | (memakai aksi di atas) |
 | Potong | A / D bergantian; E / W / S keluar | `move_left`, `move_right` |
 | Tumbuk | E berulang; W / S / A / D keluar | `interact` |
@@ -130,18 +131,18 @@ Selama pop-up atau minigame aktif, player tidak bisa bergerak.
 - `prep_quality`: `PERFECT` / `MESSY` (dari potong & tumbuk).
 - `doneness`: `UNDERCOOKED` / `COOKED` / `PERFECT` / `BURNT` (dari goreng & rebus).
 - Pencocokan resep memakai `ingredient_id` + `state` (dan `doneness` bila modifier bos memintanya). Kualitas lain hanya mengubah besar kecilnya rating.
-- Sementara, tahap olahan ditandai **warna + tulisan kecil** di atas gambar bahan mentah (belum ada gambar per tahap).
+- Tiap tahap olahan memakai gambarnya sendiri kalau ada (`IngredientData.chopped_icon` / `fried_icon` / `boiled_icon` / `mashed_icon` / `burnt_icon`, gambar di `assets/kitchen_art/Background/Bahan matang/`). Sudah ada: ayam (mentah, potong, matang untuk goreng & rebus, gosong), telur ceplok & rebus, kentang tumbuk, nasi goreng. Tahap tanpa gambar = gambar mentah + **warna**; gosong tanpa `burnt_icon` = gambar tahapnya digelapkan. Tulisan kecil (Goreng/Rebus/...) tetap tampil di bawah ikon.
 
 | Stasiun | Input | Output | Cara |
 |---|---|---|---|
 | Potong | bahan RAW | CHOPPED | **adegan potong layar penuh** (6.2.1) |
 | Tumbuk | kentang BOILED | MASHED | pop-up kecil di samping stasiun (6.2.1) |
 | Goreng | RAW/CHOPPED | FRIED | teflon di kompor: mentega dulu, lalu meteran kematangan pasif (6.2.2, 6.2.3) |
-| Rebus | RAW (bahan sup potong tetap CHOPPED) | BOILED | panci berisi air (otomatis), 1 bahan atau satu sup utuh (6.2.4), meteran kematangan pasif (6.2.2) |
+| Rebus | RAW (sayur sup dipotong dulu, tetap CHOPPED) | BOILED | panci berisi air (otomatis), 1 bahan atau satu sup utuh (6.2.4), meteran kematangan pasif (6.2.2) |
 | Minuman | (pilih minuman) | gelas berisi | meteran tuang `[ Kurang | Pas | Tumpah ]` |
 
 #### 6.2.1 Potong & tumbuk
-- **Potong = adegan sendiri** (`scenes/ui/chop_scene.tscn`, `ChopScene`): overlay layar penuh seperti Buku Resep, berisi talenan besar, bahan diperbesar, pisau, tombol A/D yang menyala bergantian, dan bar progres. **Dapur tetap berjalan di belakang** (kompor bisa gosong, tiket bisa habis); muncul peringatan kalau ada masakan hampir gosong. HUD tetap di atas overlay.
+- **Potong = adegan sendiri** (`scenes/ui/chop_scene.tscn`, `ChopScene`): overlay layar penuh seperti Buku Resep, berisi talenan besar, bahan diperbesar, pisau, tombol A/D yang menyala bergantian, dan bar progres. **Dapur tetap berjalan di belakang** (kompor bisa gosong, tiket bisa habis); muncul peringatan kalau ada masakan hampir gosong. HUD tetap di atas overlay. Gambar talenan dipotong ke bagian papannya saja (`AtlasTexture` dari `Talenan 3.png`), ikon bahan dipotong pinggiran kosongnya lalu diperbesar di atas kayu (kanan gagang), dan bahan yang panjang (tinggi > 1,5× lebar: wortel, timun) **ditidurkan** supaya garis potongnya melintang (`ChopScene.show_item`).
   - 6 potongan (`Balance.CHOP_CUTS`). Urutan salah = garis miring merah. Lebih dari 0 kesalahan (`CHOP_MAX_MISTAKES`) = `MESSY`.
   - Selesai → tulisan "Rapi!" / "Berantakan..." 0,8 detik, lalu kembali ke dapur. Keluar di tengah jalan menyimpan progres.
 - **Tumbuk = pop-up kecil** (`StationMinigame`, mode `MASH`): tekan E 10 kali (`MASH_PRESSES`); bar turun pelan kalau berhenti. Selesai dalam 3 detik = `PERFECT`, lebih lama = `MESSY`.
@@ -165,16 +166,17 @@ Selama pop-up atau minigame aktif, player tidak bisa bergerak.
 - Kode: `CookingStation.has_teflon` (dicentang hanya di node Goreng). Teflon dan mentega masih gambar placeholder dari kode (`_draw_teflon`).
 
 #### 6.2.4 Panci sup (Soup & Ramen)
-- Hidangan dengan `DishData.cooked_in_pot = true` (Soup, Ramen) dimasak **utuh di panci Rebus**: semua bahannya dimasukkan satu per satu. Bahan mentah ikut direbus; bahan yang harus dipotong (kol di Soup, wortel di Ramen) dimasukkan setelah dipotong dan tetap berstatus potong.
+- Hidangan dengan `DishData.cooked_in_pot = true` (Soup, Ramen) dimasak **utuh di panci Rebus**: semua bahannya dimasukkan satu per satu. Aturannya: **Soup = semua bahan dipotong dulu** (ayam, wortel, kentang, kol / timun). **Ramen** = ayam dan wortel dipotong, mie dan telur dimasukkan utuh lalu ikut direbus. Bahan yang dipotong tetap berstatus potong di panci. Ayam utuh ditolak panci (tidak ada resep yang memakai ayam rebus utuh), jadi pemain tahu harus memotongnya dulu.
+- **Soup dan Ramen bisa dimasak sejak Hari 1**, walau pesanannya baru muncul di Hari 2 (Soup) dan Hari 3 (Ramen) (`SoupRecipe.all_soups()`). Sup yang disajikan tanpa pesanan dihitung "salah".
 - **Panci harus tahu menunya dulu.** Bahan pertama yang masuk ke panci kosong menentukan menu:
-  - Kalau bahan itu hanya cocok untuk satu pilihan, menu langsung terpilih. Contoh: mie → Ramen; wortel mentah → Soup; kentang di Hari 1 → Rebus saja.
-  - Kalau cocok untuk beberapa pilihan, muncul **pop-up di atas panci** (sama seperti pop-up Kulkas): A / D pilih, E ambil, W / S batal. Contoh: ayam di Hari 3 → Soup / Ramen; kentang di Hari 2–3 → Soup / Rebus saja (untuk Mashed Potato).
-  - "Rebus saja" hanya ditawarkan kalau ada hidangan lain hari itu yang memakai bahan itu direbus atau ditumbuk.
-- Setelah menu dipilih, di atas panci tampil bahan yang masih kurang, misalnya "Soup: kurang Wortel, Kol (potong dulu)" dengan baris kedua "(mulai direbus setelah lengkap)". Versi bos dari menu itu juga diterima (mis. Soup pakai timun → "Soup (bos)").
+  - Kalau bahan itu hanya cocok untuk satu pilihan, menu langsung terpilih. Contoh: mie / telur → Ramen; timun potong → Soup.
+  - Kalau cocok untuk beberapa pilihan, muncul **pop-up di atas panci** (sama seperti pop-up Kulkas): A / D pilih, E ambil, W / S batal. Contoh: ayam potong / wortel potong / kol potong → Soup / Ramen. **Yang dipesan hari itu ada di urutan pertama** (pop-up mulai di situ, jadi cukup E, E): ayam potong di Hari 2 → Soup dulu. Kentang potong → langsung Soup; kentang utuh → langsung "Rebus saja" (untuk Mashed Potato), tanpa pop-up.
+  - "Rebus saja" hanya ditawarkan kalau ada hidangan lain hari itu yang memakai bahan itu direbus atau ditumbuk. Bahan yang tidak cocok dengan sup mana pun dan tidak dibutuhkan direbus **ditolak** panci (tanpa ikon E), mis. wortel / kol / timun mentah (harus dipotong dulu).
+- Setelah menu dipilih, di atas panci tampil bahan yang masih kurang, misalnya "Soup: kurang Wortel (potong dulu), Kol (potong dulu)" dengan baris kedua "(mulai direbus setelah lengkap)". Versi bos dari menu itu juga diterima (mis. Soup pakai timun → "Soup (bos)").
 - Panci hanya menerima bahan yang masih cocok dengan menu terpilih (resep dasar atau versi bos). Saat "Rebus saja", panci hanya berisi satu bahan, langsung direbus, lalu diangkat dengan tangan.
 - **Sup baru mulai direbus setelah semua bahan masuk**: sebelum lengkap, tidak ada meteran, gelembung, atau suara, dan bahan tidak bisa gosong. Setelah lengkap, isi panci matang bersama dengan satu meteran. Sekali gosong, panci tetap gosong.
 - Saat sup lengkap dimasak, air pelan-pelan berubah ke warna sup (`DishData.soup_color`, placeholder sampai ada gambar sup). Setelah matang, bahan tidak tampak lagi dan tulisan berubah menjadi "Soup jadi! Ambil dengan piring".
-- Sup jadi hanya bisa diambil dengan **piring kosong** (E): semua bahan pindah ke piring, dan piring menampilkan ikon sup. Sebelum lengkap, E dengan tangan kosong mengeluarkan bahan terakhir yang masuk; panci kosong = menu direset.
+- Sup jadi hanya bisa diambil dengan **piring kosong** (E): semua bahan pindah ke piring, dan piring menampilkan ikon sup. Sebelum lengkap, E (saat tangan masih muat dan barang di tangan tidak bisa masuk) mengeluarkan bahan terakhir yang masuk; panci kosong = menu direset.
 - Penilaian di Meja Saji tetap memakai bahan asli di piring, jadi aturan bos dan efek jarum tidak berubah.
 - Buku Resep dan kartu "Resep baru" menambahkan catatan cara memasak di panci untuk sup.
 - Kode: `CookingStation` (bagian panci: `_menu`, `_menu_options`, `_start_pot`, `_is_cooking`, `_show_soup`), `SoupRecipe` (`scripts/data/soup_recipe.gd`), dan pop-up `IngredientPicker.open_options()`. `PourStation` (Minuman) menaruh minuman lewat `_place_food()`.
@@ -187,8 +189,8 @@ Selama pop-up atau minigame aktif, player tidak bisa bergerak.
 | **Fried Rice** | nasi (goreng) + ayam (goreng) + timun (potong) |
 | **Mashed Potato** | kentang (tumbuk) + mentega |
 | **Omelette** | telur (goreng) + kol (potong) |
-| **Ramen** | mie (rebus) + telur (rebus) + ayam (rebus) + wortel (potong), semua di panci (6.2.4) |
-| **Soup** | ayam (rebus) + wortel (rebus) + kentang (rebus) + kol (potong), semua di panci (6.2.4) |
+| **Ramen** | mie (rebus) + telur (rebus) + ayam (potong) + wortel (potong), semua di panci (6.2.4) |
+| **Soup** | ayam (potong) + wortel (potong) + kentang (potong) + kol (potong), semua di panci (6.2.4) |
 
 ### 6.4 Minuman
 **Es Teh** dan **Jus Jeruk**, dituang di stasiun Minuman. Bisa dipesan sendiri atau bersama makanan (bonus rating kalau disajikan lengkap). Minuman baru cukup ditambah lewat data.
@@ -200,7 +202,7 @@ Selama pop-up atau minigame aktif, player tidak bisa bergerak.
 ### 7.1 Pesanan
 - Maks. **3 tiket** aktif. Tiket berisi: hidangan, minuman (opsional), permintaan bos (opsional), ikon pelanggan, timer kesabaran.
 - Saat kesabaran tinggal < 25% (`Balance.ORDER_HURRY_RATIO`), tiket **berkedip merah dan bergoyang**, dan slot suara `order_hurry` berbunyi sekali.
-- Saat tiket dengan permintaan bos masuk, **kotak dialog bos** muncul di tengah bawah layar (`scenes/ui/boss_bubble.tscn`, `BossBubble`): potret bos (salinan gambar poligon di jendela kasir), kalimatnya, dan baris petunjuk "Ikuti permintaannya: jarum ke kanan (Bos). Sajikan resep dasar: jarum ke kiri (Pelanggan)." Tampil 5 detik (`Balance.BOSS_LINE_TIME`), lalu memudar.
+- Saat tiket dengan permintaan bos masuk, **kotak dialog bos** muncul di tengah bawah layar (`scenes/ui/boss_bubble.tscn`, `BossBubble`, gambar `assets/ui/boss_bubble/bubble_with_nameplate.png`): papan nama **"Mr. Prabs"** (nama sementara), wajah bos (`boss_mild_face.png`), kalimatnya, dan baris petunjuk "Ikuti permintaannya: jarum ke kanan (Bos). Sajikan sesuai resep: jarum ke kiri (Pelanggan)." Tampil 5 detik (`Balance.BOSS_LINE_TIME`), lalu memudar. Kotak yang sama dipakai **pelanggan spesial** (7.4): kalau tiketnya datang, pelanggan bicara **lebih dulu** (potret, papan nama, satu kalimat acak dari `CustomerData.lines`, baris petunjuk = `bubble_hint`, satu baris singkat), lalu Mr. Prabs menyusul kalau tiket itu juga punya permintaan bos. Kalimat yang datang saat kotak masih tampil menunggu giliran. Supaya tidak terlewat saat pemain sibuk memasak: kotak **meluncur naik** dengan sedikit pantulan saat muncul, wajah pembicara **"pop"** setiap ganti pembicara, dan kalimat pelanggan tampil lebih lama (6,5 detik, `Balance.CUSTOMER_LINE_TIME`).
 - Permintaan bos (`data/modifiers/*.tres`), satu per hidangan:
 
 | Hidangan | Permintaan bos | Keanehan | Kalimat bos |
@@ -227,36 +229,40 @@ Angka di `balance.gd` masih ditulis sebagai pasangan (efek bos, efek rating). **
 | Salah / tidak cocok | −5 | −5 | 0 (tidak dihitung sebagai pesanan selesai) |
 | Tiket habis waktu ("Pelanggan pergi! Rating anjlok!") | −5 | −25 | **+20** |
 
-Tambahan rating per bahan di piring (ikut menggeser jarum): doneness PERFECT +2 (jarum ke kiri); mentah/gosong (kalau tidak diminta bos) −3 (jarum ke kanan); potong/tumbuk berantakan −2. Menyajikan minuman pesanan: +4 rating. Skala rating pelanggan (Vlogger, Pejabat, 7.4) mengalikan efek rating sebelum dikurangkan.
+Tambahan rating per bahan di piring (ikut menggeser jarum): doneness PERFECT +2 (jarum ke kiri); mentah/gosong (kalau tidak diminta bos) −3 (jarum ke kanan); potong/tumbuk berantakan −2. Menyajikan minuman pesanan: +4 rating. Skala rating pelanggan (Food Vlogger, Pejabat, 7.4) mengalikan efek rating sebelum dikurangkan.
 
 Pesanan makanan + minuman disajikan **satu per satu** di Meja Saji (urutan bebas). Menaruh piring/minuman di Meja Saji = langsung disajikan. Bagian yang sudah disajikan **hilang dari tiket**, jadi tiket hanya menampilkan yang masih kurang; tiket hilang setelah keduanya masuk (`Order.is_done`).
 
 ### 7.3 Jarum tarik-tambang
-- Satu bar di HUD atas tengah: kiri = **Pelanggan**, kanan = **Bos**. Satu **jarum** mulai di tengah (nilai 0) dan bergerak antara −100 dan +100 (`GameState.balance`, `Balance.NEEDLE_LIMIT`). Bar dibagi **5 segmen**: `BAHAYA | condong Pelanggan | SEIMBANG | condong Bos | BAHAYA`.
+- Satu bar di HUD atas tengah: kiri = **Pelanggan**, kanan = **Bos**. Satu **jarum** mulai di tengah (nilai 0) dan bergerak antara −100 dan +100 (`GameState.balance`, `Balance.NEEDLE_LIMIT`). Bar dibagi **7 segmen** (warna dari `assets/ui/meter/meteran_utama.png`, tapi digambar lewat kode di `shift_hud.gd` karena lebar zona aman beda tiap hari): `BAHAYA | hampir bahaya | condong | SEIMBANG | condong | hampir bahaya | BAHAYA`. Ikon **bintang** di kiri = sisi Pelanggan, **wajah bos** di kanan = sisi Bos; wajahnya ikut jarum (`GameState.lean()`: marah saat condong ke Pelanggan, biasa di tengah, senang saat condong ke Bos).
   - **SEIMBANG** (hijau, tanpa tulisan: warna dan jarum sudah cukup) = ±`Balance.BALANCED_ZONE` (15). Sasaran utama.
-  - **Condong** (kuning pucat / ungu pucat) = dari SEIMBANG sampai batas **zona aman** (`DayData.safe_zone`). Masih lulus.
+  - **Condong** (kuning) lalu **hampir bahaya** (oranye, separuh luar zona condong) = dari SEIMBANG sampai batas **zona aman** (`DayData.safe_zone`). Masih aman; oranye = peringatan.
   - **BAHAYA** (merah) = di luar zona aman.
-  - Warna jarum: hijau di SEIMBANG, kuning saat condong, merah di BAHAYA.
+  - Jarum = gambar `assets/ui/meter/slider_meteran.png` (garis + segitiga navy di bawah bar). Timer pindah ke kiri bawah bar supaya tidak tertutup segitiga.
 - **Efek condong** (`GameState.lean()`: −1 / 0 / 1), dengan teks petunjuk di bawah bar:
   - Condong ke Pelanggan: "Bos kesal: permintaan aneh makin sering", peluang tiket bos +`Balance.LEAN_BOSS_CHANCE_BONUS` (0.25).
   - Condong ke Bos: "Restoran mulai sepi: pelanggan jarang datang", jeda tiket baru ×`Balance.LEAN_SPAWN_SLOWDOWN` (1.5).
   - Keduanya mendorong pemain balik ke tengah: tiket bos menarik ke kanan, tiket resep dasar menarik ke kiri.
-- **Tidak ada target jumlah pesanan.** **Lulus** kalau saat waktu habis jarum ada di zona aman; di SEIMBANG = **"SEMPURNA!"** (judul emas di ringkasan).
-- **Gagal langsung** kalau jarum mentok ke ujung: kiri = "Dipecat bos!", kanan = "Restoran sepi pelanggan!". Di akhir shift, jarum di luar zona memberi alasan yang sama.
+- **Tidak ada target jumlah pesanan.** Waktu hari habis = langsung lanjut ke hari berikutnya (7.5), apa pun posisi jarum.
+- **Kalah (Game Over)** saat jarum **menyentuh merah** (di luar `safe_zone` hari itu): kiri = "Dipecat bos!", kanan = "Restoran sepi pelanggan!" (`GameState.game_over`). Hanya dihitung saat jarum bergerak **menjauh** dari tengah: kalau zona aman menyempit di hari baru dan jarum ternyata sudah di merah, pemain masih bisa menariknya kembali.
 - Celah "diam saja di tengah" tertutup oleh hukuman tiket habis waktu: tiap pelanggan pergi = jarum +20 ke kanan, jadi beberapa tiket terlewat sudah keluar zona.
-- Ringkasan akhir shift: jumlah versi bos / resep dasar / salah / pelanggan pergi, jumlah pesanan selesai (`GameState.orders_done()`, info saja), posisi jarum ("condong ke Bos +23" / "seimbang +4") dan zona aman.
+- **Layar Game Over** (`scenes/ui/shift_summary.tscn`): alasan kalah, "Bertahan sampai Hari N", total seluruh run (versi bos / resep dasar / salah / pelanggan pergi, pesanan selesai). Tombol **Ulangi** (run baru dari Hari 1) dan **Menu Utama**. Di antara hari hanya ada layar transisi singkat (7.5).
 
 ### 7.4 Pelanggan (`data/customers/*.tres`)
 
 | Tipe | Kesabaran | Efek |
 |---|---|---|
 | Biasa | 90 dtk | aturan standar (tanpa ikon) |
-| **Vlogger** | 100 dtk | suka menu aneh: versi bos WEIRD/CHAOS justru **menaikkan** rating |
-| **Pejabat** | 70 dtk | ketat: resep dasar rating 2×, versi bos WEIRD/CHAOS turun 2× |
+| **Food Vlogger** ("Kode Biru") | 100 dtk | suka menu aneh: versi bos WEIRD/CHAOS justru **menaikkan** rating |
+| **Pejabat** ("Pawang Harimau") | 70 dtk | ketat: resep dasar rating 2×, versi bos WEIRD/CHAOS turun 2× |
 
-Ikon pelanggan sementara berupa label berwarna di tiket.
+Potret pelanggan spesial (`assets/character/pelanggan/`, dipotong ke wajah lewat `AtlasTexture` di `.tres`) tampil di pojok kiri atas tiket dan di kotak dialog. Tiket pelanggan spesial juga diberi **bingkai berdenyut** warna `badge_color` (biru = Pawang Harimau, pink = Kode Biru) selama tiketnya aktif, karena kotak dialog hilang setelah beberapa detik sedangkan tiket tetap ada. Pelanggan tanpa `icon` memakai label berwarna. Papan nama memakai `display_name`: Pejabat = **"Pawang Harimau"**, Food Vlogger = **"Kode Biru"**. Di Buku Resep ada bagian **"Pelanggan Spesial"** di halaman kiri (di bawah hidangan): wajah, "Nama (Peran)", satu kalimat tentang mereka, lalu poin-poin cara mereka menilai dengan istilah yang dilihat pemain ("permintaan bos yang aneh (tulisan oranye/merah)", bukan WEIRD/CHAOS).
 
-### 7.5 Hari (`data/days/*.tres`)
+### 7.5 Hari (`data/days/*.tres`) dan mode endless
+
+- **Endless:** run dimulai di Hari 1. Saat waktu hari habis, hari berikutnya **langsung dimulai** (`GameState._next_day`, sinyal `day_started`): dapur, barang, tiket di papan, dan posisi jarum tetap; jam diisi ulang. Transisinya (`scenes/ui/day_transition.tscn`, `DayTransition`): game **dijeda** (kompor dan jam berhenti), SFX `shift_pass`, kartu "Hari N Selesai!" dengan ringkasan hari itu (pesanan selesai, sesuai resep, versi bos, salah, pelanggan pergi; dari `GameState.last_day_stats`), lalu nama hari berikutnya + satu kalimat petunjuk ("Ada resep baru hari ini!" / "Pesanan makin cepat, bos makin banyak maunya!" untuk hari endless). Tutup sendiri setelah 4,5 detik, atau E / Enter setelah 1 detik (supaya tombol E saat memasak tidak langsung melewatinya). Setelah itu kartu "Resep baru hari ini!" kalau ada menu baru, lalu game lanjut. HUD langsung memakai nama hari baru, zona aman barunya, dan peringatan "30 detik lagi!" disiapkan ulang. Hitungan di layar Game Over dijumlah untuk seluruh run.
+- **Setelah Hari 3** (file terakhir): Hari 4, 5, dst. adalah salinan Hari 3 yang makin sulit per hari tambahan (`Balance.ENDLESS_*`): pesanan baru ×0,92 lebih cepat (min. 10 dtk), zona aman −2 (min. ±20), peluang permintaan bos +3% (maks. 95%), bobot CHAOS +0,25, peluang pelanggan spesial (Pejabat / Food Vlogger) +5% (maks. 70%). Menambah file `day_4.tres` dst. otomatis menggeser titik mulainya.
+
 
 | | Hari 1 | Hari 2 | Hari 3 |
 |---|---|---|---|
@@ -266,21 +272,21 @@ Ikon pelanggan sementara berupa label berwarna di tiket.
 | Pesanan baru tiap | 20 dtk | 20 dtk | 18 dtk |
 | Peluang permintaan bos | 50% | 65% | 80% |
 | Bobot NORMAL / WEIRD / CHAOS | 1 / 0,5 / 0 | 1 / 1 / 0,4 | 0,5 / 1 / 1 |
-| Peluang pelanggan spesial | 10% | 25% | 40% |
+| Peluang pelanggan spesial | 0% (santai, hanya permintaan bos) | 25% | 40% |
 | Peluang minuman ikut makanan | 20% | 30% | 35% |
 
 Angka masih perlu disesuaikan setelah playtest (terutama setelah waktu masak diperpanjang).
 
-**Kartu "Resep baru hari ini!"** (`scenes/ui/new_recipes_card.tscn`, `NewRecipesCard`): mulai Hari 2, menu yang tidak ada di hari sebelumnya ditampilkan beserta resepnya (baris yang sama dengan Buku Resep, `RecipeBook.entry`). Shift dijeda sampai ditutup dengan E / Enter / tombol. Otomatis dari `menu` tiap hari, jadi tidak ada yang perlu diatur.
+**Kartu "Resep baru hari ini!"** (`scenes/ui/new_recipes_card.tscn`, `NewRecipesCard`): mulai Hari 2, menu yang tidak ada di hari sebelumnya ditampilkan beserta resepnya (baris yang sama dengan Buku Resep, `RecipeBook.entry`). Jam dijeda sampai ditutup dengan E / Enter / tombol. Otomatis dari `menu` tiap hari, jadi tidak ada yang perlu diatur.
 
 ### 7.6 Tutorial (`scenes/ui/tutorial.tscn`, `Tutorial`)
 - **Interaktif di dapur asli**, sebelum Hari 1. Satu instruksi di panel bawah; instruksi berikutnya muncul setelah pemain melakukannya. Panah kuning menunjuk stasiun yang dituju.
 - Muncul otomatis saat **Start** pertama kali di sesi itu (`GameState.tutorial_seen`); tombol **Tutorial** di menu utama selalu membukanya. Tombol **Lewati Tutorial** (mouse) langsung ke Hari 1.
-- Selama tutorial: timer tidak jalan, jarum hanya bergerak untuk contoh (`GameState.set_balance`), hanya 1 tiket Fried Chicken yang tidak kedaluwarsa (`OrderManager.add_order`).
+- Selama tutorial: timer tidak jalan, jarum hanya bergerak untuk contoh (`GameState.set_balance`), hanya 1 tiket Fried Chicken dari pelanggan biasa yang tidak kedaluwarsa (`OrderManager.add_order`).
 - Langkah (14): jalan WASD → ambil mentega (Kulkas) → mentega ke teflon (Goreng) → ambil ayam → tunggu kotak kuning mentega hilang, lalu ayam ke teflon → ambil piring → piring ke Counter → nasi ke piring → ayam matang ke piring → sajikan di Meja Saji → lalu 4 langkah penjelasan, masing-masing lanjut dengan E:
   1. **Resep dasar:** panah menunjuk sisi kiri bar dan jarum bergeser ke kiri sebagai contoh.
   2. **Permintaan bos:** contoh kotak dialog bos muncul di bawah (panel tutorial naik supaya tidak tertutup), panah menunjuk sisi kanan, dan jarum bergeser ke kanan.
-  3. **Syarat lulus:** usahakan SEIMBANG, efek condong ke tiap sisi, merah saat waktu habis = gagal, jarum mentok = langsung gagal, SEIMBANG = Sempurna; pelanggan pergi = rating anjlok (jarum loncat ke kanan); jarum kembali ke tengah.
+  3. **Syarat lulus:** usahakan SEIMBANG, efek condong ke tiap sisi, jarum menyentuh merah = kalah, waktu habis = lanjut ke hari berikutnya (makin sulit); pelanggan pergi = rating anjlok (jarum loncat ke kanan); jarum kembali ke tengah.
   4. **Tips:** R, G dan tumpahan/lantai licin, potong, tumbuk, panci sup. Tekan E untuk mulai Hari 1.
 - Langkah bisa memakai `enter` (fungsi saat langkah tampil), `lift` (panel naik), dan target berupa `Vector2` (panah menghadap ke atas, menunjuk bar).
 - Selesai/lewati → `GameState.tutorial_pending = false` lalu scene dapur dimuat ulang sebagai Hari 1 normal.
@@ -300,7 +306,7 @@ Angka masih perlu disesuaikan setelah playtest (terutama setelah waktu masak dip
 ```
 res://
   scenes/
-    main_menu.tscn, game.tscn
+    main_menu.tscn (gambar menu_utama + 4 tombol gambar + jendela Pengaturan), game.tscn
     player/player.tscn
     stations/ station_base, counter, ingredient_source, cooking_station, pour_station,
               prep_station, plate_stack, serve_counter, trash (.tscn)
@@ -317,29 +323,31 @@ res://
   assets/
     placeholder/ (Kitchen/, food/, character/, ...)
     fonts/       (Fredoka + lisensi OFL)
-    audio/       (music/, sfx/ — masih kosong)
-  docs/          (gambar referensi tim, Kebutuhan_Aset_Dapur.docx, Kebutuhan_Suara.docx)
+    ui/          (recipe_book/ buku.png + tanda_silang.png, boss_bubble/, meter/, main_menu/, settings/)
+    audio/       (music/menu.mp3; sfx/ berisi file bernama slot, daftar lengkap di assets/audio/README.md)
+  docs/          (ui_mockups/ = contoh penerapan UI dari tim, gambar referensi tim, Kebutuhan_Aset_Dapur.docx, Kebutuhan_Suara.docx)
 ```
 
 ### 8.2 Autoload
-- `GameState`: hari, `balance` (jarum −100..100) + sinyal `balance_changed`, `set_balance()`, `lean()` (−1 / 0 / 1, lihat 7.3), `orders_done()`, `shift_ended(passed, reason)`.
+- `GameState`: hari, `balance` (jarum −100..100) + sinyal `balance_changed`, `set_balance()`, `lean()` (−1 / 0 / 1, lihat 7.3), `orders_done()`, `current_day()` (termasuk hari endless setelah file terakhir), sinyal `day_started` dan `game_over(reason)`.
 - `OrderManager`: membuat tiket, timer kesabaran, evaluasi sajian. Membaca `GameState.lean()`: condong ke Pelanggan = peluang tiket bos naik, condong ke Bos = tiket baru lebih jarang.
-- `AudioManager`: memutar musik/SFX ke bus **`Music`** dan **`Sound Effect`** (nama persis). Daftar slot suara ada di konstanta `SFX` / `LOOPS` / `MUSIC` di `audio_manager.gd` (mis. `order_hurry`, `step`, `shift_last_seconds`, `new_recipes`); file bernama slot ditaruh di `assets/audio/sfx/` atau `music/`. `LOOPS` (`fry_loop`, `boil_loop`) berbunyi terus selama ada masakan di Goreng / Rebus (`AudioManager.make_loop`, dipegang `CookingStation`). Loop & musik sebaiknya `.ogg`/`.mp3`; `.wav` perlu loop diatur di Import. File suara belum ada.
+- `AudioManager`: memutar musik/SFX ke bus **`Music`** dan **`Sound Effect`** (nama persis). Daftar slot suara ada di konstanta `SFX` / `LOOPS` / `MUSIC` di `audio_manager.gd` (mis. `order_hurry`, `step`, `shift_last_seconds`, `new_recipes`); file bernama slot ditaruh di `assets/audio/sfx/` atau `music/`. `LOOPS` (`fry_loop`, `boil_loop`) berbunyi terus selama ada masakan di Goreng / Rebus (`AudioManager.make_loop`, dipegang `CookingStation`). Loop & musik sebaiknya `.ogg`/`.mp3`; `.wav` perlu loop diatur di Import. File yang sudah ada: musik `menu` (hanya di menu utama; slot `kitchen` sengaja kosong, jadi di dalam game tidak ada musik), loop `fry_loop` (selama menggoreng), SFX `pot_add` (bahan masuk panci Rebus).
 - `MCPRuntimeServer` dan `_mcp_game_helper` = **alat bantu pengembangan** (addon `godot_mcp_toolkit` & `godot_ai`). **Matikan/hapus dari Autoload dan Plugins sebelum export final.**
 
 ### 8.3 Data (Resource)
-- `IngredientData`: `id`, `display_name`, `icon`, `allowed_states`, `is_drink`, `cook_time_done`, `cook_time_burnt`.
+- `IngredientData`: `id`, `display_name`, `icon` (+ opsional `chopped_icon`, `fried_icon`, `boiled_icon`, `mashed_icon`, `burnt_icon`), `allowed_states`, `is_drink`, `cook_time_done`, `cook_time_burnt`.
 - `DishData`: `id`, `display_name`, `icon`, `base_recipe` (daftar `RecipeIngredient`: ingredient + state), `cooked_in_pot` + `soup_color` (sup di panci, 6.2.4).
 - `ModifierData`: `dish_id`, `type` (SUBSTITUTE / ADD / DONENESS), bahan asal/tujuan, `required_doneness`, `weirdness`, `boss_line`.
-- `CustomerData`: `display_name`, `description`, warna badge, `patience`, `spawn_weight`, skala rating per keanehan.
+- `CustomerData`: `display_name`, `role`, `description`, `notes` (poin-poin di Buku Resep), `bubble_hint`, `lines`, `icon`, warna badge, `patience`, `spawn_weight`, skala rating per keanehan.
 - `DayData`: lihat 7.5.
 - Semua angka balancing lain: `scripts/balance.gd`.
 
 ### 8.4 Entitas
-- **Player** (`CharacterBody2D`): gerak 4 arah (kecepatan 600), `facing`, `held_item`, memilih stasiun di depannya lewat query bentuk (bukan Area2D), lalu memanggil `set_targeted()` (nama stasiun) dan `set_highlighted()` (sorotan + ikon "E" bila bisa dipakai). `input_locked` saat pop-up/minigame. G menaruh barang di lantai (grup `floor_items`; minuman/sup bisa membuat `Puddle`); E dengan tangan kosong memungut yang terdekat. Di atas genangan (grup `puddles`) gerakannya meluncur (7.7).
+- **Player** (`CharacterBody2D`): gerak 4 arah (kecepatan 600; saat diam sprite selalu menghadap depan `idle_down`, tapi `facing` tetap arah terakhir), `facing`, `held_items` (maks. 2, `MAX_HELD_ITEMS`; `held_item` = yang teratas), memilih stasiun di depannya lewat query bentuk (bukan Area2D), lalu memanggil `set_targeted()` (nama stasiun) dan `set_highlighted()` (sorotan + ikon "E" bila bisa dipakai). `input_locked` saat pop-up/minigame. G menaruh barang di lantai (grup `floor_items`; minuman/sup bisa membuat `Puddle`); E memungut yang terdekat kalau tangan masih muat. **Papan Pesanan**: `OrderBoardStation` (pemicu di depan papan dinding) membuka `OrderBoardPopup` (game dijeda; isi bahan memakai `RecipeBook._recipe_text`). Di atas genangan (grup `puddles`) gerakannya meluncur (7.7).
 - **Station** (`station_base.gd`): `can_interact()`, `interact()`, slot `item`, collision = ukuran gambar. Subclass: `Counter`, `IngredientSource`, `CookingStation`, `PourStation`, `PrepStation`, `PlateStack`, `ServeCounter`, `Trash`.
 - **Item** (bahan) dan **Plate** (wadah beberapa item; menampilkan ikon hidangan + nama saat isinya cocok resep; versi bos diberi "(bos)", misalnya "Fried Rice (bos)". Ini satu-satunya penanda versi bos sebelum disajikan, karena Meja Saji tidak lagi menampilkan teks hasil).
-- **Lapisan layar:** dunia → adegan potong (CanvasLayer 1) → HUD (CanvasLayer 2, termasuk kotak dialog bos, Buku Resep, Pause, ringkasan shift, Tutorial, kartu Resep baru).
+- **Lapisan layar:** dunia → adegan potong (CanvasLayer 1) → HUD (CanvasLayer 2, termasuk kotak dialog bos, Buku Resep, Pause, layar Game Over, Tutorial, kartu Resep baru).
+- **Tampilan UI dari aset tim:** Buku Resep dan pop-up Papan Pesanan sama-sama memakai buku dua halaman (`assets/ui/recipe_book/buku.png`, tombol tutup `tanda_silang.png` di pojok kanan atas); isinya dibagi rata ke halaman kiri dan kanan (`%LeftPage`/`%RightPage`, `%LeftList`/`%RightList`). Panel narasi tutorial memakai `bubble_without_nameplate.png`; kotak dialog bos memakai versi dengan papan nama. Contoh penerapan dari tim ada di `docs/ui_mockups/`.
 
 ---
 
@@ -361,7 +369,7 @@ res://
 - Zona aman jarum, lebar SEIMBANG dan efek condong, hukuman tiket habis waktu (+20), dan durasi shift final setelah playtest (waktu masak sudah diperpanjang, mungkin perlu kesabaran pelanggan lebih lama).
 - Apakah tumbuk juga dibuat adegan sendiri seperti potong.
 - Event "bos berubah pikiran".
-- Jumlah hari final, konteks cerita (siapa bos, kenapa menu aneh, ending).
-- Musik & efek suara.
+- Jumlah hari final, konteks cerita (nama bos final, sementara "Mr. Prabs"; kenapa menu aneh, ending).
+- Efek suara selain `fry_loop` dan `pot_add` (lihat `assets/audio/README.md`).
 - Penggabungan dengan branch teman (`develop`): layout sudah disalin; konflik di `project.godot` dan file player belum diselesaikan di git.
 - Deadline submit dan format pitch.

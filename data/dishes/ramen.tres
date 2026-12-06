@@ -21,7 +21,7 @@ state = 3
 [sub_resource type="Resource" id="entry_3"]
 script = ExtResource("2_entry")
 ingredient = ExtResource("ing_ayam")
-state = 3
+state = 1
 
 [sub_resource type="Resource" id="entry_4"]
 script = ExtResource("2_entry")

@@ -1,8 +1,10 @@
 extends Node2D
-## Root of game.tscn: starts the shift (or the tutorial) once every child (board, HUD, stations) is ready.
+## Root of game.tscn: starts the run (or the tutorial) once every child (board, HUD, stations) is ready,
+## and shows the day transition between the days of the endless run.
 
 const TUTORIAL_SCENE: PackedScene = preload("res://scenes/ui/tutorial.tscn")
 const NEW_RECIPES_SCENE: PackedScene = preload("res://scenes/ui/new_recipes_card.tscn")
+const DAY_TRANSITION_SCENE: PackedScene = preload("res://scenes/ui/day_transition.tscn")
 
 
 func _ready() -> void:
@@ -16,9 +18,32 @@ func _ready() -> void:
 		Juice.banner(self, "Tutorial")
 		return
 	GameState.start_shift()
+	GameState.day_started.connect(_on_day_started)
 	Juice.banner(self, GameState.current_day().display_name + " - Mulai!")
+	_show_new_recipes()
+
+
+## The clock ran out: the day transition (paused summary of the day that ended, then the next day's name).
+func _on_day_started() -> void:
+	var transition: DayTransition = DAY_TRANSITION_SCENE.instantiate()
+	$HUD.add_child(transition)
+	transition.finished.connect(_on_transition_finished)
+	transition.open()
+
+
+func _on_transition_finished() -> void:
+	if not _show_new_recipes():
+		# Deferred: unpausing now would let the E that closed the screen reach a station.
+		get_tree().set_deferred(&"paused", false)
+
+
+## The "new recipes" card when today's menu has dishes the day before did not; it pauses until closed.
+## Returns false when there is nothing new.
+func _show_new_recipes() -> bool:
 	var new_dishes: Array[DishData] = NewRecipesCard.new_dishes(GameState.day_index)
-	if not new_dishes.is_empty():
-		var card: NewRecipesCard = NEW_RECIPES_SCENE.instantiate()
-		$HUD.add_child(card)
-		card.open(new_dishes) # pauses the shift (and the banner) until it is closed
+	if new_dishes.is_empty():
+		return false
+	var card: NewRecipesCard = NEW_RECIPES_SCENE.instantiate()
+	$HUD.add_child(card)
+	card.open(new_dishes)
+	return true

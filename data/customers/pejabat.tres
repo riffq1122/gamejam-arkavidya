@@ -1,13 +1,23 @@
-[gd_resource type="Resource" script_class="CustomerData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CustomerData" format=3]
 
 [ext_resource type="Script" path="res://scripts/data/customer_data.gd" id="1_customer"]
+[ext_resource type="Texture2D" path="res://assets/character/pelanggan/pejabat.png" id="2_face"]
+
+[sub_resource type="AtlasTexture" id="Atlas_face"]
+atlas = ExtResource("2_face")
+region = Rect2(290, 90, 530, 530)
 
 [resource]
 script = ExtResource("1_customer")
 id = &"pejabat"
-display_name = "Pejabat"
-description = "Sangat ketat. Resep dasar rating 2x, versi bos WEIRD/CHAOS turun 2x. Tidak sabaran."
-badge_color = Color(0.2, 0.3, 0.55, 1)
+display_name = "Pawang Harimau"
+role = "Pejabat"
+description = "Galak dan tidak sabaran, cepat pergi kalau kelamaan."
+notes = PackedStringArray("Sajian sesuai resep: senangnya 2x lipat", "Permintaan bos yang aneh (tulisan oranye/merah): kecewanya 2x lipat")
+bubble_hint = "Pejabat: suka sesuai resep, benci menu aneh, tidak sabaran."
+badge_color = Color(0.2, 0.45, 1, 1)
+icon = SubResource("Atlas_face")
+lines = PackedStringArray("Saya mau sesuai resep. Jangan coba-coba berinovasi!", "Cepat ya, saya ada rapat sepuluh menit lagi.", "Masak yang benar. Anggarannya sudah saya setujui.", "Awas kalau aneh-aneh, saya laporkan ke atasanmu!")
 hide_badge = false
 patience = 70.0
 spawn_weight = 2.0

@@ -1,22 +1,18 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/tutorial.gd" id="1_tutorial"]
+[ext_resource type="Texture2D" path="res://assets/ui/boss_bubble/bubble_without_nameplate.png" id="2_bubble"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+[sub_resource type="StyleBoxTexture" id="StyleBox_panel"]
 content_margin_left = 28.0
 content_margin_top = 16.0
 content_margin_right = 28.0
 content_margin_bottom = 20.0
-bg_color = Color(0.1, 0.1, 0.13, 0.92)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.95, 0.85, 0.55, 1)
-corner_radius_top_left = 14
-corner_radius_top_right = 14
-corner_radius_bottom_right = 14
-corner_radius_bottom_left = 14
+texture = ExtResource("2_bubble")
+texture_margin_left = 25.0
+texture_margin_top = 25.0
+texture_margin_right = 25.0
+texture_margin_bottom = 25.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_skip"]
 content_margin_left = 14.0
@@ -74,7 +70,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_colors/font_color = Color(0.75, 0.42, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Tutorial 1 / 11"
 
@@ -89,6 +85,7 @@ text = "Lewati Tutorial"
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1000, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "Instruksi"
 autowrap_mode = 3
