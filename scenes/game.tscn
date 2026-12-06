@@ -47,6 +47,7 @@
 [ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Kol Meja 2.png" id="62_kol_meja"]
 [ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Makanan jadi/Teh 1.png" id="63_teh"]
 [ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Makanan jadi/Jus jeruk 1.png" id="64_jus"]
+[ext_resource type="Texture2D" path="res://assets/character/kasir.png" id="65_kasir"]
 [ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="ing_ayam"]
 [ext_resource type="Resource" path="res://data/ingredients/es_teh.tres" id="ing_es_teh"]
 [ext_resource type="Resource" path="res://data/ingredients/jus_jeruk.tres" id="ing_jus_jeruk"]
@@ -164,49 +165,17 @@ offset_bottom = 296.0
 scale = Vector2(0.86, 0.94)
 
 [node name="BossWindow" type="Node2D" parent="WallDecor"]
-position = Vector2(855, 134)
-scale = Vector2(3, 3)
+position = Vector2(961, 205)
 
-[node name="Boss" type="Node2D" parent="WallDecor/BossWindow"]
-position = Vector2(18, 11)
-
-[node name="Shoulders" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
-position = Vector2(4, 21)
-color = Color(0.24, 0.36, 0.56, 1)
-polygon = PackedVector2Array(0, 0, 20, 0, 20, 15, 0, 15)
-
-[node name="ApronAccent" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
-position = Vector2(8, 23)
-color = Color(0.32, 0.46, 0.68, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 13, 0, 13)
-
-[node name="Head" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
-position = Vector2(7, 7)
-color = Color(0.86, 0.68, 0.54, 1)
-polygon = PackedVector2Array(0, 0, 14, 0, 14, 14, 0, 14)
-
-[node name="Hair" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
-position = Vector2(6, 4)
-color = Color(0.22, 0.14, 0.1, 1)
-polygon = PackedVector2Array(0, 0, 16, 0, 16, 6, 0, 6)
-
-[node name="CapBrim" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
-position = Vector2(6, 8)
-color = Color(0.85, 0.32, 0.24, 1)
-polygon = PackedVector2Array(0, 0, 16, 0, 16, 2, 0, 2)
-
-[node name="EyeL" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
-position = Vector2(10, 13)
-color = Color(0.14, 0.12, 0.16, 1)
-polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
-
-[node name="EyeR" type="Polygon2D" parent="WallDecor/BossWindow/Boss"]
-position = Vector2(16, 13)
-color = Color(0.14, 0.12, 0.16, 1)
-polygon = PackedVector2Array(0, 0, 2, 0, 2, 2, 0, 2)
+[node name="Kasir" type="Sprite2D" parent="WallDecor/BossWindow"]
+texture_filter = 2
+position = Vector2(-10, -6)
+scale = Vector2(0.162, 0.162)
+texture = ExtResource("65_kasir")
 
 [node name="Register" type="Sprite2D" parent="WallDecor/BossWindow"]
-position = Vector2(54, 31)
+position = Vector2(56, 22)
+scale = Vector2(3, 3)
 texture = SubResource("Atlas_register")
 centered = false
 
@@ -231,73 +200,73 @@ shape = SubResource("Shape_bottom")
 [node name="Stations" type="Node2D" parent="." unique_id=1425214368]
 
 [node name="Goreng" parent="Stations" unique_id=1662220001 instance=ExtResource("23_cooking")]
-position = Vector2(72, 422)
+position = Vector2(78, 424)
 cook_state = 2
 has_teflon = true
 texture = SubResource("Atlas_kompor")
-art_scale = 1.05
+art_scale = 1.15
 shadow_offset = Vector2(12, 12)
 label_text = "Goreng"
 
 [node name="Rebus" parent="Stations" unique_id=167861374 instance=ExtResource("23_cooking")]
-position = Vector2(72, 594)
+position = Vector2(78, 609)
 cook_state = 3
 has_pot = true
 texture = SubResource("Atlas_kompor")
-art_scale = 1.05
+art_scale = 1.15
 shadow_offset = Vector2(12, 12)
 label_text = "Rebus"
 
 [node name="Potong" parent="Stations" unique_id=1295173530 instance=ExtResource("24_prep")]
-position = Vector2(72, 762)
+position = Vector2(80, 793)
 mode = 0
 input_state = 0
 output_state = 1
 texture = SubResource("Atlas_chop")
-art_scale = 0.95
+art_scale = 1.08
 shadow_offset = Vector2(12, 12)
 label_text = "Potong"
 
 [node name="TalenanDecor" type="Sprite2D" parent="Stations/Potong"]
 texture_filter = 2
-position = Vector2(2, -12)
-scale = Vector2(0.13, 0.13)
+position = Vector2(2, -14)
+scale = Vector2(0.15, 0.15)
 texture = ExtResource("50_talenan")
 
 [node name="PisauDecor" type="Sprite2D" parent="Stations/Potong"]
 texture_filter = 2
-position = Vector2(0, -60)
+position = Vector2(0, -68)
 rotation = -0.785398
-scale = Vector2(0.1, 0.1)
+scale = Vector2(0.115, 0.115)
 texture = ExtResource("51_pisau")
 
 [node name="Mashing" parent="Stations" unique_id=496270539 instance=ExtResource("24_prep")]
-position = Vector2(72, 926)
+position = Vector2(80, 976)
 mode = 1
 input_state = 3
 output_state = 4
 texture = SubResource("Atlas_mash")
-art_scale = 0.95
+art_scale = 1.08
 shadow_offset = Vector2(12, 12)
 label_text = "Mashing"
 
 [node name="BowlDecor" type="Sprite2D" parent="Stations/Mashing"]
 texture_filter = 2
-position = Vector2(0, -16)
-scale = Vector2(1.4, 1.4)
+position = Vector2(0, -18)
+scale = Vector2(1.6, 1.6)
 texture = ExtResource("52_mangkok")
 
 [node name="TempatSampah" parent="Stations" unique_id=306238137 instance=ExtResource("11_trash")]
-position = Vector2(310, 1020)
+position = Vector2(310, 1012)
 texture = SubResource("Atlas_bin")
-art_scale = 2.4
+art_scale = 3.2
 shadow_offset = Vector2(8, 10)
 label_text = "Sampah"
 
 [node name="MejaSaji" parent="Stations" unique_id=468654380 instance=ExtResource("26_serve")]
-position = Vector2(960, 421)
+position = Vector2(960, 441)
 texture = SubResource("Atlas_serve")
-art_scale = 1.3
+art_scale = 1.6
 shadow_offset = Vector2(10, 14)
 label_text = "Meja Saji"
 
@@ -310,146 +279,147 @@ cast_shadow = false
 label_text = "Daftar Menu"
 
 [node name="Counter1" parent="Stations" unique_id=409389383 instance=ExtResource("10_counter")]
-position = Vector2(1101, 421)
+position = Vector2(1134, 441)
 texture = SubResource("Atlas_counter_left")
-art_scale = 1.3
+art_scale = 1.6
 shadow_offset = Vector2(10, 14)
 label_text = "Counter"
 
 [node name="Counter2" parent="Stations" unique_id=337021822 instance=ExtResource("10_counter")]
-position = Vector2(1231, 421)
+position = Vector2(1294, 441)
 texture = SubResource("Atlas_counter_right")
-art_scale = 1.3
+art_scale = 1.6
 shadow_offset = Vector2(10, 14)
 label_text = "Counter"
 
 [node name="Kulkas" parent="Stations" unique_id=1108918553 instance=ExtResource("12_source")]
-position = Vector2(1700, 320)
+position = Vector2(1750, 285)
 ingredients = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_ayam"), ExtResource("ing_telur"), ExtResource("ing_mentega")])
 texture = SubResource("Atlas_fridge")
-art_scale = 1.28
+art_scale = 1.0
 shadow_offset = Vector2(-12, 16)
 label_text = "Kulkas"
 
 [node name="Minuman" parent="Stations" unique_id=752086483 instance=ExtResource("31_pour")]
-position = Vector2(1828, 595)
+position = Vector2(1812, 524)
 drinks = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_es_teh"), ExtResource("ing_jus_jeruk")])
 texture = SubResource("Atlas_rack_mid")
-art_scale = 1.2
+art_scale = 1.5
 shadow_offset = Vector2(-10, 12)
 label_text = "Minuman"
 
 [node name="GelasDecor" type="Sprite2D" parent="Stations/Minuman"]
 texture_filter = 2
-position = Vector2(-38, -18)
-scale = Vector2(1.3, 1.3)
+position = Vector2(-48, -23)
+scale = Vector2(1.62, 1.62)
 texture = ExtResource("54_gelas")
 
 [node name="TehDecor" type="Sprite2D" parent="Stations/Minuman"]
 texture_filter = 2
-position = Vector2(4, -30)
-scale = Vector2(1.65, 1.65)
+position = Vector2(5, -38)
+scale = Vector2(2.05, 2.05)
 texture = ExtResource("63_teh")
 
 [node name="JusDecor" type="Sprite2D" parent="Stations/Minuman"]
 texture_filter = 2
-position = Vector2(42, -22)
-scale = Vector2(1.65, 1.65)
+position = Vector2(53, -28)
+scale = Vector2(2.05, 2.05)
 texture = ExtResource("64_jus")
 
 [node name="Piring" parent="Stations" unique_id=1155324807 instance=ExtResource("25_plates")]
-position = Vector2(1828, 745)
+position = Vector2(1812, 715)
 texture = SubResource("Atlas_rack_mid")
-art_scale = 1.2
+art_scale = 1.5
 shadow_offset = Vector2(-10, 12)
 label_text = "Piring"
 
 [node name="PiringTop" type="Sprite2D" parent="Stations/Piring"]
 texture_filter = 2
-position = Vector2(4, -40)
-scale = Vector2(1.2, 1.2)
+position = Vector2(5, -50)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("53_piring")
 
 [node name="MangkokTop" type="Sprite2D" parent="Stations/Piring"]
 texture_filter = 2
-position = Vector2(48, -28)
-scale = Vector2(1.2, 1.2)
+position = Vector2(60, -35)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("52_mangkok")
 
 [node name="PiringStack1" type="Sprite2D" parent="Stations/Piring"]
 texture_filter = 2
-position = Vector2(-36, 20)
-scale = Vector2(1.2, 1.2)
+position = Vector2(-45, 25)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("56_gelas_stack")
 
 [node name="PiringStack2" type="Sprite2D" parent="Stations/Piring"]
 texture_filter = 2
-position = Vector2(10, 20)
-scale = Vector2(1.2, 1.2)
+position = Vector2(13, 25)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("56_gelas_stack")
 
 [node name="GelasStack" type="Sprite2D" parent="Stations/Piring"]
 texture_filter = 2
-position = Vector2(50, 20)
-scale = Vector2(1.1, 1.1)
+position = Vector2(63, 25)
+scale = Vector2(1.38, 1.38)
 texture = ExtResource("56_gelas_stack")
 
 [node name="RakBahan" parent="Stations" unique_id=1514152163 instance=ExtResource("12_source")]
-position = Vector2(1826, 956)
+position = Vector2(1814, 940)
 ingredients = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_nasi"), ExtResource("ing_mie")])
 texture = SubResource("Atlas_shelf")
-art_scale = 1.22
+art_scale = 1.46
 shadow_offset = Vector2(-10, 12)
 label_text = "Rak Bahan"
 
 [node name="MieTray" type="Sprite2D" parent="Stations/RakBahan"]
 texture_filter = 2
-position = Vector2(-33, -60)
-scale = Vector2(1.1, 1.1)
+position = Vector2(-40, -72)
+scale = Vector2(1.32, 1.32)
 texture = ExtResource("57_mie_meja")
 
 [node name="NasiTray" type="Sprite2D" parent="Stations/RakBahan"]
 texture_filter = 2
-position = Vector2(33, -60)
-scale = Vector2(1.1, 1.1)
+position = Vector2(40, -72)
+scale = Vector2(1.32, 1.32)
 texture = ExtResource("58_nasi_meja")
 
 [node name="PetiBahan" parent="Stations" unique_id=807746352 instance=ExtResource("12_source")]
-position = Vector2(1460, 968)
+position = Vector2(1450, 965)
 ingredients = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_kentang"), ExtResource("ing_wortel"), ExtResource("ing_kol"), ExtResource("ing_timun")])
 texture = SubResource("Atlas_crate")
-art_scale = 1.38
+art_scale = 1.42
 shadow_offset = Vector2(-10, 12)
 label_text = "Peti Bahan"
 
 [node name="TimunTray" type="Sprite2D" parent="Stations/PetiBahan"]
 texture_filter = 2
-position = Vector2(-96, -50)
-scale = Vector2(1.05, 1.05)
+position = Vector2(-99, -51)
+scale = Vector2(1.08, 1.08)
 texture = ExtResource("59_timun_meja")
 
 [node name="WortelTray" type="Sprite2D" parent="Stations/PetiBahan"]
 texture_filter = 2
-position = Vector2(-32, -50)
-scale = Vector2(1.05, 1.05)
+position = Vector2(-33, -51)
+scale = Vector2(1.08, 1.08)
 texture = ExtResource("60_wortel_meja")
 
 [node name="KentangTray" type="Sprite2D" parent="Stations/PetiBahan"]
 texture_filter = 2
-position = Vector2(32, -50)
-scale = Vector2(1.05, 1.05)
+position = Vector2(33, -51)
+scale = Vector2(1.08, 1.08)
 texture = ExtResource("61_kentang_meja")
 
 [node name="KolTray" type="Sprite2D" parent="Stations/PetiBahan"]
 texture_filter = 2
-position = Vector2(96, -50)
-scale = Vector2(1.05, 1.05)
+position = Vector2(99, -51)
+scale = Vector2(1.08, 1.08)
 texture = ExtResource("62_kol_meja")
 
 [node name="CounterDecor" type="Node2D" parent="." unique_id=1360888521]
 
 [node name="ServeBell" type="Sprite2D" parent="CounterDecor" unique_id=1568684547]
-position = Vector2(960, 376)
+position = Vector2(960, 386)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("7_bell")
 
 [node name="Player" parent="." unique_id=15198625 instance=ExtResource("9_player")]

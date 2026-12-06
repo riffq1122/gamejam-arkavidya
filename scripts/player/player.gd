@@ -41,7 +41,7 @@ var _slide_left: float = 0.0
 ## Maximum items the chef can carry at once.
 const MAX_HELD_ITEMS: int = 2
 ## Target on-screen height for the chef sprite (works cleanly for high-res illustrated sprites).
-const TARGET_CHAR_HEIGHT: float = 195.0
+const TARGET_CHAR_HEIGHT: float = 285.0
 ## Vertical spacing between stacked held items above the head.
 const HELD_STACK_STEP: float = 42.0
 ## How far in front of the feet a dropped item lands, and how close one must be to pick it up.
