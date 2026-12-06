@@ -5,11 +5,18 @@ extends Node2D
 const TUTORIAL_SCENE: PackedScene = preload("res://scenes/ui/tutorial.tscn")
 const NEW_RECIPES_SCENE: PackedScene = preload("res://scenes/ui/new_recipes_card.tscn")
 const DAY_TRANSITION_SCENE: PackedScene = preload("res://scenes/ui/day_transition.tscn")
+## Test keys (editor / debug builds only): F9 = a Pawang Harimau ticket, F10 = a Kode Biru ticket.
+const DEBUG_CUSTOMERS: Dictionary = {
+	KEY_F9: "res://data/customers/pejabat.tres",
+	KEY_F10: "res://data/customers/food_vlogger.tres",
+}
 
 
 func _ready() -> void:
 	get_viewport().canvas_transform = Transform2D.IDENTITY # in case a screen shake was cut off by a reload
-	AudioManager.play_music(&"kitchen")
+	_update_music()
+	OrderManager.order_added.connect(_update_music.unbind(1))
+	OrderManager.order_removed.connect(_update_music.unbind(1))
 	if GameState.tutorial_pending:
 		GameState.start_tutorial()
 		var tutorial: Tutorial = TUTORIAL_SCENE.instantiate()
@@ -47,3 +54,18 @@ func _show_new_recipes() -> bool:
 	$HUD.add_child(card)
 	card.open(new_dishes)
 	return true
+
+
+## "rusuh" while a special customer's (pejabat / food vlogger) ticket is on the board, "flute2" otherwise.
+func _update_music() -> void:
+	var special: bool = OrderManager.orders.any(func(order: Order) -> bool: return not order.customer.hide_badge)
+	AudioManager.play_music(&"rusuh" if special else &"flute2")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var key: InputEventKey = event as InputEventKey
+	if key == null or not key.pressed or key.echo or not DEBUG_CUSTOMERS.has(key.keycode) or not OS.is_debug_build():
+		return
+	if OrderManager.running and OrderManager.orders.size() < Balance.MAX_ORDERS:
+		OrderManager.spawn_order(load(DEBUG_CUSTOMERS[key.keycode]))
+	get_viewport().set_input_as_handled()

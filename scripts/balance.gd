@@ -33,9 +33,9 @@ const MASH_PERFECT_TIME: float = 3.0
 ## Tickets on the order board at once.
 const MAX_ORDERS: int = 3
 ## Seconds the boss dialogue box stays up.
-const BOSS_LINE_TIME: float = 5.0
+const BOSS_LINE_TIME: float = 10.0
 ## Seconds a special customer's (Pejabat, Food Vlogger) line stays up; a bit longer, they are easy to miss.
-const CUSTOMER_LINE_TIME: float = 6.5
+const CUSTOMER_LINE_TIME: float = 10.0
 ## Below this fraction of patience left, the ticket blinks red, wobbles and plays a warning sound.
 const ORDER_HURRY_RATIO: float = 0.25
 
@@ -82,9 +82,11 @@ const BALANCED_ZONE: float = 15.0
 const LEAN_BOSS_CHANCE_BONUS: float = 0.25
 ## Leaning toward Bos: the restaurant empties, new customers come this many times slower.
 const LEAN_SPAWN_SLOWDOWN: float = 1.5
-## A customer who left because the ticket ran out of time: the rating plunges, so the needle jumps right
-## (+20). There is no order target, so this is what makes idling fail.
-const EXPIRED_EFFECT: Vector2 = Vector2(-5, -25)
+## A customer who left because the ticket ran out of time: the rating drops, so the needle moves right
+## (+10). Kept small so MAX_EXPIRED_PER_DAY (3 strikes), not the needle, is what makes idling fail.
+const EXPIRED_EFFECT: Vector2 = Vector2(-5, -15)
+## Customers who may leave in one day: the one that reaches this ends the run (3 strikes on the HUD).
+const MAX_EXPIRED_PER_DAY: int = 3
 
 # Food quality only changes the rating, per item on the served plate.
 const QUALITY_PERFECT_BONUS: float = 2.0 ## doneness PERFECT (the star)

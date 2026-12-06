@@ -54,6 +54,8 @@ var _cook_loop: AudioStreamPlayer = null
 
 ## True while the "almost burnt" warning is showing (so its sound plays once).
 var _warning_on: bool = false
+## The "almost burnt" alarm while it rings, so lifting the food (or it burning) can cut it off.
+var _warning_voice: AudioStreamPlayer = null
 
 ## Food on the stove, oldest first; item is always the last one (null when empty).
 ## Goreng holds one item, the Rebus pot a whole soup.
@@ -301,6 +303,7 @@ func _sync_cooking() -> void:
 		AudioManager.play_sfx(&"cook_start")
 	else:
 		_warning_on = false
+		AudioManager.stop_sfx(_warning_voice, &"cook_warning")
 
 
 ## In the pot, chopped vegetables stay as they are (Soup's kol, Ramen's wortel); everything else cooks.
@@ -549,7 +552,9 @@ func _update_cooking(delta: float = 0.0) -> void:
 	_show_soup(clampf(elapsed / done_time, 0.0, 1.0), doneness)
 	# Sounds only on the frame a zone starts, not every frame inside it.
 	if warning and not _warning_on:
-		AudioManager.play_sfx(&"cook_warning")
+		_warning_voice = AudioManager.play_sfx(&"cook_warning")
+	elif _warning_on and not warning:
+		AudioManager.stop_sfx(_warning_voice, &"cook_warning")
 	_warning_on = warning
 	if doneness == Item.Doneness.BURNT and not was_burnt:
 		AudioManager.play_sfx(&"burnt")

@@ -35,6 +35,8 @@ const LEAN_TEXT: Dictionary = {
 ## In the last seconds of the shift the timer turns red and a banner warns once.
 const LAST_SECONDS: float = 30.0
 const TIMER_WARNING_COLOR: Color = Color(1.0, 0.35, 0.3)
+## A strike not used yet (customers who left today light them up, see Balance.MAX_EXPIRED_PER_DAY).
+const EMPTY_STRIKE: Color = Color(1, 1, 1, 0.25)
 ## Seconds for the needle to slide to its new value.
 const TWEEN_TIME: float = 0.4
 
@@ -50,6 +52,8 @@ var _last_seconds_warned: bool = false
 @onready var day_label: Label = $DayLabel
 @onready var lean_label: Label = $LeanLabel
 @onready var boss_face: TextureRect = $BossFace
+## One icon per allowed walkout; the scene has Balance.MAX_EXPIRED_PER_DAY of them.
+@onready var strikes: HBoxContainer = $Strikes
 
 
 func _ready() -> void:
@@ -69,6 +73,8 @@ func _on_day_started() -> void:
 func _process(_delta: float) -> void:
 	var lean: int = GameState.lean() if GameState.shift_running else 0
 	boss_face.texture = BOSS_FACES[GameState.lean()]
+	for i: int in strikes.get_child_count():
+		(strikes.get_child(i) as CanvasItem).modulate = Color.WHITE if i < GameState.expired_today() else EMPTY_STRIKE
 	lean_label.text = LEAN_TEXT.get(lean, "")
 	lean_label.modulate = BOSS_COLOR.lightened(0.3) if lean > 0 else RATING_COLOR
 	var seconds: int = ceili(GameState.time_left)

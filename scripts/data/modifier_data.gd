@@ -36,6 +36,8 @@ const DONENESS_WORDS: Dictionary = {
 ## DONENESS only.
 @export var required_doneness: Item.Doneness = Item.Doneness.BURNT
 @export var weirdness: Weirdness = Weirdness.NORMAL
+## Finished-dish picture of the boss version, shown on the plate. Empty = the dish's own icon.
+@export var icon: Texture2D
 ## What the boss says in the speech bubble.
 @export_multiline var boss_line: String
 

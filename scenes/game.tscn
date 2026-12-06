@@ -21,33 +21,32 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="33_pause"]
 [ext_resource type="PackedScene" path="res://scenes/stations/order_board_station.tscn" id="34_board_station"]
 [ext_resource type="PackedScene" path="res://scenes/ui/order_board_popup.tscn" id="35_board_popup"]
-[ext_resource type="Script" path="res://scripts/kitchen_lighting.gd" id="36_lighting"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Base background/Background.png" id="40_bg"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Kompor 1.png" id="41_kompor"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Meja 5.png" id="42_meja5"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Meja 6.png" id="43_meja6"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Meja Persiapan 2.png" id="44_meja_persiapan"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Meja Saji 3.png" id="45_meja_saji"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Kulkas 2.png" id="46_kulkas"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Meja2 6.png" id="47_meja2"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Group 1.png" id="48_rak_bahan"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Barang/Meja Sayuran 3.png" id="49_meja_sayur"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Aset motong/Talenan 3.png" id="50_talenan"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Aset motong/Pisau miring 1.png" id="51_pisau"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Alat makan/Mangkok 5.png" id="52_mangkok"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Alat makan/Piring 5.png" id="53_piring"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Alat makan/Gelas 4.png" id="54_gelas"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Alat makan/Group 2.png" id="55_piring_stack"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Alat makan/Group 3.png" id="56_gelas_stack"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Mie Meja 1.png" id="57_mie_meja"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Nasi Meja 1.png" id="58_nasi_meja"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Timun Meja 1.png" id="59_timun_meja"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Wortel Meja 1.png" id="60_wortel_meja"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Kentang Meja 1.png" id="61_kentang_meja"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Kol Meja 2.png" id="62_kol_meja"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Makanan jadi/Teh 1.png" id="63_teh"]
-[ext_resource type="Texture2D" path="res://assets/kitchen_art/Background/Makanan jadi/Jus jeruk 1.png" id="64_jus"]
-[ext_resource type="Texture2D" path="res://assets/character/kasir.png" id="65_kasir"]
+[ext_resource type="Script" uid="uid://dxca5dbtcimar" path="res://scripts/kitchen_lighting.gd" id="36_lighting"]
+[ext_resource type="Texture2D" uid="uid://cqt3yiqse8fs3" path="res://assets/kitchen_art/Background/Base background/Background.png" id="40_bg"]
+[ext_resource type="Texture2D" uid="uid://h25h8ssjow0g" path="res://assets/kitchen_art/Background/Barang/Kompor 1.png" id="41_kompor"]
+[ext_resource type="Texture2D" uid="uid://3kobjnbyuakv" path="res://assets/kitchen_art/Background/Barang/Meja 5.png" id="42_meja5"]
+[ext_resource type="Texture2D" uid="uid://di3yrx2lekucv" path="res://assets/kitchen_art/Background/Barang/Meja 6.png" id="43_meja6"]
+[ext_resource type="Texture2D" uid="uid://lg0qwmttnu1x" path="res://assets/kitchen_art/Background/Barang/Meja Persiapan 2.png" id="44_meja_persiapan"]
+[ext_resource type="Texture2D" uid="uid://docq8ybmsrare" path="res://assets/kitchen_art/Background/Barang/Meja Saji 3.png" id="45_meja_saji"]
+[ext_resource type="Texture2D" uid="uid://hpy54xvvxims" path="res://assets/kitchen_art/Background/Barang/Kulkas 2.png" id="46_kulkas"]
+[ext_resource type="Texture2D" uid="uid://7dmg3g47bhid" path="res://assets/kitchen_art/Background/Barang/Meja2 6.png" id="47_meja2"]
+[ext_resource type="Texture2D" uid="uid://838k5kf7w7m2" path="res://assets/kitchen_art/Background/Barang/Group 1.png" id="48_rak_bahan"]
+[ext_resource type="Texture2D" uid="uid://beexvan0uvgey" path="res://assets/kitchen_art/Background/Barang/Meja Sayuran 3.png" id="49_meja_sayur"]
+[ext_resource type="Texture2D" uid="uid://bu5ct0gxvqmi1" path="res://assets/kitchen_art/Background/Aset motong/Talenan 3.png" id="50_talenan"]
+[ext_resource type="Texture2D" uid="uid://g3etes4md1ii" path="res://assets/kitchen_art/Background/Aset motong/Pisau miring 1.png" id="51_pisau"]
+[ext_resource type="Texture2D" uid="uid://fnyvqiwbu03u" path="res://assets/kitchen_art/Background/Alat makan/Mangkok 5.png" id="52_mangkok"]
+[ext_resource type="Texture2D" uid="uid://7tw8lcaon8rp" path="res://assets/kitchen_art/Background/Alat makan/Piring 5.png" id="53_piring"]
+[ext_resource type="Texture2D" uid="uid://b4s3w8rq3dubg" path="res://assets/kitchen_art/Background/Alat makan/Gelas 4.png" id="54_gelas"]
+[ext_resource type="Texture2D" uid="uid://dp7aihn4ccekf" path="res://assets/kitchen_art/Background/Alat makan/Group 3.png" id="56_gelas_stack"]
+[ext_resource type="Texture2D" uid="uid://d2hiedxyna0hg" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Mie Meja 1.png" id="57_mie_meja"]
+[ext_resource type="Texture2D" uid="uid://bwmc6jkxwi8uy" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Nasi Meja 1.png" id="58_nasi_meja"]
+[ext_resource type="Texture2D" uid="uid://f1qjm8xoykfn" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Timun Meja 1.png" id="59_timun_meja"]
+[ext_resource type="Texture2D" uid="uid://tu7vied04b06" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Wortel Meja 1.png" id="60_wortel_meja"]
+[ext_resource type="Texture2D" uid="uid://c8pdy6gkm3p85" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Kentang Meja 1.png" id="61_kentang_meja"]
+[ext_resource type="Texture2D" uid="uid://qitcufwphsh1" path="res://assets/kitchen_art/Background/Bahan mentah ngumpul/Kol Meja 2.png" id="62_kol_meja"]
+[ext_resource type="Texture2D" uid="uid://5pkqyts8q5e1" path="res://assets/kitchen_art/Background/Makanan jadi/Teh 1.png" id="63_teh"]
+[ext_resource type="Texture2D" uid="uid://b3uaseghfbobp" path="res://assets/kitchen_art/Background/Makanan jadi/Jus jeruk 1.png" id="64_jus"]
+[ext_resource type="Texture2D" uid="uid://bqdhvmcoyodas" path="res://assets/character/kasir.png" id="65_kasir"]
 [ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="ing_ayam"]
 [ext_resource type="Resource" path="res://data/ingredients/es_teh.tres" id="ing_es_teh"]
 [ext_resource type="Resource" path="res://data/ingredients/jus_jeruk.tres" id="ing_jus_jeruk"]
@@ -55,10 +54,24 @@
 [ext_resource type="Resource" uid="uid://d4kavty0g0pg1" path="res://data/ingredients/kol.tres" id="ing_kol"]
 [ext_resource type="Resource" path="res://data/ingredients/mentega.tres" id="ing_mentega"]
 [ext_resource type="Resource" path="res://data/ingredients/mie.tres" id="ing_mie"]
-[ext_resource type="Resource" path="res://data/ingredients/nasi.tres" id="ing_nasi"]
+[ext_resource type="Resource" uid="uid://bg8ksovxeccen" path="res://data/ingredients/nasi.tres" id="ing_nasi"]
 [ext_resource type="Resource" path="res://data/ingredients/telur.tres" id="ing_telur"]
 [ext_resource type="Resource" path="res://data/ingredients/timun.tres" id="ing_timun"]
 [ext_resource type="Resource" path="res://data/ingredients/wortel.tres" id="ing_wortel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_board_shadow"]
+bg_color = Color(0.02, 0.02, 0.05, 0.16)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0.02, 0.02, 0.05, 0.28)
+shadow_size = 16
+shadow_offset = Vector2(6, 8)
+
+[sub_resource type="AtlasTexture" id="Atlas_register"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(0, 208, 16, 16)
 
 [sub_resource type="RectangleShape2D" id="Shape_top"]
 size = Vector2(1920, 331)
@@ -80,6 +93,10 @@ region = Rect2(0, 66, 118, 168)
 [sub_resource type="AtlasTexture" id="Atlas_mash"]
 atlas = ExtResource("43_meja6")
 region = Rect2(0, 66, 118, 168)
+
+[sub_resource type="AtlasTexture" id="Atlas_bin"]
+atlas = ExtResource("2_kitchen")
+region = Rect2(96, 32, 16, 32)
 
 [sub_resource type="AtlasTexture" id="Atlas_serve"]
 atlas = ExtResource("44_meja_persiapan")
@@ -109,24 +126,6 @@ region = Rect2(17, 25, 123, 170)
 atlas = ExtResource("49_meja_sayur")
 region = Rect2(0, 54, 200, 139)
 
-[sub_resource type="AtlasTexture" id="Atlas_bin"]
-atlas = ExtResource("2_kitchen")
-region = Rect2(96, 32, 16, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas_register"]
-atlas = ExtResource("2_kitchen")
-region = Rect2(0, 208, 16, 16)
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_board_shadow"]
-bg_color = Color(0.02, 0.02, 0.05, 0.16)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-shadow_color = Color(0.02, 0.02, 0.05, 0.28)
-shadow_size = 16
-shadow_offset = Vector2(6, 8)
-
 [node name="Game" type="Node2D" unique_id=1825710246]
 script = ExtResource("28_game")
 
@@ -136,7 +135,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 color = Color(0.14, 0.14, 0.16, 1)
 
-[node name="KitchenBackdrop" type="TextureRect" parent="."]
+[node name="KitchenBackdrop" type="TextureRect" parent="." unique_id=1555060516]
 z_index = -10
 texture_filter = 2
 offset_top = 94.0
@@ -149,7 +148,7 @@ expand_mode = 1
 [node name="WallDecor" type="Node2D" parent="." unique_id=577220122]
 z_index = -5
 
-[node name="OrderBoardShadow" type="Panel" parent="WallDecor"]
+[node name="OrderBoardShadow" type="Panel" parent="WallDecor" unique_id=1499883039]
 offset_left = 399.0
 offset_top = 130.0
 offset_right = 768.0
@@ -164,16 +163,16 @@ offset_right = 829.0
 offset_bottom = 296.0
 scale = Vector2(0.86, 0.94)
 
-[node name="BossWindow" type="Node2D" parent="WallDecor"]
+[node name="BossWindow" type="Node2D" parent="WallDecor" unique_id=369332066]
 position = Vector2(961, 205)
 
-[node name="Kasir" type="Sprite2D" parent="WallDecor/BossWindow"]
+[node name="Kasir" type="Sprite2D" parent="WallDecor/BossWindow" unique_id=787853234]
 texture_filter = 2
-position = Vector2(-10, -6)
-scale = Vector2(0.162, 0.162)
+position = Vector2(-10, 5)
+scale = Vector2(0.14, 0.14)
 texture = ExtResource("65_kasir")
 
-[node name="Register" type="Sprite2D" parent="WallDecor/BossWindow"]
+[node name="Register" type="Sprite2D" parent="WallDecor/BossWindow" unique_id=1129137346]
 position = Vector2(56, 22)
 scale = Vector2(3, 3)
 texture = SubResource("Atlas_register")
@@ -203,6 +202,7 @@ shape = SubResource("Shape_bottom")
 position = Vector2(78, 424)
 cook_state = 2
 has_teflon = true
+has_pot = false
 texture = SubResource("Atlas_kompor")
 art_scale = 1.15
 shadow_offset = Vector2(12, 12)
@@ -211,6 +211,7 @@ label_text = "Goreng"
 [node name="Rebus" parent="Stations" unique_id=167861374 instance=ExtResource("23_cooking")]
 position = Vector2(78, 609)
 cook_state = 3
+has_teflon = false
 has_pot = true
 texture = SubResource("Atlas_kompor")
 art_scale = 1.15
@@ -227,13 +228,13 @@ art_scale = 1.08
 shadow_offset = Vector2(12, 12)
 label_text = "Potong"
 
-[node name="TalenanDecor" type="Sprite2D" parent="Stations/Potong"]
+[node name="TalenanDecor" type="Sprite2D" parent="Stations/Potong" unique_id=1828997071]
 texture_filter = 2
 position = Vector2(2, -14)
 scale = Vector2(0.15, 0.15)
 texture = ExtResource("50_talenan")
 
-[node name="PisauDecor" type="Sprite2D" parent="Stations/Potong"]
+[node name="PisauDecor" type="Sprite2D" parent="Stations/Potong" unique_id=1990790735]
 texture_filter = 2
 position = Vector2(0, -68)
 rotation = -0.785398
@@ -250,7 +251,7 @@ art_scale = 1.08
 shadow_offset = Vector2(12, 12)
 label_text = "Mashing"
 
-[node name="BowlDecor" type="Sprite2D" parent="Stations/Mashing"]
+[node name="BowlDecor" type="Sprite2D" parent="Stations/Mashing" unique_id=1457935275]
 texture_filter = 2
 position = Vector2(0, -18)
 scale = Vector2(1.6, 1.6)
@@ -267,29 +268,25 @@ label_text = "Sampah"
 position = Vector2(960, 441)
 texture = SubResource("Atlas_serve")
 art_scale = 1.6
-shadow_offset = Vector2(10, 14)
 label_text = "Meja Saji"
 
-[node name="PapanPesanan" parent="Stations" instance=ExtResource("34_board_station")]
+[node name="PapanPesanan" parent="Stations" unique_id=1479046186 instance=ExtResource("34_board_station")]
 position = Vector2(583, 315)
 hit_size = Vector2(384, 32)
 board_path = NodePath("../../WallDecor/OrderBoard")
 popup_path = NodePath("../../HUD/OrderBoardPopup")
 cast_shadow = false
-label_text = "Daftar Menu"
 
 [node name="Counter1" parent="Stations" unique_id=409389383 instance=ExtResource("10_counter")]
 position = Vector2(1134, 441)
 texture = SubResource("Atlas_counter_left")
 art_scale = 1.6
-shadow_offset = Vector2(10, 14)
 label_text = "Counter"
 
 [node name="Counter2" parent="Stations" unique_id=337021822 instance=ExtResource("10_counter")]
 position = Vector2(1294, 441)
 texture = SubResource("Atlas_counter_right")
 art_scale = 1.6
-shadow_offset = Vector2(10, 14)
 label_text = "Counter"
 
 [node name="Kulkas" parent="Stations" unique_id=1108918553 instance=ExtResource("12_source")]
@@ -303,24 +300,26 @@ label_text = "Kulkas"
 [node name="Minuman" parent="Stations" unique_id=752086483 instance=ExtResource("31_pour")]
 position = Vector2(1812, 524)
 drinks = Array[ExtResource("13_ingredient_data")]([ExtResource("ing_es_teh"), ExtResource("ing_jus_jeruk")])
+has_teflon = false
+has_pot = false
 texture = SubResource("Atlas_rack_mid")
 art_scale = 1.5
 shadow_offset = Vector2(-10, 12)
 label_text = "Minuman"
 
-[node name="GelasDecor" type="Sprite2D" parent="Stations/Minuman"]
+[node name="GelasDecor" type="Sprite2D" parent="Stations/Minuman" unique_id=1733487167]
 texture_filter = 2
 position = Vector2(-48, -23)
 scale = Vector2(1.62, 1.62)
 texture = ExtResource("54_gelas")
 
-[node name="TehDecor" type="Sprite2D" parent="Stations/Minuman"]
+[node name="TehDecor" type="Sprite2D" parent="Stations/Minuman" unique_id=1568343370]
 texture_filter = 2
 position = Vector2(5, -38)
 scale = Vector2(2.05, 2.05)
 texture = ExtResource("63_teh")
 
-[node name="JusDecor" type="Sprite2D" parent="Stations/Minuman"]
+[node name="JusDecor" type="Sprite2D" parent="Stations/Minuman" unique_id=597311090]
 texture_filter = 2
 position = Vector2(53, -28)
 scale = Vector2(2.05, 2.05)
@@ -333,31 +332,31 @@ art_scale = 1.5
 shadow_offset = Vector2(-10, 12)
 label_text = "Piring"
 
-[node name="PiringTop" type="Sprite2D" parent="Stations/Piring"]
+[node name="PiringTop" type="Sprite2D" parent="Stations/Piring" unique_id=291873253]
 texture_filter = 2
 position = Vector2(5, -50)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("53_piring")
 
-[node name="MangkokTop" type="Sprite2D" parent="Stations/Piring"]
+[node name="MangkokTop" type="Sprite2D" parent="Stations/Piring" unique_id=1880175554]
 texture_filter = 2
 position = Vector2(60, -35)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("52_mangkok")
 
-[node name="PiringStack1" type="Sprite2D" parent="Stations/Piring"]
+[node name="PiringStack1" type="Sprite2D" parent="Stations/Piring" unique_id=1179527973]
 texture_filter = 2
 position = Vector2(-45, 25)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("56_gelas_stack")
 
-[node name="PiringStack2" type="Sprite2D" parent="Stations/Piring"]
+[node name="PiringStack2" type="Sprite2D" parent="Stations/Piring" unique_id=1786227980]
 texture_filter = 2
 position = Vector2(13, 25)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("56_gelas_stack")
 
-[node name="GelasStack" type="Sprite2D" parent="Stations/Piring"]
+[node name="GelasStack" type="Sprite2D" parent="Stations/Piring" unique_id=705030058]
 texture_filter = 2
 position = Vector2(63, 25)
 scale = Vector2(1.38, 1.38)
@@ -371,13 +370,13 @@ art_scale = 1.46
 shadow_offset = Vector2(-10, 12)
 label_text = "Rak Bahan"
 
-[node name="MieTray" type="Sprite2D" parent="Stations/RakBahan"]
+[node name="MieTray" type="Sprite2D" parent="Stations/RakBahan" unique_id=515570468]
 texture_filter = 2
 position = Vector2(-40, -72)
 scale = Vector2(1.32, 1.32)
 texture = ExtResource("57_mie_meja")
 
-[node name="NasiTray" type="Sprite2D" parent="Stations/RakBahan"]
+[node name="NasiTray" type="Sprite2D" parent="Stations/RakBahan" unique_id=1001022466]
 texture_filter = 2
 position = Vector2(40, -72)
 scale = Vector2(1.32, 1.32)
@@ -391,25 +390,25 @@ art_scale = 1.42
 shadow_offset = Vector2(-10, 12)
 label_text = "Peti Bahan"
 
-[node name="TimunTray" type="Sprite2D" parent="Stations/PetiBahan"]
+[node name="TimunTray" type="Sprite2D" parent="Stations/PetiBahan" unique_id=92930582]
 texture_filter = 2
 position = Vector2(-99, -51)
 scale = Vector2(1.08, 1.08)
 texture = ExtResource("59_timun_meja")
 
-[node name="WortelTray" type="Sprite2D" parent="Stations/PetiBahan"]
+[node name="WortelTray" type="Sprite2D" parent="Stations/PetiBahan" unique_id=697377698]
 texture_filter = 2
 position = Vector2(-33, -51)
 scale = Vector2(1.08, 1.08)
 texture = ExtResource("60_wortel_meja")
 
-[node name="KentangTray" type="Sprite2D" parent="Stations/PetiBahan"]
+[node name="KentangTray" type="Sprite2D" parent="Stations/PetiBahan" unique_id=1632142865]
 texture_filter = 2
 position = Vector2(33, -51)
 scale = Vector2(1.08, 1.08)
 texture = ExtResource("61_kentang_meja")
 
-[node name="KolTray" type="Sprite2D" parent="Stations/PetiBahan"]
+[node name="KolTray" type="Sprite2D" parent="Stations/PetiBahan" unique_id=606951343]
 texture_filter = 2
 position = Vector2(99, -51)
 scale = Vector2(1.08, 1.08)
@@ -425,7 +424,7 @@ texture = ExtResource("7_bell")
 [node name="Player" parent="." unique_id=15198625 instance=ExtResource("9_player")]
 position = Vector2(960, 680)
 
-[node name="Lighting" type="Node2D" parent="."]
+[node name="Lighting" type="Node2D" parent="." unique_id=1805123527]
 script = ExtResource("36_lighting")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1444029821]
@@ -447,7 +446,7 @@ offset_bottom = 89.0
 
 [node name="RecipeBook" parent="HUD" unique_id=1763919207 instance=ExtResource("32_book")]
 
-[node name="OrderBoardPopup" parent="HUD" instance=ExtResource("35_board_popup")]
+[node name="OrderBoardPopup" parent="HUD" unique_id=2006806927 instance=ExtResource("35_board_popup")]
 
 [node name="PauseMenu" parent="HUD" unique_id=722409220 instance=ExtResource("33_pause")]
 

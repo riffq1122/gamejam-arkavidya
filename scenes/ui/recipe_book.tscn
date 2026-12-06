@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/recipe_book.gd" id="1_book"]
-[ext_resource type="Texture2D" path="res://assets/placeholder/Kitchen/extracted/recipe_book_icon.png" id="2_icon"]
+[ext_resource type="Texture2D" path="res://assets/ui/recipe_book/icon buku resep.png" id="2_icon"]
 [ext_resource type="PackedScene" path="res://scenes/ui/key_hint.tscn" id="3_keyhint"]
 [ext_resource type="Texture2D" path="res://assets/ui/recipe_book/buku.png" id="4_book"]
 [ext_resource type="Texture2D" path="res://assets/ui/recipe_book/tanda_silang.png" id="5_close"]
@@ -27,9 +27,10 @@ offset_right = 78.0
 offset_bottom = 74.0
 tooltip_text = "Buku Resep (R)"
 focus_mode = 0
-theme_override_constants/icon_max_width = 40
 icon = ExtResource("2_icon")
+flat = true
 icon_alignment = 1
+expand_icon = true
 
 [node name="KeyHint" parent="." instance=ExtResource("3_keyhint")]
 visible = true

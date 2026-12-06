@@ -48,7 +48,8 @@ Suara berulang (diputar terus selama memasak, folder sfx/ juga):
 | File | Kapan diputar |
 |---|---|
 | menu | Main menu (**ada**: menu.mp3) |
-| kitchen | Selama shift di dapur (sengaja kosong: di dapur tanpa musik) |
+| flute2 | Selama shift di dapur (**ada**: flute2.ogg) |
+| rusuh | Di dapur selama ada tiket pelanggan spesial (pejabat / food vlogger) (**ada**: rusuh.ogg) |
 
 Pakai `.ogg` atau `.mp3` untuk musik. File `.wav` hanya berulang kalau "Loop Mode" diatur di Import dock.
 Menambah slot baru: tambahkan namanya di `SFX` / `MUSIC` di audio_manager.gd, lalu panggil `AudioManager.play_sfx(&"nama")`.

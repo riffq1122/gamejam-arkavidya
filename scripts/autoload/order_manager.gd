@@ -81,7 +81,7 @@ func _process(delta: float) -> void:
 		return
 	_spawn_timer -= delta
 	if _spawn_timer <= 0.0 or orders.is_empty():
-		_spawn_order()
+		spawn_order()
 		# Leaning toward Bos: the restaurant empties, customers come slower.
 		_spawn_timer = _day.order_interval * (Balance.LEAN_SPAWN_SLOWDOWN if GameState.lean() > 0 else 1.0)
 
@@ -122,13 +122,14 @@ func find_dish(items: Array[Item]) -> DishData:
 	return null
 
 
-func _spawn_order() -> void:
+## A random ticket from today's menu. customer forces who orders (game.gd's F9/F10 test keys); null = rolled.
+func spawn_order(customer: CustomerData = null) -> void:
 	var menu: Array[DishData] = menu_dishes(_day)
 	var dish: DishData = menu.pick_random()
 	# Leaning toward Pelanggan: the annoyed boss asks for his version more often.
 	var boss_chance: float = _day.boss_request_chance + (Balance.LEAN_BOSS_CHANCE_BONUS if GameState.lean() < 0 else 0.0)
 	var modifier: ModifierData = _pick_modifier(dish) if randf() < boss_chance else null
-	var order: Order = Order.new(dish, modifier, _pick_customer(_day.special_customer_chance))
+	var order: Order = Order.new(dish, modifier, customer if customer != null else _pick_customer(_day.special_customer_chance))
 	if not dish.is_drink() and randf() < _day.drink_with_food_chance:
 		var drinks: Array = menu.filter(func(d: DishData) -> bool: return d.is_drink())
 		if not drinks.is_empty():

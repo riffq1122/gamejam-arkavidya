@@ -1,8 +1,9 @@
-[gd_resource type="Resource" script_class="ModifierData" load_steps=4 format=3]
+[gd_resource type="Resource" script_class="ModifierData" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/modifier_data.gd" id="1_mod"]
 [ext_resource type="Resource" path="res://data/dishes/fried_chicken.tres" id="2_dish"]
 [ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="3_from"]
+[ext_resource type="Texture2D" uid="uid://c8be0ye6whhu1" path="res://assets/kitchen_art/Background/Makanan jadi/Fried chicken gosong 1.png" id="9_icon"]
 
 [resource]
 script = ExtResource("1_mod")
@@ -11,4 +12,5 @@ dish = ExtResource("2_dish")
 type = 2
 from_ingredient = ExtResource("3_from")
 weirdness = 1
+icon = ExtResource("9_icon")
 boss_line = "Ayamnya gosongin aja, biar crispy!"

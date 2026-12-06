@@ -1,6 +1,6 @@
 extends Control
 ## Main menu "Tidak Tertata Boga" (art: assets/ui/main_menu): Mainkan, Tutorial, Pengaturan (music & sound
-## effect volume, art: assets/ui/settings), Keluar. The 1080x720 art keeps its 3:2 shape in the middle of the
+## effect volume, art: assets/ui/settings), Keluar. The 1280x720 art keeps its 16:9 shape in the middle of the
 ## screen (Page is an AspectRatioContainer); buttons and sliders sit on it by anchors taken from the mock-ups.
 ## Mainkan shows the tutorial first the first time this session; Tutorial always does.
 
@@ -90,4 +90,3 @@ func _show_options(show: bool) -> void:
 		music_slider.grab_focus()
 	else:
 		options_button.grab_focus()
-

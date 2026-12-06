@@ -74,9 +74,10 @@ func _update_dish() -> void:
 	_dish_label.visible = dish != null
 	if dish == null:
 		return
-	_dish_icon.texture = dish.icon
-	if dish.icon != null:
-		var longest_side: float = maxf(dish.icon.get_width(), dish.icon.get_height())
+	var boss_icon: Texture2D = boss_order.modifier.icon if boss_order != null else null
+	_dish_icon.texture = boss_icon if boss_icon != null else dish.icon
+	if _dish_icon.texture != null:
+		var longest_side: float = maxf(_dish_icon.texture.get_width(), _dish_icon.texture.get_height())
 		_dish_icon.scale = Vector2.ONE * (RADIUS * 2.0 * Art.SCALE * DISH_ICON_FILL / longest_side)
 	_dish_label.text = dish.display_name + (" (bos)" if boss_order != null else "")
 	_dish_label.size = _dish_label.get_combined_minimum_size()

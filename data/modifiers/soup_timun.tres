@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="ModifierData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="ModifierData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/modifier_data.gd" id="1_mod"]
 [ext_resource type="Resource" path="res://data/dishes/soup.tres" id="2_dish"]
 [ext_resource type="Resource" path="res://data/ingredients/wortel.tres" id="3_from"]
 [ext_resource type="Resource" path="res://data/ingredients/timun.tres" id="4_to"]
+[ext_resource type="Texture2D" uid="uid://c3qi0b2580avw" path="res://assets/kitchen_art/Background/Makanan jadi/Soup timun 1.png" id="9_icon"]
 
 [resource]
 script = ExtResource("1_mod")
@@ -13,4 +14,5 @@ type = 0
 from_ingredient = ExtResource("3_from")
 to_ingredient = ExtResource("4_to")
 weirdness = 1
+icon = ExtResource("9_icon")
 boss_line = "Sopnya pakai timun aja, wortel lagi mahal!"

@@ -1,7 +1,8 @@
 extends Node
 ## Autoload "GameState": the tug-of-war needle between the customers and the boss, the day timer and game over
 ## (Panduan.md 7.2 - 7.3, 7.5). Endless: when a day's clock runs out the next day starts at once (same kitchen,
-## tickets and needle); the run ends when the needle touches the red. All effect numbers live in Balance.
+## tickets and needle); the run ends when the needle touches the red or Balance.MAX_EXPIRED_PER_DAY
+## customers leave in one day. All effect numbers live in Balance.
 
 ## value: the needle, -NEEDLE_LIMIT (customers) .. NEEDLE_LIMIT (boss).
 signal balance_changed(value: float)
@@ -12,6 +13,8 @@ signal game_over(reason: String)
 
 const FIRED_TEXT: String = "Dipecat bos!"
 const EMPTY_TEXT: String = "Restoran sepi pelanggan!"
+## Balance.MAX_EXPIRED_PER_DAY customers left in one day.
+const WALKOUT_TEXT: String = "Terlalu banyak pelanggan pergi!"
 const DAYS_DIR: String = "res://data/days/"
 
 ## Every day in DAYS_DIR, in file-name order. Days after the last one are made from it (_make_endless_day).
@@ -140,12 +143,19 @@ func orders_done() -> int:
 	return served_boss + served_base
 
 
-## The needle touched the red: stop the clock and the orders; the game-over screen takes over.
-## Doing nothing loses too: every customer who leaves pulls the needle hard toward "Restoran sepi".
-func _game_over() -> void:
+## Customers who left (ticket ran out) since today began; the HUD shows them as strikes.
+func expired_today() -> int:
+	return expired - int(_day_start_totals.get("expired", 0))
+
+
+## The needle touched the red (or too many customers left today): stop the clock and the orders; the
+## game-over screen takes over. Empty reason = by the needle's side.
+func _game_over(reason: String = "") -> void:
 	shift_running = false
 	OrderManager.stop_shift()
-	game_over.emit(FIRED_TEXT if balance < 0.0 else EMPTY_TEXT)
+	if reason == "":
+		reason = FIRED_TEXT if balance < 0.0 else EMPTY_TEXT
+	game_over.emit(reason)
 
 
 func _on_order_served(order: Order, result: Order.Result, items: Array[Item]) -> void:
@@ -175,6 +185,10 @@ func _on_order_expired(_order: Order) -> void:
 	if not shift_running:
 		return
 	expired += 1
+	# The strike limit first, so its message wins when the same walkout would also push the needle out.
+	if expired_today() >= Balance.MAX_EXPIRED_PER_DAY:
+		_game_over(WALKOUT_TEXT)
+		return
 	_change(Balance.EXPIRED_EFFECT.x, Balance.EXPIRED_EFFECT.y)
 
 

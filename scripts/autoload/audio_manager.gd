@@ -52,7 +52,8 @@ const LOOPS: Dictionary = {
 ## Every music slot. Use .ogg or .mp3 (they are set to loop); .wav needs looping set in its import settings.
 const MUSIC: Dictionary = {
 	&"menu": "Main menu",
-	&"kitchen": "Selama shift di dapur",
+	&"flute2": "Selama shift di dapur",
+	&"rusuh": "Di dapur selama ada tiket pelanggan spesial (pejabat / food vlogger)",
 }
 
 ## Loaded streams by folder + slot; null when the slot has no file.
@@ -84,16 +85,24 @@ func _ready() -> void:
 
 
 ## Plays a sound effect slot. pitch_variation (e.g. 0.1) randomises the pitch so repeats sound less flat.
-func play_sfx(slot: StringName, pitch_variation: float = 0.0) -> void:
+## Returns the voice playing it (null when the slot has no file), for a caller that may cut it short.
+func play_sfx(slot: StringName, pitch_variation: float = 0.0) -> AudioStreamPlayer:
 	assert(SFX.has(slot), "AudioManager: unknown sfx slot '%s'" % slot)
 	var stream: AudioStream = _load(SFX_DIR, slot)
 	if stream == null:
-		return
+		return null
 	var voice: AudioStreamPlayer = _voices[_next_voice]
 	_next_voice = (_next_voice + 1) % _voices.size()
 	voice.stream = stream
 	voice.pitch_scale = 1.0 + randf_range(-pitch_variation, pitch_variation)
 	voice.play()
+	return voice
+
+
+## Stops a voice play_sfx returned, unless the pool already reused it for another sound.
+func stop_sfx(voice: AudioStreamPlayer, slot: StringName) -> void:
+	if voice != null and voice.stream == _load(SFX_DIR, slot):
+		voice.stop()
 
 
 ## A player for a looping slot: add it as a child, then play() / stop() it. Silent when the slot has no file.

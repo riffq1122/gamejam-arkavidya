@@ -1,13 +1,13 @@
 class_name BossBubble
 extends PanelContainer
 ## Dialogue box at the bottom of the screen (Panduan.md 7.1). When a ticket arrives, a special customer
-## (portrait + name from CustomerData) says one of their lines first, then Mr. Prabs says his request if
+## (portrait + name from CustomerData) says one of their lines first, then the boss says his request if
 ## the ticket has one. A line shows for Balance.BOSS_LINE_TIME seconds (CUSTOMER_LINE_TIME for a customer);
 ## queued lines follow, then the box fades out. The box slides up when it appears and each new face pops in.
 ## The hint line under it explains what the speaker wants.
 
 const FADE_TIME: float = 0.25
-const BOSS_NAME: String = "Mr. Prabs"
+const BOSS_NAME: String = "Bos"
 ## The box slides up from this far below and overshoots a little, so it catches the eye mid-cooking.
 const SLIDE_DISTANCE: float = 120.0
 const SLIDE_TIME: float = 0.45
@@ -21,7 +21,8 @@ var _slide: Tween = null
 ## Resting offsets from the scene; the slide animates away from and back to them.
 var _rest_top: float
 var _rest_bottom: float
-## Lines waiting their turn: [line: String, customer: CustomerData or null for the boss].
+## Lines waiting their turn: [line: String, customer: CustomerData or null for the boss, order: Order].
+## A waiting line is dropped if its ticket left the board meanwhile (served or expired).
 var _queue: Array[Array] = []
 var _boss_face: Texture2D
 var _boss_hint: String
@@ -47,6 +48,8 @@ func _process(delta: float) -> void:
 	_time_left -= delta
 	if _time_left > 0.0:
 		return
+	while not _queue.is_empty() and not OrderManager.orders.has(_queue[0][2]):
+		_queue.pop_front()
 	if _queue.is_empty():
 		_fade_to(0.0).tween_callback(hide)
 	else:
@@ -54,7 +57,7 @@ func _process(delta: float) -> void:
 		say(next[0], next[1])
 
 
-## Shows a line right away. customer = null means Mr. Prabs is speaking.
+## Shows a line right away. customer = null means the boss is speaking.
 func say(line: String, customer: CustomerData = null) -> void:
 	text.text = line
 	face.texture = customer.icon if customer != null else _boss_face
@@ -91,9 +94,9 @@ func _pop_face() -> void:
 
 
 ## Shows the line now if the box is free, otherwise after the lines already waiting.
-func _say_next(line: String, customer: CustomerData = null) -> void:
+func _say_next(order: Order, line: String, customer: CustomerData = null) -> void:
 	if visible and _time_left > 0.0:
-		_queue.append([line, customer])
+		_queue.append([line, customer, order])
 	else:
 		say(line, customer)
 
@@ -109,6 +112,6 @@ func _fade_to(alpha: float) -> Tween:
 func _on_order_added(order: Order) -> void:
 	var customer: CustomerData = order.customer
 	if not customer.hide_badge and not customer.lines.is_empty():
-		_say_next(customer.lines[randi() % customer.lines.size()], customer)
+		_say_next(order, customer.lines[randi() % customer.lines.size()], customer)
 	if order.modifier != null:
-		_say_next(order.modifier.boss_line)
+		_say_next(order, order.modifier.boss_line)

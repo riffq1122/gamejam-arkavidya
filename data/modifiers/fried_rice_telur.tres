@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="ModifierData" load_steps=5 format=3]
+[gd_resource type="Resource" script_class="ModifierData" load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/modifier_data.gd" id="1_mod"]
 [ext_resource type="Resource" path="res://data/dishes/fried_rice.tres" id="2_dish"]
 [ext_resource type="Resource" path="res://data/ingredients/ayam.tres" id="3_from"]
 [ext_resource type="Resource" path="res://data/ingredients/telur.tres" id="4_to"]
+[ext_resource type="Texture2D" uid="uid://cjdnqfxcoygwl" path="res://assets/kitchen_art/Background/Makanan jadi/Fried rise egg 1.png" id="9_icon"]
 
 [resource]
 script = ExtResource("1_mod")
@@ -13,4 +14,5 @@ type = 0
 from_ingredient = ExtResource("3_from")
 to_ingredient = ExtResource("4_to")
 weirdness = 0
+icon = ExtResource("9_icon")
 boss_line = "Nasi gorengnya pakai telur aja, ayamnya buat besok."

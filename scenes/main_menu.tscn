@@ -40,7 +40,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-ratio = 1.5
+ratio = 1.7778
 
 [node name="Art" type="Control" parent="Page"]
 layout_mode = 2
@@ -70,9 +70,9 @@ mouse_filter = 2
 [node name="StartButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.0602
+anchor_left = 0.0953
 anchor_top = 0.4319
-anchor_right = 0.338
+anchor_right = 0.3297
 anchor_bottom = 0.5431
 texture_normal = ExtResource("3_play")
 ignore_texture_size = true
@@ -81,9 +81,9 @@ stretch_mode = 0
 [node name="TutorialButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.0602
+anchor_left = 0.0953
 anchor_top = 0.5611
-anchor_right = 0.338
+anchor_right = 0.3297
 anchor_bottom = 0.6722
 texture_normal = ExtResource("4_tutorial")
 ignore_texture_size = true
@@ -92,9 +92,9 @@ stretch_mode = 0
 [node name="OptionsButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.0602
+anchor_left = 0.0953
 anchor_top = 0.6889
-anchor_right = 0.338
+anchor_right = 0.3297
 anchor_bottom = 0.8
 texture_normal = ExtResource("5_settings")
 ignore_texture_size = true
@@ -103,9 +103,9 @@ stretch_mode = 0
 [node name="ExitButton" type="TextureButton" parent="Page/Art/MainButtons"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.0602
+anchor_left = 0.0953
 anchor_top = 0.8167
-anchor_right = 0.338
+anchor_right = 0.3297
 anchor_bottom = 0.9278
 texture_normal = ExtResource("6_exit")
 ignore_texture_size = true
@@ -115,9 +115,9 @@ stretch_mode = 0
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
-anchor_left = 0.0565
+anchor_left = 0.1254
 anchor_top = 0.0694
-anchor_right = 0.9444
+anchor_right = 0.8746
 anchor_bottom = 0.9306
 
 [node name="PanelArt" type="TextureRect" parent="Page/Art/OptionsPanel"]

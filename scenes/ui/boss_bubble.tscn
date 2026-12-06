@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/ui/boss_bubble.gd" id="1_bubble"]
 [ext_resource type="Texture2D" path="res://assets/ui/boss_bubble/bubble_with_nameplate.png" id="2_bubble"]
-[ext_resource type="Texture2D" path="res://assets/ui/meter/boss_mild_face.png" id="3_face"]
+[ext_resource type="Texture2D" uid="uid://cw12ij5j1ho6n" path="res://assets/character/bos.png" id="3_face"]
+
+[sub_resource type="AtlasTexture" id="Atlas_boss_face"]
+atlas = ExtResource("3_face")
+region = Rect2(190, 140, 590, 590)
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_bar"]
 content_margin_left = 18.0
@@ -51,7 +55,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(52, 52)
 mouse_filter = 2
-texture = ExtResource("3_face")
+texture = SubResource("Atlas_boss_face")
 expand_mode = 1
 stretch_mode = 5
 
@@ -63,7 +67,7 @@ offset_right = 204.0
 offset_bottom = -16.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
-text = "Mr. Prabs"
+text = "Bos"
 horizontal_alignment = 1
 vertical_alignment = 1
 
